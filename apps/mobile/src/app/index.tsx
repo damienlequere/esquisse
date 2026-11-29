@@ -1,6 +1,6 @@
 import { type GameId, games } from "@esquisse/content";
 import { type GameImages, gameImages } from "@esquisse/content/worlds/images.ts";
-import { APP_NAME, gameSummary, TAGLINE } from "@esquisse/engine";
+import { APP_NAME, type GameData, gameSummary, TAGLINE } from "@esquisse/engine";
 import { Link } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import {
@@ -46,9 +46,9 @@ export default function Home() {
         <Text className="mt-3 font-serif text-5xl font-semibold text-stone-100">{APP_NAME}</Text>
         <Text className="mt-3 text-lg text-stone-300">{TAGLINE}</Text>
         {ids.map((id) => {
-          const { game, scenes } = games[id];
+          const { game, scenes }: GameData = games[id];
           const cover = IMAGES[id]?.scenes[game.start]?.background;
-          const intro = scenes[game.start as keyof typeof scenes]?.scene.intro;
+          const intro = scenes[game.start]?.scene.intro;
           return (
             <Link key={id} href={`/game/${id}`} asChild>
               <Pressable className="mt-8 aspect-[4/5] justify-end overflow-hidden rounded-2xl border border-white/10 bg-stone-900 active:opacity-80">
