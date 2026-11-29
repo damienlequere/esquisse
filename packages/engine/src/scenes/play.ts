@@ -1,4 +1,4 @@
-import type { GameData } from "../games/types.ts";
+import type { GameData } from "../worlds/types.ts";
 import { itemAdded } from "./items.ts";
 import type { Character, ObjectAction, SceneData, SceneObject, Topic } from "./types.ts";
 

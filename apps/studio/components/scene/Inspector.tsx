@@ -132,7 +132,7 @@ export const ObjectForm = ({
   items: Items;
   // The game's flags, raised or required anywhere, to pick from.
   flags: string[];
-  // Where the game links this scene's exits (game.json).
+  // Where the game links this scene's exits (world.json).
   links: Record<string, string>;
   onChange: Change;
   onSelect(id: string): void;

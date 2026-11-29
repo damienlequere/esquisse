@@ -180,7 +180,7 @@ export const SceneCards = ({
             {on && (
               <div className="border-t border-zinc-800 p-2">
                 <Link
-                  href={`/games/${studio.id}/scenes/${id}`}
+                  href={`/worlds/${studio.id}/scenes/${id}`}
                   className="block w-full rounded-md bg-zinc-100 px-3 py-1.5 text-center text-sm font-medium text-zinc-900 hover:bg-white"
                 >
                   Edit the scene

@@ -1,4 +1,4 @@
-// The games as they are on disk, in content/games, read and written by the
+// The games as they are on disk, in content/worlds, read and written by the
 // studio as the generator reads and writes them (packages/generator): the same
 // files, formatted by Biome, and the lists of both apps written again after a
 // scene is saved. Only on the server.
@@ -26,7 +26,7 @@ const findRoot = () => {
   throw new Error("The studio runs inside the esquisse repository");
 };
 export const ROOT = findRoot();
-export const GAMES = join(ROOT, "content/games");
+export const GAMES = join(ROOT, "content/worlds");
 export const GENERATOR = join(ROOT, "packages/generator");
 
 // As in packages/generator/src/registry.ts: a game's or a scene's id is a
@@ -134,7 +134,7 @@ const sceneIds = (game: string) =>
 
 export const listGames = (): StudioSummary[] =>
   folders(GAMES).flatMap((id) => {
-    const file = join(gameDir(id), "game.json");
+    const file = join(gameDir(id), "world.json");
     if (!existsSync(file)) return [];
     const game = readJson<Game>(file);
     const scenes = sceneIds(id);
@@ -152,7 +152,7 @@ export const listGames = (): StudioSummary[] =>
   });
 
 export const readGame = (game: string): StudioGame => {
-  const file = join(gameDir(game), "game.json");
+  const file = join(gameDir(game), "world.json");
   if (!existsSync(file)) throw new HttpError(404, `No game « ${game} »`);
   const scenes = Object.fromEntries(sceneIds(game).map((id) => [id, readScene(game, id)]));
   return {
@@ -196,10 +196,10 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
 export const writeGame = async (game: string, value: unknown) => {
-  const file = join(gameDir(game), "game.json");
+  const file = join(gameDir(game), "world.json");
   if (!existsSync(file)) throw new HttpError(404, `No game « ${game} »`);
   if (!isRecord(value) || typeof value.title !== "string" || typeof value.start !== "string")
-    throw new HttpError(400, "game.json needs a title and a start");
+    throw new HttpError(400, "world.json needs a title and a start");
   writeFileSync(file, json(value));
   await format([file]);
 };

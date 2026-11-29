@@ -107,6 +107,6 @@ export type CharacterAspects = Record<string, number>;
 
 // A scene and what the generator found in its images (see
 // packages/generator/src/generate-scene.ts). Each one is in its game's folder,
-// content/games/<game>/scenes/<id>, with its images, listed for both apps
-// (content/games/images.ts).
+// content/worlds/<game>/scenes/<id>, with its images, listed for both apps
+// (content/worlds/images.ts).
 export type SceneData = { scene: Scene; objects: ObjectBoxes; aspects: CharacterAspects };

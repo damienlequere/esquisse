@@ -1,4 +1,4 @@
-// What pnpm generate-scene and pnpm generate-game share: the questions to the
+// What pnpm generate-scene and pnpm generate-world share: the questions to the
 // author, a background painted until validated, and the scene saved.
 
 import { mkdirSync, writeFileSync } from "node:fs";

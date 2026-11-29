@@ -19,7 +19,7 @@ export const useGame = (id: string, dirty: boolean) => {
 
   const reload = useCallback(async () => {
     try {
-      setGame(await api<StudioGame>(`/api/games/${id}`));
+      setGame(await api<StudioGame>(`/api/worlds/${id}`));
       setError(undefined);
       setStale(false);
     } catch (e) {

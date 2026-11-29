@@ -9,7 +9,7 @@ const TYPES: Record<string, string> = {
   ".png": "image/png",
 };
 
-// An image of a game, from content/games: never outside it. Its URL carries
+// An image of a game, from content/worlds: never outside it. Its URL carries
 // its time (see media in lib/server/content.ts), so it can be kept.
 export const GET = (_: Request, { params }: RouteContext<"/api/media/[...path]">) =>
   handle(async () => {

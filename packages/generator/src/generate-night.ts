@@ -3,7 +3,7 @@
 //   pnpm generate-night <game> [<scene>…]
 //
 // Without scenes, every scene of the game on disk without its night yet, in
-// the order of its plan (game.json's generation) if it has one.
+// the order of its plan (world.json's generation) if it has one.
 //
 // Each night is the scene's background painted again: Claude writes, from the
 // game's world and the scene, its night light and what the night changes (the
@@ -37,8 +37,8 @@ const [game, ...only] = process.argv.slice(2);
 if (game === undefined) throw new Error(USAGE);
 for (const i of [game, ...only]) if (!ID.test(i)) throw new Error(`Invalid id: ${i} (kebab-case)`);
 
-const GAME = join(gameDir(game), "game.json");
-if (!existsSync(GAME)) throw new Error(`No game "${game}" (content/games/${game})`);
+const GAME = join(gameDir(game), "world.json");
+if (!existsSync(GAME)) throw new Error(`No game "${game}" (content/worlds/${game})`);
 const read = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
 const gameJson = read<Game>(GAME);
 const onDisk = (id: string) => existsSync(join(sceneDir(game, id), "scene.json"));

@@ -6,14 +6,14 @@
     "./art": "./src/art.ts"
   },
   "scripts": {
-    "generate-game": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/generate-game.ts",
+    "generate-world": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/generate-world.ts",
     "generate-scene": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/generate-scene.ts",
-    "link-game": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/link-game.ts",
+    "link-world": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/link-world.ts",
     "generate-night": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/generate-night.ts",
     "remove-scene": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/remove-scene.ts",
-    "remove-game": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/remove-game.ts",
+    "remove-world": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/remove-world.ts",
     "show-scene": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/show-scene.ts",
-    "check-game": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/check-game.ts",
+    "check-world": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/check-world.ts",
     "typecheck": "tsc",
     "write-registries": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/write-registries.ts"
   },

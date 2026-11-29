@@ -23,7 +23,7 @@ const open = () => popup !== null && !popup.closed;
 const resize = (w: Window, width: number, height: number) =>
   w.resizeTo(width + w.outerWidth - w.innerWidth, height + w.outerHeight - w.innerHeight);
 
-// The game as edited: its game.json and its scenes' data.
+// The game as edited: its world.json and its scenes' data.
 export const draftGame = (studio: StudioGame, overrides?: Partial<GameData>): GameData => ({
   game: studio.game,
   scenes: Object.fromEntries(Object.entries(studio.scenes).map(([id, s]) => [id, s.data])),

@@ -1,5 +1,5 @@
 import { type GameId, games } from "@esquisse/content";
-import { type GameImages, gameImages } from "@esquisse/content/games/images.ts";
+import { type GameImages, gameImages } from "@esquisse/content/worlds/images.ts";
 import { APP_NAME, gameSummary, TAGLINE } from "@esquisse/engine";
 import type { StaticImageData } from "next/image";
 import Link from "next/link";

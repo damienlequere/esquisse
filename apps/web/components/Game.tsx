@@ -1,6 +1,6 @@
 "use client";
 
-import { type GameImages, gameImages } from "@esquisse/content/games/images.ts";
+import { type GameImages, gameImages } from "@esquisse/content/worlds/images.ts";
 import { exitTo, type GameData, isLandscape, playGame, startGame } from "@esquisse/engine";
 import type { StaticImageData } from "next/image";
 import { useMemo, useReducer } from "react";

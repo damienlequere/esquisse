@@ -112,7 +112,7 @@ const argsOf = (r: JobRequest): { args: string[]; scene?: string } => {
     return brief;
   };
   switch (r.command) {
-    case "generate-game": {
+    case "generate-world": {
       const model = r.model?.trim();
       if (model && !MODEL.test(model)) throw new HttpError(400, `Unknown model: ${model}`);
       return {
@@ -125,7 +125,7 @@ const argsOf = (r: JobRequest): { args: string[]; scene?: string } => {
         throw new HttpError(400, "The orientation is portrait or landscape");
       return { args: [game, scene, r.orientation as string, needBrief(), ...artArgs], scene };
     }
-    case "link-game":
+    case "link-world":
       return { args: [game] };
     case "generate-night": {
       const scenes = (r.scenes ?? []).map(checkId);
@@ -135,7 +135,7 @@ const argsOf = (r: JobRequest): { args: string[]; scene?: string } => {
       const scene = checkId(r.scene ?? "");
       return { args: [game, scene, "--yes"], scene };
     }
-    case "remove-game":
+    case "remove-world":
       return { args: [game, "--yes"] };
     default:
       throw new HttpError(400, `Unknown command: ${String(r.command)}`);

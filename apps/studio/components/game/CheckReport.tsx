@@ -1,6 +1,6 @@
 "use client";
 
-// The game checked as pnpm check-game checks it (checkGame in packages/engine),
+// The game checked as pnpm check-world checks it (checkGame in packages/engine),
 // on what is being edited, saved or not.
 
 import { checkGame, type Game, type Scene } from "@esquisse/engine";

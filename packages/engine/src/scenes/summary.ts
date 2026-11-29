@@ -1,4 +1,4 @@
-import type { GameData } from "../games/types.ts";
+import type { GameData } from "../worlds/types.ts";
 
 // A game's line on the home page, in both apps.
 

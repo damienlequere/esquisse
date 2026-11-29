@@ -1,7 +1,7 @@
 "use client";
 
-// What a game was generated from, as game.json keeps it: its author's brief
-// and, in "generation", how pnpm generate-game made it (the models, the changes
+// What a game was generated from, as world.json keeps it: its author's brief
+// and, in "generation", how pnpm generate-world made it (the models, the changes
 // asked to the plan, the world, and each scene's plan, then what was painted).
 // Shown as it was written, once: the scenes' scene.json is what changes after.
 // The game's page shows the game's own (GameGeneration); each scene's plan
@@ -91,7 +91,7 @@ export const GameGeneration = ({ game }: { game: Game }) => {
   if (game.brief === undefined && game.artDirection === undefined && g === undefined)
     return (
       <p className="text-sm text-zinc-500">
-        This game keeps no prompt: it was not made by Generate a game. Each scene keeps its own, on
+        This game keeps no prompt: it was not made by Generate a world. Each scene keeps its own, on
         its page.
       </p>
     );
@@ -99,7 +99,7 @@ export const GameGeneration = ({ game }: { game: Game }) => {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-xs text-zinc-500">
-        As game.json keeps it, written once{g ? ` by ${g.command} on ${g.date}` : ""}: read-only.
+        As world.json keeps it, written once{g ? ` by ${g.command} on ${g.date}` : ""}: read-only.
         {g && (
           <>
             <br />

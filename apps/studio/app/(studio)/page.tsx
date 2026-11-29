@@ -68,7 +68,7 @@ export default function Home() {
 
   const reload = useCallback(
     () =>
-      api<StudioSummary[]>("/api/games")
+      api<StudioSummary[]>("/api/worlds")
         .then(setGames)
         .catch((e: Error) => setError(e.message)),
     [],
@@ -91,11 +91,11 @@ export default function Home() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-white">Esquisse Studio</h1>
           <p className="mt-1 text-sm text-zinc-500">
-            content/games, edited in place. Commit as usual when you are done.
+            content/worlds, edited in place. Commit as usual when you are done.
           </p>
         </div>
         <Button variant="primary" onClick={() => setCreating(true)}>
-          Generate a game
+          Generate a world
         </Button>
       </header>
       {error && <p className="text-sm text-red-300">{error}</p>}
@@ -103,7 +103,7 @@ export default function Home() {
         {games?.map((g) => (
           <li key={g.id}>
             <Link
-              href={`/games/${g.id}`}
+              href={`/worlds/${g.id}`}
               className="group block overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 transition hover:border-zinc-600"
             >
               <div className="aspect-[4/3] overflow-hidden bg-zinc-800">
@@ -150,7 +150,7 @@ const NewGame = ({ taken, onStarted }: { taken: string[]; onStarted(): void }) =
       onSubmit={async (e) => {
         e.preventDefault();
         try {
-          await start({ command: "generate-game", game: id, brief, model, artDirection: art });
+          await start({ command: "generate-world", game: id, brief, model, artDirection: art });
           onStarted();
         } catch (err) {
           setError((err as Error).message);
@@ -159,7 +159,7 @@ const NewGame = ({ taken, onStarted }: { taken: string[]; onStarted(): void }) =
     >
       <p className="text-sm text-zinc-400">
         Claude writes the plan (its world, its scenes, their exits), you validate it, then each
-        scene is painted and validated in turn, as <code>pnpm generate-game</code> does. Then link
+        scene is painted and validated in turn, as <code>pnpm generate-world</code> does. Then link
         its exits and paint its nights from the game&apos;s page.
       </p>
       <div className="grid grid-cols-[1fr_14rem] gap-3">

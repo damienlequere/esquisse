@@ -40,12 +40,12 @@ export const useJobs = () => {
 
 // What each command is, in words.
 export const COMMANDS: Record<JobSummary["command"], string> = {
-  "generate-game": "New game",
+  "generate-world": "New world",
   "generate-scene": "Paint a scene",
-  "link-game": "Link exits",
+  "link-world": "Link exits",
   "generate-night": "Paint nights",
   "remove-scene": "Remove scene",
-  "remove-game": "Remove game",
+  "remove-world": "Remove game",
 };
 
 export const jobLabel = (job: JobSummary) =>

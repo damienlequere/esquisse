@@ -3,7 +3,7 @@
 import type { Game, GameData, Items, SceneData } from "@esquisse/engine";
 
 // A scene's images, by URL (see media in lib/server/content.ts), as
-// content/games/images.ts lists them for the apps.
+// content/worlds/images.ts lists them for the apps.
 export type StudioImages = {
   background: string;
   night?: string;
@@ -46,7 +46,7 @@ export type StudioSummary = {
   title: string;
   start: string;
   scenes: string[];
-  // The scenes of its plan, if generate-game made it.
+  // The scenes of its plan, if generate-world made it.
   planned: string[];
   thumbnail?: string;
 };
@@ -54,12 +54,12 @@ export type StudioSummary = {
 // ── The generator's commands, run by the studio (see lib/server/jobs.ts) ─────
 
 export type Command =
-  | "generate-game"
+  | "generate-world"
   | "generate-scene"
-  | "link-game"
+  | "link-world"
   | "generate-night"
   | "remove-scene"
-  | "remove-game";
+  | "remove-world";
 
 export type JobEvent = { seq: number } & (
   | { type: "log"; text: string; error?: boolean }

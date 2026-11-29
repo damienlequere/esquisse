@@ -71,7 +71,7 @@ export const GameWorkspace = ({ id }: { id: string }) => {
     setSaving(true);
     setSaveError(undefined);
     try {
-      setGame(await send<StudioGame>(`/api/games/${id}`, "PUT", draft));
+      setGame(await send<StudioGame>(`/api/worlds/${id}`, "PUT", draft));
     } catch (e) {
       setSaveError((e as Error).message);
     } finally {
@@ -169,12 +169,12 @@ export const GameWorkspace = ({ id }: { id: string }) => {
             + New scene
           </Button>
           <Button
-            onClick={() => start({ command: "link-game", game: id })}
+            onClick={() => start({ command: "link-world", game: id })}
             disabled={running !== undefined || !canLink || dirty}
             title={
               canLink
                 ? "Finds each planned exit in its scene, makes it an object, and writes the links"
-                : "Only a game made by Generate a game has a plan with exits"
+                : "Only a game made by Generate a world has a plan with exits"
             }
           >
             Link exits from the plan
@@ -246,7 +246,7 @@ export const GameWorkspace = ({ id }: { id: string }) => {
         <p className="text-sm font-medium text-zinc-100">Are you sure?</p>
         <p className="mt-2 text-sm text-zinc-400">
           <b className="text-zinc-200">{studio.game.title}</b> will be removed entirely: its
-          game.json, its items, and its {painted.length} scene(s) with their images and originals.
+          world.json, its items, and its {painted.length} scene(s) with their images and originals.
           Only git can bring it back.
         </p>
         <div className="mt-4 flex justify-end gap-2">
@@ -257,7 +257,7 @@ export const GameWorkspace = ({ id }: { id: string }) => {
             variant="danger"
             onClick={async () => {
               setDialog(undefined);
-              await start({ command: "remove-game", game: id });
+              await start({ command: "remove-world", game: id });
               const off = jobs.onDone(id, () => {
                 off();
                 router.push("/");

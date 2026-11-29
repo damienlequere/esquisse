@@ -1,4 +1,4 @@
-import type { SceneImages } from "@esquisse/content/games/images.ts";
+import type { SceneImages } from "@esquisse/content/worlds/images.ts";
 import type { StaticImageData } from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { preload } from "react-dom";

@@ -12,7 +12,7 @@ packages/
   generator/ Node scripts that write and paint the scenes, and check the games (@esquisse/generator)
 content/     The games (@esquisse/content)
   games/<game>/
-    game.json      its title, its first scene, where each scene's exits lead
+    world.json      its title, its first scene, where each scene's exits lead
     scenes/<id>/   a scene: its JSON, its images, their originals in sources/
     items/         its items (ITEMS) and their images, their originals in sources/
 ```
@@ -42,14 +42,14 @@ pnpm dev:all         # all three, through Turborepo
 pnpm build           # production builds
 pnpm typecheck
 pnpm lint            # pnpm format to fix
-pnpm generate-game <game> "brief" [--model <id>] [--art <id>|"direction"]  # a new game, its plan then its scenes' backgrounds, kept in its game.json (see A new game)
+pnpm generate-world <game> "brief" [--model <id>] [--art <id>|"direction"]  # a new game, its plan then its scenes' backgrounds, kept in its world.json (see A new game)
 pnpm generate-scene <game> <id> portrait|landscape "brief" [--art <id>|"direction"]  # a new scene of a game, its background only (see Generating a scene)
-pnpm link-game <game>  # links a game made by pnpm generate-game, from its plan: its exits found in its scenes, its links (see Linking a game)
+pnpm link-world <game>  # links a game made by pnpm generate-world, from its plan: its exits found in its scenes, its links (see Linking a game)
 pnpm generate-night <game> [<scene>…]  # each scene's night, painted from its background (see A game's night)
 pnpm remove-scene <game> <id> # removes a scene, its texts and its images
-pnpm remove-game <game> # removes a game, all its scenes and its items
+pnpm remove-world <game> # removes a game, all its scenes and its items
 pnpm show-scene <game> <id> # the scene's background with what is clickable outlined, in the image viewer
-pnpm check-game [<id>] # checks a game's links, exits and flags against its scenes (every game without an id)
+pnpm check-world [<id>] # checks a game's links, exits and flags against its scenes (every game without an id)
 pnpm loc             # lines of code per app and package (source / tests)
 pnpm deploy:preview  # lint, typecheck, check the games, then deploy the web site to a Vercel preview URL
 pnpm deploy:prod     # same, to production
@@ -73,13 +73,13 @@ pnpm eas <command>   # any other EAS command, e.g. pnpm eas build:cancel
 
 ## The studio
 
-`pnpm dev:studio`, then http://localhost:3100: the games of `content/games`,
+`pnpm dev:studio`, then http://localhost:3100: the games of `content/worlds`,
 built in the browser. It runs only on this machine and is never deployed: it
 reads and writes the same files as the generator, formatted by Biome, and writes
-the lists of both apps again (`content/games/index.ts`, `images.ts`) after it
+the lists of both apps again (`content/worlds/index.ts`, `images.ts`) after it
 saves a scene. Commit as usual once done (see Committing).
 
-- **A game** (`/games/<game>`): its title and its first scene; its **scenes**,
+- **A game** (`/worlds/<game>`): its title and its first scene; its **scenes**,
   each a card in a grid, the start first, then in the order the links reach
   them, then the plan's scenes not painted yet (Paint); each exit on a card led
   by its select to a scene or left closed, the scenes leading to it written
@@ -87,13 +87,13 @@ saves a scene. Commit as usual once done (see Committing).
   picture (again, or Escape, lets it go), its card twice as wide, its image
   whole, with Edit the scene below its exits;
   in a panel on the right, kept in view, the game **checked** as
-  `pnpm check-game` checks it, on what is being edited, and below it what the
+  `pnpm check-world` checks it, on what is being edited, and below it what the
   game was generated from (Prompts: only the game's own, its brief, art
   direction, world and landmarks); and the game
   **played** in its own window (▶ Play the game, or ▶ on a card for a scene
-  alone), the size of a phone, following the edits. Save writes `game.json`
+  alone), the size of a phone, following the edits. Save writes `world.json`
   (Ctrl+S); Remove game asks first.
-- **A scene** (`/games/<game>/scenes/<id>`): its image, with the safe zone and
+- **A scene** (`/worlds/<game>/scenes/<id>`): its image, with the safe zone and
   what a phone and a tablet crop; its objects' boxes (`objects.json`) drawn
   (O), moved, resized, nudged with the arrows, or made polygons (Shape, in its
   fields: their corners dragged one by one, the dot in the middle of an edge
@@ -111,8 +111,8 @@ saves a scene. Commit as usual once done (see Committing).
   saves `scene.json`, `objects.json` and `characters.json`.
 - **The generator's commands**, run by the studio as in the terminal, with the
   same API keys (`packages/generator/.env.local`): a new game from a brief
-  (`generate-game`), a scene added to a game or painted again
-  (`generate-scene`), the exits linked from the plan (`link-game`), the nights
+  (`generate-world`), a scene added to a game or painted again
+  (`generate-scene`), the exits linked from the plan (`link-world`), the nights
   (`generate-night`), a scene or a game removed. Each one opens its console, on
   the right: what it prints, its renders, and its questions as buttons
   (« valider », « repeindre »…) or a text field. The dock, in the bottom right
@@ -128,12 +128,12 @@ being edited; the window stays open from page to page.
 
 | File | Role |
 | --- | --- |
-| `apps/studio/lib/server/content.ts` | The games read from disk, and written: game.json, a scene's three files, a character's layer |
+| `apps/studio/lib/server/content.ts` | The games read from disk, and written: world.json, a scene's three files, a character's layer |
 | `apps/studio/lib/server/jobs.ts` | The generator's commands, run as child processes, their events streamed to the page |
 | `apps/studio/components/game/` | A game's page: its scenes' cards, its check |
 | `apps/studio/components/scene/` | A scene's page: the image and what is placed on it, the fields, the history |
 | `apps/studio/components/Preview.tsx`, `app/(preview)/preview/Player.tsx` | The game played as it is being edited |
-| `packages/engine/src/games/check.ts` | The checks of a game (`checkGame`), shared by `pnpm check-game` and the studio |
+| `packages/engine/src/worlds/check.ts` | The checks of a game (`checkGame`), shared by `pnpm check-world` and the studio |
 
 ## Deploying the web site (Vercel)
 
@@ -225,7 +225,7 @@ which opens a menu of its actions next to where it was clicked, and is slightly
 overexposed while it is open (not when pointed at) (`actions` in `scene.json`; without them, its
 `label` and `text` are its only action; an action with `search` shows
 instead what the object holds, `contents`, up to nine items listed in its game's `ITEMS`
-(`content/games/<game>/items`), each of which goes to the inventory when pressed), and the characters, clickable too, open
+(`content/worlds/<game>/items`), each of which goes to the inventory when pressed), and the characters, clickable too, open
 a dialogue. An action's text goes to the text panel, which it does not open. On the web, the frame adapts to the screen (see The device frame); in the mobile app, the scene takes the whole screen. A scene opens
 on its title, in the middle, on black; its intro fades in under it, and once it
 has had time to be read (35 ms per character), an arrow to enter fades in, in
@@ -237,8 +237,8 @@ plays on a scene's first visit only. A scene with `"opening": false` in its
 
 - **The background is written by Claude** (Opus 5.5) from a brief: the title,
   the intro, the style, the light and the decor, painted by Gemini. In a game
-  made by `pnpm generate-game`, its exits are objects found in it by
-  `pnpm link-game`, and its night is painted by `pnpm generate-night`. The other
+  made by `pnpm generate-world`, its exits are objects found in it by
+  `pnpm link-world`, and its night is painted by `pnpm generate-night`. The other
   objects, the characters, their texts and dialogues are written by hand.
 - **The image is portrait (9:16) or landscape (16:9)**, chosen per scene
   (`imageRatio` in `scene.json`), in `cover`. In portrait, a phone crops its
@@ -263,15 +263,15 @@ plays on a scene's first visit only. A scene with `"opening": false` in its
 
 | File | Role |
 | --- | --- |
-| `content/games/<game>/scenes/<id>/scene.json` | The scene: safe zone, prompts, positions, texts and dialogues |
-| `content/games/<game>/scenes/<id>/objects.json`, `characters.json` | The objects' boxes, the layers' proportions |
-| `content/games/<game>/scenes/<id>/*.webp` | Converted images, for both apps |
-| `content/games/<game>/scenes/<id>/sources/` | Original images, never bundled |
-| `content/games/<game>/items/index.ts`, `items/<id>.webp` | The game's items (`ITEMS`): their names, their images |
-| `content/games/index.ts` | The games, with their scenes and items, for both apps (generated) |
-| `content/games/images.ts` | The games' images, for both apps (generated): Next and Metro each need every import spelled out, and each makes it what it shows |
+| `content/worlds/<game>/scenes/<id>/scene.json` | The scene: safe zone, prompts, positions, texts and dialogues |
+| `content/worlds/<game>/scenes/<id>/objects.json`, `characters.json` | The objects' boxes, the layers' proportions |
+| `content/worlds/<game>/scenes/<id>/*.webp` | Converted images, for both apps |
+| `content/worlds/<game>/scenes/<id>/sources/` | Original images, never bundled |
+| `content/worlds/<game>/items/index.ts`, `items/<id>.webp` | The game's items (`ITEMS`): their names, their images |
+| `content/worlds/index.ts` | The games, with their scenes and items, for both apps (generated) |
+| `content/worlds/images.ts` | The games' images, for both apps (generated): Next and Metro each need every import spelled out, and each makes it what it shows |
 | `apps/web/components/Scene.tsx`, `apps/mobile/src/components/Scene.tsx` | The scene, in each app |
-| `content/games/<game>/game.json` | A game: its first scene, and its scenes' links (written by `pnpm generate-game` and `pnpm link-game`, or by hand) |
+| `content/worlds/<game>/world.json` | A game: its first scene, and its scenes' links (written by `pnpm generate-world` and `pnpm link-world`, or by hand) |
 | `packages/engine/src/scenes/play.ts` | How a game is played (`playGame`), the same in both apps |
 | `apps/web/components/Game.tsx`, `apps/mobile/src/components/Game.tsx` | A game, from scene to scene, in each app; a scene alone is a game of its own |
 
@@ -280,7 +280,7 @@ plays on a scene's first visit only. A scene with `"opening": false` in its
 A game links scenes, each one still generated and adjusted alone. A scene
 declares its **exits**: an object's action with `exit` (`{ "label": "Entrer",
 "exit": "auberge" }`), a name of its own. The game, in
-`content/games/<game>/game.json`, says where each one leads:
+`content/worlds/<game>/world.json`, says where each one leads:
 
 ```json
 {
@@ -323,25 +323,25 @@ tombe. » or « Le jour se lève. », and every scene with its night shows it un
 the player waits again; one without stays in daylight. The background's
 animations are the day's: none at night.
 
-`pnpm check-game [<id>]` checks a game against its scenes, as they are on disk,
-without calling an API (`packages/generator/src/check-game.ts`). Errors, which
-make it fail (and stop a deploy): a `game.json` badly shaped, a scene it names
+`pnpm check-world [<id>]` checks a game against its scenes, as they are on disk,
+without calling an API (`packages/generator/src/check-world.ts`). Errors, which
+make it fail (and stop a deploy): a `world.json` badly shaped, a scene it names
 that is not in its `scenes/` or not complete (so the apps do not list it), a
 link from an exit its scene does not have, a flag required that nothing in the
 game raises, an item an object holds that the game's items do not list.
 Warnings: an exit left closed, a scene no exit leads to from the first, a scene
 no link names (only played alone), a flag raised that nothing requires. Run it after writing a
-`game.json`, and after changing or removing a scene a game goes through.
+`world.json`, and after changing or removing a scene a game goes through.
 
 ```text
-$ pnpm check-game
+$ pnpm check-world
 ✗ tristram
   ✗ rue: no exit « cave » to link to « cave » (an action's exit, or back)
   ⚠ auberge: the exit « rue » (the back button) is not linked: it stays closed
 ```
 | `packages/generator/src/generate-scene.ts` | The background, written, painted, validated, saved and listed for both apps |
-| `packages/generator/src/generate-game.ts` | A new game: its plan, then each of its scenes as generate-scene makes one, kept in its `game.json` |
-| `packages/generator/src/link-game.ts` | A game linked from its plan: each exit's threshold found in its scene, made an object, and the game's links |
+| `packages/generator/src/generate-world.ts` | A new game: its plan, then each of its scenes as generate-scene makes one, kept in its `world.json` |
+| `packages/generator/src/link-world.ts` | A game linked from its plan: each exit's threshold found in its scene, made an object, and the game's links |
 | `packages/generator/src/generate-night.ts` | Each scene's night, its background painted again, listed for both apps |
 | `packages/generator/src/write-game.ts`, `session.ts` | The game's plan with Claude; what both commands share (the questions, a background painted until validated, saved) |
 | `packages/generator/src/write-scene.ts`, `paint.ts`, `registry.ts` | The writing with Claude, the image with Gemini and the renders, the generated lists |
@@ -375,20 +375,20 @@ A playable game, from one brief, in three commands, each run once the one
 before it is done:
 
 ```bash
-pnpm generate-game tristram6 "<brief>"  # 1. the plan, then each scene's background
-pnpm link-game tristram6                # 2. the exits found in each scene, the scenes linked
+pnpm generate-world tristram6 "<brief>"  # 1. the plan, then each scene's background
+pnpm link-world tristram6                # 2. the exits found in each scene, the scenes linked
 pnpm generate-night tristram6           # 3. each scene's night, for the ring menu's wait item
 ```
 
-1. **The plan and the backgrounds** (`pnpm generate-game`, see A new game). The
-   game must not exist yet (`pnpm remove-game` first). The brief fixes what
+1. **The plan and the backgrounds** (`pnpm generate-world`, see A new game). The
+   game must not exist yet (`pnpm remove-world` first). The brief fixes what
    matters to you; Claude invents the rest. For the map to be yours, say how
    many scenes, their ids and orientations, which one opens on its title, how
    they follow one another and through which thresholds (a door, a gate, a
    stair), and what is seen from afar:
 
    ```bash
-   pnpm generate-game tristram6 "un village médiéval gothique et maudit à la tombée du soir : brume, maisons à colombages noircies, une cathédrale sombre qui domine tout. Quatre scènes : 'rue' en portrait, une rue boueuse qui monte vers la cathédrale, avec à gauche la porte de l'auberge et au fond le passage vers la place ; 'auberge' en paysage, la salle commune vue depuis sa porte ; 'place' en paysage, la place du village autour d'un puits, avec la grille du cimetière ; 'cimetiere' en portrait, derrière la grille. Seule la première scène a une ouverture."
+   pnpm generate-world tristram6 "un village médiéval gothique et maudit à la tombée du soir : brume, maisons à colombages noircies, une cathédrale sombre qui domine tout. Quatre scènes : 'rue' en portrait, une rue boueuse qui monte vers la cathédrale, avec à gauche la porte de l'auberge et au fond le passage vers la place ; 'auberge' en paysage, la salle commune vue depuis sa porte ; 'place' en paysage, la place du village autour d'un puits, avec la grille du cimetière ; 'cimetiere' en portrait, derrière la grille. Seule la première scène a une ouverture."
    ```
 
    Read the plan before validating it: each scene's viewpoint, its landmarks,
@@ -398,7 +398,7 @@ pnpm generate-night tristram6           # 3. each scene's night, for the ring me
    matters. Then validate each background on its render (`v`), or have it
    painted again (`r`), or describe a change (`m`).
 
-2. **The exits** (`pnpm link-game`, see Linking a game). Each exit's threshold
+2. **The exits** (`pnpm link-world`, see Linking a game). Each exit's threshold
    is found in its scene and its box drawn on the render, with the share of it
    outside the safe zone: validate the scene (`v`), or have it detected again
    (`r`). The game's links are then written, and the game checked: it is
@@ -410,14 +410,14 @@ pnpm generate-night tristram6           # 3. each scene's night, for the ring me
    appeared or moved.
 
 A scene painted again later (`pnpm generate-scene`) loses its exits and its
-night: run `pnpm link-game <game>` and `pnpm generate-night <game>` again, which
+night: run `pnpm link-world <game>` and `pnpm generate-night <game>` again, which
 only make what is missing. Then commit the game's folder with the lists (see
 Committing).
 
 ### A new game
 
 ```bash
-pnpm generate-game <game> "<brief>" [--model <id>] [--art <id>|"<direction>"]
+pnpm generate-world <game> "<brief>" [--model <id>] [--art <id>|"<direction>"]
 ```
 
 The brief says what the whole game is about, and may fix its scenes: how many,
@@ -460,7 +460,7 @@ own.
 | `ligne-claire` | Franco-Belgian *ligne claire* comics: even inked outlines, flat colours |
 | `animation` | Hand-painted animation backgrounds in gouache, no outlines |
 
-A direction other than the default is kept whole in `game.json`
+A direction other than the default is kept whole in `world.json`
 (`"artDirection"`, its id and label for a preset), and the scenes added to the
 game later are written within it. Adding a preset is adding an entry to
 `ART_DIRECTIONS`: the commands and the studio list it.
@@ -473,11 +473,11 @@ to it already painted (those its exits lead to or come from: their decor, their
 light, the threshold seen from their side); the style is the plan's, the same
 for every scene. The game starts in the first scene; its scenes are not linked
 yet: their exits are in the plan, in `generation`, not yet objects of the
-scenes nor links of the game, which `pnpm link-game` makes (see Linking a
+scenes nor links of the game, which `pnpm link-world` makes (see Linking a
 game).
 
 ```text
-$ pnpm generate-game tristram6 "un village médiéval gothique et maudit à la tombée du soir…"
+$ pnpm generate-world tristram6 "un village médiéval gothique et maudit à la tombée du soir…"
 Writing with claude-opus-5-5…
 
 Tristram
@@ -495,13 +495,13 @@ Monde : un village sur une butte, le soleil couchant à l'ouest…
    → rue « Descendre » par l'entrée de la rue (à gauche, en bas) [retour]
 Le plan :  [v] valider  [m] modifier  [q] quitter
 > v
-New game "tristram6", starting in "rue": content/games/tristram6/game.json
+New game "tristram6", starting in "rue": content/worlds/tristram6/world.json
 
 ── 1/2 : rue (portrait)
 …
 ```
 
-The game's `game.json` keeps how it was generated, once, in `"generation"`:
+The game's `world.json` keeps how it was generated, once, in `"generation"`:
 the command, the date, the models, the changes asked to the plan, the world,
 and for each scene its plan (its viewpoint, its landmarks, its exits, its back), then, once validated, its title, intro, style, light and
 background, with the changes asked to it. Gemini got, one per line, the style,
@@ -509,16 +509,16 @@ the background and `Format portrait.` or `Format paysage.`. It never changes
 after: the scenes' `scene.json` do. Quitting keeps the scenes validated; the
 others stay in the plan, to make with `pnpm generate-scene`.
 
-The game must not exist: `pnpm remove-game` first. Each plan and each change to
+The game must not exist: `pnpm remove-world` first. Each plan and each change to
 it is one Claude request, on top of the scenes'.
 
 ### Linking a game
 
 ```bash
-pnpm link-game <game>
+pnpm link-world <game>
 ```
 
-For a game made by `pnpm generate-game`, whose plan is a map. For each scene
+For a game made by `pnpm generate-world`, whose plan is a map. For each scene
 of the plan on disk, Claude finds each exit's threshold in the painted
 background (its original in `sources/`, at most 1568 pixels wide or high): its
 box, its name, a short description in English (`detect`), and the text shown
@@ -528,14 +528,14 @@ detect again, `p` pass the scene, `q` quit. A validated scene is saved at once:
 each exit an object of its `scene.json` (`label`, `actions: [{ label, exit,
 text }]`), its box in `objects.json`, and its `back` from the plan. Then the
 game's `links` are written from the plan, for the exits made whose scene is on
-disk, and the game is checked as `pnpm check-game` checks it.
+disk, and the game is checked as `pnpm check-world` checks it.
 
 An exit already made is kept as it is, its box adjusted by hand included: run it
 again after painting a scene again, or after passing one. One Claude request per
 exit found.
 
 ```text
-$ pnpm link-game tristram6
+$ pnpm link-world tristram6
 ── rue
   Finding « auberge » → auberge: la porte basse de l'auberge…
     La porte de l'auberge: {"x0":0.224,"y0":0.573,"x1":0.425,"y1":0.848}
@@ -562,7 +562,7 @@ The render shows the night with those boxes; then `v` validate, `r` paint again,
 `m` describe a change, `p` pass the scene, `q` quit. A validated night is saved
 at once: `nuit.webp`, its original in `sources/nuit.jpg`, `"night"` in
 `scene.json` (its light and its prompt), and the scene listed with its night
-for both apps (`night` in `content/games/images.ts`). Naming a scene paints its
+for both apps (`night` in `content/worlds/images.ts`). Naming a scene paints its
 night again.
 
 ### A new scene
@@ -572,8 +572,8 @@ pnpm generate-scene <game> <id> portrait|landscape "<brief>" [--art <id>|"<direc
 ```
 
 - **`<game>`** is the game the scene belongs to, its folder in
-  `content/games` and its URL (`/game/<game>`). A game that does not exist yet
-  is made with it: its `game.json` starts in this scene, its title is the
+  `content/worlds` and its URL (`/game/<game>`). A game that does not exist yet
+  is made with it: its `world.json` starts in this scene, its title is the
   game's id until written by hand.
 - **`<id>`** is the scene's name in the game and its URL
   (`/game/<game>/scene/<id>`): lowercase letters, digits and dashes, like
@@ -584,9 +584,9 @@ pnpm generate-scene <game> <id> portrait|landscape "<brief>" [--art <id>|"<direc
   the tone, what you want to see. Claude follows what it pins and invents the
   rest.
 - **`--art`** is the images' art direction, a preset's id or a text of your
-  own in quotes (see A new game), in place of the game's (its `game.json`'s
+  own in quotes (see A new game), in place of the game's (its `world.json`'s
   `"artDirection"`) or else the default one, `matte-painting`.
-  A new game keeps it in its `game.json`, for the scenes added to it later.
+  A new game keeps it in its `world.json`, for the scenes added to it later.
 
 ```bash
 pnpm generate-scene bois foret portrait "l'orée d'une forêt au crépuscule, un bivouac abandonné"
@@ -600,7 +600,7 @@ safe zone dashed. Then: `v` validate, `r` paint it again, `m` describe a change
 
 ```text
 $ pnpm generate-scene bois foret portrait "l'orée d'une forêt au crépuscule, un bivouac abandonné"
-New game "bois", starting in "foret": its title is in content/games/bois/game.json
+New game "bois", starting in "foret": its title is in content/worlds/bois/world.json
 Writing with claude-opus-5-5…
 
 Le bivouac abandonné
@@ -616,7 +616,7 @@ Le fond :  [v] valider  [r] repeindre  [m] modifier  [q] quitter
 
 What is validated is saved (`scene.json`, an empty `objects.json` and
 `characters.json`, `fond.webp`, the original in `sources/fond.jpg`) and the scene
-is listed for both apps (`content/games/index.ts`, `content/games/images.ts`).
+is listed for both apps (`content/worlds/index.ts`, `content/worlds/images.ts`).
 
 The objects, the characters and the animations are not generated: they are
 written in `scene.json` (and the objects' boxes in `objects.json`) by hand.
@@ -626,7 +626,7 @@ Running it again on an existing scene asks, then deletes it and starts over.
 Its new brief, title, intro, style, light and background are in its
 `scene.json`; the game's `"generation"` keeps the first ones.
 
-In a game made by `pnpm generate-game` (its `game.json` keeps its brief, and its
+In a game made by `pnpm generate-world` (its `world.json` keeps its brief, and its
 `"generation"` one style for all its scenes), the scene is written within the
 game, as there: Claude reads the game's brief and the style is the game's, kept
 as it is. A scene painted again keeps whether it has an opening (`"opening":
@@ -642,26 +642,26 @@ or change, one Gemini request per painting.
 pnpm remove-scene <game> <id>
 ```
 
-It deletes the scene's folder (`content/games/<game>/scenes/<id>/`), after
+It deletes the scene's folder (`content/worlds/<game>/scenes/<id>/`), after
 asking (`--yes` skips the question), then lists the remaining scenes for both
-apps. Its game may still name it: `pnpm check-game <game>` says where.
+apps. Its game may still name it: `pnpm check-world <game>` says where.
 
 ### Removing a game
 
 ```bash
-pnpm remove-game <game>
+pnpm remove-world <game>
 ```
 
-It deletes the game's folder (`content/games/<game>/`), with all its scenes and
+It deletes the game's folder (`content/worlds/<game>/`), with all its scenes and
 its items, after asking (`--yes` skips the question), then lists the remaining
 games for both apps.
 
 ### Committing
 
-Commit the scene's folder (`content/games/<game>/scenes/<id>/`), and its game's
-`game.json` when it is new, with the three lists, which are written by the
+Commit the scene's folder (`content/worlds/<game>/scenes/<id>/`), and its game's
+`world.json` when it is new, with the three lists, which are written by the
 generator and never edited by hand. For a game made step by step, commit its
-whole folder (`content/games/<game>/`): its `game.json` with its plan and its
+whole folder (`content/worlds/<game>/`): its `world.json` with its plan and its
 links, each scene with its exits (`scene.json`, `objects.json`) and its night
 (`nuit.webp`, `sources/nuit.jpg`), with the lists.
 

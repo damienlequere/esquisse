@@ -100,7 +100,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
     setSaving(true);
     setMessage(undefined);
     try {
-      const next = await send<StudioGame>(`/api/games/${gameId}/scenes/${sceneId}`, "PUT", doc);
+      const next = await send<StudioGame>(`/api/worlds/${gameId}/scenes/${sceneId}`, "PUT", doc);
       // Taken back as written: what it now is on disk.
       setBase(undefined);
       setGame(next);
@@ -307,7 +307,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
     return (
       <p className="p-6 text-sm text-zinc-400">
         No scene « {sceneId} » in {gameId}.{" "}
-        <Link className="underline" href={`/games/${gameId}`}>
+        <Link className="underline" href={`/worlds/${gameId}`}>
           Back to the game
         </Link>
       </p>
@@ -320,13 +320,13 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
       ? doc.scene.characters.find((c) => c.id === selection.id)
       : undefined;
   const landscape = doc.scene.imageRatio === "16:9";
-  // What the game's plan says of this scene, if generate-game made it.
+  // What the game's plan says of this scene, if generate-world made it.
   const plan = studio.game.generation?.scenes.find((s) => s.id === sceneId);
 
   const upload = async (id: string, file: File) => {
     setMessage(undefined);
     try {
-      const next = await api<StudioGame>(`/api/games/${gameId}/scenes/${sceneId}/layers/${id}`, {
+      const next = await api<StudioGame>(`/api/worlds/${gameId}/scenes/${sceneId}/layers/${id}`, {
         method: "PUT",
         body: file,
       });
@@ -381,7 +381,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
           Studio
         </Link>
         <span className="text-zinc-700">/</span>
-        <Link href={`/games/${gameId}`} className="text-sm text-zinc-400 hover:text-zinc-100">
+        <Link href={`/worlds/${gameId}`} className="text-sm text-zinc-400 hover:text-zinc-100">
           {studio.game.title}
         </Link>
         <span className="text-zinc-700">/</span>
@@ -549,9 +549,9 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
               <>
                 <SceneForm doc={doc} onChange={change} />
                 {plan && (
-                  <FoldedSection title="In the game's plan (game.json)">
+                  <FoldedSection title="In the game's plan (world.json)">
                     <p className="mb-3 text-xs text-zinc-500">
-                      As Generate a game wrote it, once: read-only.
+                      As Generate a world wrote it, once: read-only.
                     </p>
                     <PlannedScene plan={plan} world={studio.game.generation?.world} />
                   </FoldedSection>
@@ -607,7 +607,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
               await start({ command: "remove-scene", game: gameId, scene: sceneId });
               const off = jobs.onDone(gameId, () => {
                 off();
-                router.push(`/games/${gameId}`);
+                router.push(`/worlds/${gameId}`);
               });
             }}
           >

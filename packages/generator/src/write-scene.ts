@@ -7,7 +7,7 @@ import type { ArtDirection, Box, GeneratedScene, World } from "@esquisse/engine"
 import { z } from "zod";
 import { DEFAULT_ART } from "./art.ts";
 
-// The default; pnpm generate-game takes another with --model.
+// The default; pnpm generate-world takes another with --model.
 export const TEXT_MODEL = "claude-opus-5-5";
 
 // The models the API can hand a refused request over to another, by itself.
@@ -146,7 +146,7 @@ export const conversation = <T extends z.ZodType>(
   };
 };
 
-// The game a scene is written for by pnpm generate-game: its brief, for the
+// The game a scene is written for by pnpm generate-world: its brief, for the
 // scene to fit in it, and its style, the same for all its scenes. A game whose
 // plan is a map adds its world, the scene's plan (its viewpoint, its landmarks,
 // its exits) and its neighbors already painted, those its exits lead to or

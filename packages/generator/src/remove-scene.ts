@@ -39,4 +39,4 @@ console.log(
   `✓ Removed. Scenes of "${game}" listed for both apps: ${listed?.scenes.join(", ") || "none"}`,
 );
 // Its game may still start in it, or lead to it.
-console.log(`Run pnpm check-game ${game} to see what in the game still names it.`);
+console.log(`Run pnpm check-world ${game} to see what in the game still names it.`);

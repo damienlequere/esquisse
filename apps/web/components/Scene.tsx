@@ -1,6 +1,6 @@
 "use client";
 
-import type { SceneImages } from "@esquisse/content/games/images.ts";
+import type { SceneImages } from "@esquisse/content/worlds/images.ts";
 import {
   BACK_ARROW,
   type Character,

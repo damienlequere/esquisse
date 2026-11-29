@@ -3,7 +3,7 @@
 // customArt). Each says to Claude what the images are (direction), what a
 // style is about (technique) and what it bans, besides the bans of any image
 // (see styleRules in write-scene.ts). A game generated with another one than
-// the default keeps it whole in its game.json (artDirection), as it was.
+// the default keeps it whole in its world.json (artDirection), as it was.
 //
 // Read by the studio too (@esquisse/generator/art): no import but types.
 
@@ -102,7 +102,7 @@ export const DEFAULT_ART: ArtDirection = ART_DIRECTIONS[0];
 export const artById = (id: string): ArtDirection | undefined =>
   ART_DIRECTIONS.find((a) => a.id === id);
 
-// What a game.json keeps of a direction: nothing for the default one.
+// What a world.json keeps of a direction: nothing for the default one.
 export const keptArt = (art: ArtDirection | undefined) =>
   art === undefined || art.id === DEFAULT_ART.id ? {} : { artDirection: { ...art } };
 

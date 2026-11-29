@@ -1,5 +1,5 @@
 // Writes the lists of the games that Next and Metro need spelled out, one
-// import per file: content/games/index.ts, and content/games/images.ts, which
+// import per file: content/worlds/index.ts, and content/worlds/images.ts, which
 // both apps share. A game is listed once its first scene is; a scene
 // once all its files are there; an item once its image is.
 
@@ -10,7 +10,7 @@ import type { Game, Scene } from "@esquisse/engine";
 import { effectFiles } from "@esquisse/engine/effects";
 
 const ROOT = join(import.meta.dirname, "../../..");
-export const GAMES = join(ROOT, "content/games");
+export const GAMES = join(ROOT, "content/worlds");
 
 // A game's folder, and the folder of one of its scenes, which holds it all: its
 // texts and positions, its converted images, and their originals in sources/.
@@ -84,7 +84,7 @@ const listScenes = (game: string): ListedScene[] =>
 // The games the apps can play: those whose first scene is listed.
 export const listGames = (): ListedGame[] =>
   folders(GAMES).flatMap((id) => {
-    const file = join(gameDir(id), "game.json");
+    const file = join(gameDir(id), "world.json");
     if (!existsSync(file)) return [];
     const game: Game = JSON.parse(readFileSync(file, "utf8"));
     const scenes = listScenes(id);
@@ -117,7 +117,7 @@ const content = (games: ListedGame[]) => `${HEADER}
 import type { GameData } from "@esquisse/engine";
 ${imports(
   games.flatMap(({ id, scenes, catalog }) => [
-    [`./${id}/game.json`, `import ${gameName(id)} from "./${id}/game.json";`],
+    [`./${id}/world.json`, `import ${gameName(id)} from "./${id}/world.json";`],
     ...(catalog
       ? ([
           [
