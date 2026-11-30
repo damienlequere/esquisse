@@ -1,6 +1,13 @@
 // Written by packages/generator/src/generate-scene.ts: do not edit by hand.
 
 import type { GameData } from "@esquisse/engine";
+import newWorldScenePasserelleDesBrumesAspects from "./new-world/scenes/passerelle-des-brumes/characters.json";
+import newWorldScenePasserelleDesBrumesObjects from "./new-world/scenes/passerelle-des-brumes/objects.json";
+import newWorldScenePasserelleDesBrumesScene from "./new-world/scenes/passerelle-des-brumes/scene.json";
+import newWorldSceneSerreSuspendueAspects from "./new-world/scenes/serre-suspendue/characters.json";
+import newWorldSceneSerreSuspendueObjects from "./new-world/scenes/serre-suspendue/objects.json";
+import newWorldSceneSerreSuspendueScene from "./new-world/scenes/serre-suspendue/scene.json";
+import newWorldGame from "./new-world/world.json";
 import testCarteSceneAubergeAspects from "./test-carte/scenes/auberge/characters.json";
 import testCarteSceneAubergeObjects from "./test-carte/scenes/auberge/objects.json";
 import testCarteSceneAubergeScene from "./test-carte/scenes/auberge/scene.json";
@@ -22,16 +29,25 @@ import tristramSceneRueAspects from "./tristram/scenes/rue/characters.json";
 import tristramSceneRueObjects from "./tristram/scenes/rue/objects.json";
 import tristramSceneRueScene from "./tristram/scenes/rue/scene.json";
 import tristramGame from "./tristram/world.json";
-import tristram2ScenePlaceDuCheneAspects from "./tristram2/scenes/place-du-chene/characters.json";
-import tristram2ScenePlaceDuCheneObjects from "./tristram2/scenes/place-du-chene/objects.json";
-import tristram2ScenePlaceDuCheneScene from "./tristram2/scenes/place-du-chene/scene.json";
-import tristram2SceneRueDeLAubergeAspects from "./tristram2/scenes/rue-de-l-auberge/characters.json";
-import tristram2SceneRueDeLAubergeObjects from "./tristram2/scenes/rue-de-l-auberge/objects.json";
-import tristram2SceneRueDeLAubergeScene from "./tristram2/scenes/rue-de-l-auberge/scene.json";
-import tristram2Game from "./tristram2/world.json";
 
 // The games, by id: each one with all its scenes, by id, and its items.
 export const games = {
+  "new-world": {
+    game: newWorldGame,
+    scenes: {
+      "passerelle-des-brumes": {
+        scene: newWorldScenePasserelleDesBrumesScene,
+        objects: newWorldScenePasserelleDesBrumesObjects,
+        aspects: newWorldScenePasserelleDesBrumesAspects,
+      },
+      "serre-suspendue": {
+        scene: newWorldSceneSerreSuspendueScene,
+        objects: newWorldSceneSerreSuspendueObjects,
+        aspects: newWorldSceneSerreSuspendueAspects,
+      },
+    },
+    items: {},
+  },
   "test-carte": {
     game: testCarteGame,
     scenes: {
@@ -73,22 +89,6 @@ export const games = {
       },
     },
     items: tristramItems,
-  },
-  tristram2: {
-    game: tristram2Game,
-    scenes: {
-      "place-du-chene": {
-        scene: tristram2ScenePlaceDuCheneScene,
-        objects: tristram2ScenePlaceDuCheneObjects,
-        aspects: tristram2ScenePlaceDuCheneAspects,
-      },
-      "rue-de-l-auberge": {
-        scene: tristram2SceneRueDeLAubergeScene,
-        objects: tristram2SceneRueDeLAubergeObjects,
-        aspects: tristram2SceneRueDeLAubergeAspects,
-      },
-    },
-    items: {},
   },
 } satisfies Record<string, GameData>;
 

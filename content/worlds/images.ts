@@ -1,5 +1,9 @@
 // Written by packages/generator/src/generate-scene.ts: do not edit by hand.
 
+import newWorldScenePasserelleDesBrumesFond from "./new-world/scenes/passerelle-des-brumes/fond.webp";
+import newWorldScenePasserelleDesBrumesNuit from "./new-world/scenes/passerelle-des-brumes/nuit.webp";
+import newWorldSceneSerreSuspendueFond from "./new-world/scenes/serre-suspendue/fond.webp";
+import newWorldSceneSerreSuspendueNuit from "./new-world/scenes/serre-suspendue/nuit.webp";
 import testCarteSceneAubergeFond from "./test-carte/scenes/auberge/fond.webp";
 import testCarteSceneAubergeNuit from "./test-carte/scenes/auberge/nuit.webp";
 import testCarteSceneEtageFond from "./test-carte/scenes/etage/fond.webp";
@@ -16,10 +20,6 @@ import tristramSceneRueCielDevant from "./tristram/scenes/rue/ciel-devant.webp";
 import tristramSceneRueFeu from "./tristram/scenes/rue/feu.webp";
 import tristramSceneRueFond from "./tristram/scenes/rue/fond.webp";
 import tristramSceneRueLueur from "./tristram/scenes/rue/lueur.webp";
-import tristram2ScenePlaceDuCheneFond from "./tristram2/scenes/place-du-chene/fond.webp";
-import tristram2ScenePlaceDuCheneNuit from "./tristram2/scenes/place-du-chene/nuit.webp";
-import tristram2SceneRueDeLAubergeFond from "./tristram2/scenes/rue-de-l-auberge/fond.webp";
-import tristram2SceneRueDeLAubergeNuit from "./tristram2/scenes/rue-de-l-auberge/nuit.webp";
 
 // The games' images, for both apps: each scene's background, its night if it
 // has one, its characters' layers, and the images of its background's
@@ -39,6 +39,23 @@ export type GameImages<Image> = {
 };
 
 export const gameImages = {
+  "new-world": {
+    scenes: {
+      "passerelle-des-brumes": {
+        background: newWorldScenePasserelleDesBrumesFond,
+        night: newWorldScenePasserelleDesBrumesNuit,
+        characters: {},
+        effects: {},
+      },
+      "serre-suspendue": {
+        background: newWorldSceneSerreSuspendueFond,
+        night: newWorldSceneSerreSuspendueNuit,
+        characters: {},
+        effects: {},
+      },
+    },
+    items: {},
+  },
   "test-carte": {
     scenes: {
       auberge: {
@@ -90,22 +107,5 @@ export const gameImages = {
       lanterne: tristramItemLanterne,
       pelle: tristramItemPelle,
     },
-  },
-  tristram2: {
-    scenes: {
-      "place-du-chene": {
-        background: tristram2ScenePlaceDuCheneFond,
-        night: tristram2ScenePlaceDuCheneNuit,
-        characters: {},
-        effects: {},
-      },
-      "rue-de-l-auberge": {
-        background: tristram2SceneRueDeLAubergeFond,
-        night: tristram2SceneRueDeLAubergeNuit,
-        characters: {},
-        effects: {},
-      },
-    },
-    items: {},
   },
 };

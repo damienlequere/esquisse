@@ -1,0 +1,43 @@
+{
+  "brief": "Une étroite passerelle d'acier brossé rouillé et de caillebotis mouillé, tenue par des câbles gainés, court le long de la paroi est au-dessus du vide et du lac brumeux, au crépuscule pluvieux du XXIIe siècle ; à droite, la paroi est couverte de façades de béton aux fenêtres ambrées et du sas vitré d'une serre suspendue, à gauche le vide du canyon, la ville étagée sur la paroi opposée et le dernier rougeoiement du couchant. Personne sur la passerelle, aucun véhicule.",
+  "title": "La passerelle de la paroi est",
+  "intro": "Tu avances sur une étroite passerelle d'acier ruisselante, suspendue au-dessus du vide, tandis que la pluie fine brouille les lumières ambrées de Céruse. Loin devant, la Tour Aiguille perce la brume et son fanal rouge bat lentement dans le crépuscule.",
+  "imageRatio": "9:16",
+  "safe": {
+    "x0": 0.09,
+    "y0": 0.14,
+    "x1": 0.91,
+    "y1": 0.86
+  },
+  "style": "Matte painting numérique de cinéma, réaliste et très détaillé, à la manière des décors peints des grands films de science-fiction : perspective juste, échelle monumentale, profondeur atmosphérique marquée par la brume et la pluie fine. Les matières futuristes portent le temps : acier brossé piqué de rouille, béton coulé taché de ruissellements, verre trempé embué et rayé, câbles gainés, mousses et fougères qui reprennent les structures. Palette du crépuscule pluvieux : bleus d'ardoise et gris acier dans les ombres, braise orangée du couchant dans les hauteurs, accents ambrés et cyan des éclairages artificiels qui se reflètent sur les surfaces mouillées. Lumière crédible aux sources précises, clair-obscur dense, halos dans l'humidité, reflets et gouttes sur chaque surface. Atmosphère calme, mélancolique et grandiose, d'une ville habitée mais silencieuse. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+  "light": "Crépuscule pluvieux : dernier rougeoiement orangé rasant venu de la gauche (ouest) qui ne touche que les hauteurs ; pénombre bleu ardoise diffuse sur la passerelle ; lumière ambrée chaude venant de droite, des fenêtres et de la bande lumineuse du sas ; touches cyan froides des balises ; reflets mouillés et halos dans la brume.",
+  "background": {
+    "prompt": "Vue de face à hauteur d'homme, format portrait 9:16, depuis le milieu d'une étroite passerelle suspendue qui longe la paroi est d'un canyon urbain vertical, regard tourné vers le nord, au crépuscule sous une pluie fine. Le tiers inférieur de l'image est occupé par le sol de la passerelle, dégagé et vide : un caillebotis d'acier brossé mouillé, piqué de rouille, luisant de flaques et de reflets ambrés et cyan, qui file en perspective vers le fond ; sur sa gauche, un garde-corps bas d'acier rouillé aux montants perlés de gouttes, tenu par des câbles gainés noirs tendus vers le haut, au-delà duquel s'ouvre le vide. À droite, la paroi du canyon est couverte de façades de béton coulé taché de longues traînées de ruissellement, percées de fenêtres étroites aux lueurs ambrées chaudes, de conduites rouillées, de gouttières qui débordent, de petites balises cyan et de mousses et fougères qui colonisent les corniches. À droite, à mi-hauteur de l'image, nettement à l'écart du bord, s'ouvre bien visible le sas de la serre suspendue : une porte coulissante en verre trempé embué et rayé, cerclée d'acier brossé usé, encastrée dans la paroi de béton sous une bande lumineuse ambrée qui baigne le seuil d'un halo humide ; derrière le verre se devinent des silhouettes floues de feuillages verts ; personne devant la porte. À gauche, le vide profond du canyon plonge vers un lac sombre noyé de brume ; sur la paroi opposée, à l'ouest, une ville étagée de béton et d'acier s'accroche à la falaise, constellée de milliers de fenêtres ambrées et de points cyan, reliée par de fines passerelles suspendues ; au loin à gauche, une haute cascade blanche jaillit d'une conduite de béton fissurée dans cette falaise ouest et tombe en voile jusqu'au lac, nimbée d'embruns teintés d'orange par le dernier rougeoiement du couchant qui embrase le bord supérieur de la falaise et les nuages. Au fond, au centre, dressée au-dessus de la brume au milieu du canyon, la Tour Aiguille : une tour blanche et effilée haute de plusieurs centaines de mètres, faite de nervures de béton clair et de verre, plantée sur un socle de roche dans le lac, son sommet se perdant dans les nuées, marqué en haut de l'image d'un fanal rouge au halo diffus. Ciel bas gris ardoise strié de pluie fine, brume qui monte du lac, gouttes et reflets sur chaque surface. Aucune personne, aucun animal, aucun véhicule."
+  },
+  "objects": [
+    {
+      "id": "serre-suspendue",
+      "zone": {
+        "x0": 0.775,
+        "y0": 0.439,
+        "x1": 0.944,
+        "y1": 0.826
+      },
+      "paint": "le sas de la serre suspendue, une porte coulissante en verre trempé embué cerclée d'acier brossé, encastrée dans la paroi de béton sous une bande lumineuse ambrée",
+      "detect": "the tall fogged glass sliding door set in the concrete wall on the right, framed in brushed steel under the glowing amber light strip, with green plants visible behind the glass",
+      "label": "Le sas de la serre suspendue",
+      "actions": [
+        {
+          "label": "Entrer",
+          "exit": "serre-suspendue",
+          "text": "Derrière le verre trempé couvert de buée, tu devines des feuilles larges et sombres pressées contre la vitre, baignées d'une chaleur humide. Sous la bande ambrée, la pluie ruisselle sur l'acier brossé du cadre tandis que la serre semble respirer en silence."
+        }
+      ]
+    }
+  ],
+  "characters": [],
+  "night": {
+    "light": "Nuit pluvieuse couverte : lune voilée à l'est, derrière et à droite du regard, cachée par la paroi est, dont la lueur argentée diffuse vient de la droite et touche le haut de la falaise ouest et le flanc droit de la Tour Aiguille ; ambre chaud des fenêtres et de la bande du sas à droite ; points cyan froids des balises ; fanal rouge au sommet de la tour ; reflets mouillés et halos dans la brume.",
+    "prompt": "Même image, même cadrage portrait, même décor, chaque élément à sa place et à sa taille : seule l'heure passe du crépuscule à la nuit. Le dernier rougeoiement orangé de l'ouest s'éteint entièrement : le bord supérieur de la falaise ouest, les nuages et les embruns de la cascade perdent toute teinte orange. Le ciel bas devient d'un bleu-noir ardoise, toujours strié de pluie fine, éclairé par la lueur grise et argentée d'une lune voilée qui se lève à l'est, hors champ, derrière la paroi est à droite. Cette lueur diffuse vient de la droite et dépose un liseré argenté pâle sur la crête de la falaise ouest, sur les nervures blanches du flanc droit de la Tour Aiguille et sur le dessus des nuées. La cascade reste à sa place, voile blanc-gris bleuté à peine lumineux, nimbée d'embruns gris argent. La brume du lac devient d'un gris-bleu sombre, pâlie par endroits par les lumières de la ville, et le lac au fond est presque noir. Sur la paroi ouest, les milliers de fenêtres ambrées et de points cyan brillent plus fort, plus nets contre la falaise sombre, et leurs halos s'étalent dans la brume. Les fines passerelles lointaines ne sont plus que des lignes sombres ponctuées de lumières. La Tour Aiguille se détache, blanc bleuté pâle, sur le fond sombre ; son fanal rouge garde son halo diffus dans les nuées et rosit légèrement la brume autour du sommet. À droite, les fenêtres étroites des façades de béton luisent d'un ambre chaud plus intense, les balises cyan piquent la pénombre, les traînées de ruissellement et les mousses des corniches s'assombrissent en vert-noir et gris. La bande lumineuse ambrée du sas devient la source la plus vive du premier plan : elle baigne le seuil d'un halo humide doré, et derrière le verre trempé embué les silhouettes floues des feuillages verts sont légèrement éclairées de l'intérieur. Sur le caillebotis mouillé, les flaques reflètent des taches ambrées à droite, des éclats cyan et une faible lueur argentée. Le garde-corps rouillé et les câbles noirs se découpent en ombre, et les gouttes sur leurs montants accrochent des points de lumière ambrée et cyan. Les ombres sont profondes, bleu-noir, et les matières perdent leurs couleurs chaudes, sauf là où les lampes les touchent. Rien n'apparaît, rien ne disparaît, rien ne bouge : passerelle vide, aucune personne, aucun animal, aucun véhicule, aucun objet nouveau."
+  }
+}
