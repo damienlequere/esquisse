@@ -17,6 +17,7 @@ import {
   isNight,
   itemName,
   NIGHT_FADE,
+  nightEffects,
   type ObjectAction,
   objectActions,
   objectMenuPlace,
@@ -33,7 +34,7 @@ import {
 import { useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { cssInterop } from "nativewind";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import {
   BackHandler,
   Image,
@@ -164,6 +165,11 @@ export const Scene = ({
   const { conversation, inventory, flags, searching, toast, logbook } = state;
   // Whether it shows its night (see isNight).
   const night = isNight(data, state);
+  const nightShown = night && images.night !== undefined;
+  const effects = useMemo(
+    () => (nightShown ? nightEffects(scene.effects ?? []) : (scene.effects ?? [])),
+    [nightShown, scene.effects],
+  );
 
   // Leaving the scene, from the general menu, for the home screen.
   const router = useRouter();
@@ -249,11 +255,13 @@ export const Scene = ({
         >
           <Image source={images.background} style={{ width: "100%", height: "100%" }} />
           {images.night && <NightImage source={images.night} shown={night} />}
-          {/* The animations are the day's: none at night. */}
-          {scene.effects && !night && Platform.OS !== "web" && (
+          {/* The animations, drawn from the night's image once it shows (see
+              nightEffects). */}
+          {effects.length > 0 && Platform.OS !== "web" && (
             <Effects
-              effects={scene.effects}
-              background={images.background}
+              key={nightShown ? "night" : "day"}
+              effects={effects}
+              background={nightShown && images.night ? images.night : images.background}
               files={images.effects}
               size={image}
             />

@@ -657,7 +657,8 @@ the scene's folder, white where it moves, from the background's original
 (`sources/fond.jpg`) at the size of `fond.webp`. The selected animation's
 mask, as last saved, is tinted pink over the image. Removing an animation
 removes its images. The outline lists the animations, an animation with no zone
-or not saved yet said so; ▶ Play scene plays them. They play by day only.
+or not saved yet said so; ▶ Play scene plays them. At night they play over
+the night's image, drawn from it, all but the drifting sky.
 
 Running it again on an existing scene asks, then deletes it and starts over.
 Its new brief, title, intro, style, light and background are in its

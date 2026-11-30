@@ -19,6 +19,7 @@ import {
   isNight,
   itemName,
   NIGHT_FADE,
+  nightEffects,
   type ObjectAction,
   objectActions,
   objectMenuPlace,
@@ -41,6 +42,7 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -104,6 +106,11 @@ export const Scene = ({
   const layout = sceneLayout(data);
   // Whether it shows its night (see isNight).
   const night = isNight(data, state);
+  const nightShown = night && images.night !== undefined && !capsule;
+  const effects = useMemo(
+    () => (nightShown ? nightEffects(scene.effects ?? []) : (scene.effects ?? [])),
+    [nightShown, scene.effects],
+  );
   const { conversation, inventory, flags, searching, toast, logbook } = state;
   const router = useRouter();
 
@@ -212,9 +219,15 @@ export const Scene = ({
             style={{ "--night-fade": `${NIGHT_FADE}ms` } as CSSProperties}
           />
         )}
-        {/* The animations are the day's: none at night. */}
-        {scene.effects && !night && (
-          <Effects effects={scene.effects} background={images.background} files={images.effects} />
+        {/* The animations, drawn from the night's image once it shows (see
+            nightEffects). */}
+        {effects.length > 0 && (
+          <Effects
+            key={nightShown ? "night" : "day"}
+            effects={effects}
+            background={nightShown && images.night ? images.night : images.background}
+            files={images.effects}
+          />
         )}
         <div className={styles.layer}>
           {layout.objects.map(

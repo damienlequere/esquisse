@@ -199,6 +199,10 @@ const SHADERS = {
 export const effectShader = (kind: string): string | undefined =>
   Object.hasOwn(SHADERS, kind) ? SHADERS[kind as EffectKind] : undefined;
 
+// The animations that go on at night, drawn from the night's image (same
+// framing: their masks fit it): all but the drifting sky, a day's sky.
+export const nightEffects = (effects: Effect[]) => effects.filter((e) => e.kind !== "sky");
+
 // An effect's own images, in the order its shader takes them after the
 // background: assets/scenes/<scene>/<file>.webp. The rain has none.
 export const effectFiles = (e: Pick<Effect, "id" | "kind">) =>
