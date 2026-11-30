@@ -4,10 +4,10 @@
 // order the links reach them, then the others, then the scenes of the plan not
 // painted yet, to paint. Each card has its picture, its title, its exits, each
 // one led by its select to a scene of the game or left closed, and the scenes
-// that lead to it. A click on a card's picture selects it: it grows, its image
-// whole, with a button to edit it.
+// that lead to it. A click on a card's picture selects it: it grows by half,
+// outlined, with a button to edit it.
 
-import { type Game, sceneExits, sceneRatio } from "@esquisse/engine";
+import { type Game, sceneExits } from "@esquisse/engine";
 import Link from "next/link";
 import { useMemo } from "react";
 import type { StudioGame } from "../../lib/types.ts";
@@ -75,7 +75,7 @@ export const SceneCards = ({
     return <p className="text-sm text-zinc-500">No scene yet: + New scene paints one.</p>;
 
   return (
-    <div className="grid grid-flow-dense grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] items-start gap-4">
+    <div className="grid grid-flow-dense grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] items-start gap-4">
       {order(painted, game).map((id) => {
         const s = studio.scenes[id];
         if (s === undefined) return null;
@@ -85,31 +85,24 @@ export const SceneCards = ({
           <div
             key={id}
             className={cx(
+              // Two columns of the grid, three selected: half as large again.
               "overflow-hidden rounded-lg border bg-zinc-900",
-              on
-                ? "col-span-2 border-sky-400 ring-2 ring-sky-400/40"
-                : playing === id
-                  ? "border-zinc-300"
-                  : "border-zinc-800",
+              on ? "col-span-3 border-zinc-800 outline-[0.25rem] outline-zinc-100" : "col-span-2",
+              !on && (playing === id ? "border-zinc-300" : "border-zinc-800"),
             )}
           >
             <button
               type="button"
               onClick={() => onSelect(on ? undefined : id)}
               title={on ? "Click to let it go" : "Click to select it"}
-              // Selected, the whole image, at its ratio, up to most of the screen.
-              className={cx(
-                "relative block w-full bg-zinc-950",
-                on ? "max-h-[70vh]" : "aspect-video bg-zinc-800",
-              )}
-              style={on ? { aspectRatio: sceneRatio(s.data.scene) } : undefined}
+              className="relative block aspect-video w-full bg-zinc-800"
             >
               {s.images.background && (
                 <img
                   src={s.images.background}
                   alt=""
                   draggable={false}
-                  className={cx("size-full", on ? "object-contain" : "object-cover")}
+                  className="size-full object-cover"
                 />
               )}
               {game.start === id && (
@@ -193,7 +186,7 @@ export const SceneCards = ({
       {planned.map((plan) => (
         <div
           key={plan.id}
-          className="overflow-hidden rounded-lg border border-dashed border-zinc-700 bg-zinc-900/60"
+          className="col-span-2 overflow-hidden rounded-lg border border-dashed border-zinc-700 bg-zinc-900/60"
         >
           <div
             className="aspect-video overflow-hidden p-3 text-xs text-zinc-500"

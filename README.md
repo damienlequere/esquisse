@@ -88,8 +88,9 @@ saves a scene. Commit as usual once done (see Committing).
   them, then the plan's scenes not painted yet (Paint); each exit on a card led
   by its select to a scene or left closed, the scenes leading to it written
   below its title (from …); a scene **selected** by a click on its card's
-  picture (again, or Escape, lets it go), its card twice as wide, its image
-  whole, with Edit the scene below its exits;
+  picture (again, or Escape, lets it go), its card half as large again,
+  its image cropped as the others, outlined in light grey,
+  with Edit the scene below its exits;
   in a panel on the right, kept in view, the game **checked** as
   `pnpm check-world` checks it, on what is being edited, and below it what the
   game was generated from (Prompts: only the game's own, its brief, art
