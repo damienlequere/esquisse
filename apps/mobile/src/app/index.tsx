@@ -41,7 +41,7 @@ export default function Home() {
       <StatusBar style="light" />
       <ScrollView contentContainerClassName="px-5 pt-12 pb-16">
         <Text className="text-xs font-medium uppercase tracking-[4px] text-stone-400">
-          {ids.length} {ids.length === 1 ? "game" : "games"}
+          {ids.length} {ids.length === 1 ? "world" : "worlds"}
         </Text>
         <Text className="mt-3 font-serif text-5xl font-semibold text-stone-100">{APP_NAME}</Text>
         <Text className="mt-3 text-lg text-stone-300">{TAGLINE}</Text>

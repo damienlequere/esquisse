@@ -49,6 +49,8 @@ export type StudioSummary = {
   // The scenes of its plan, if generate-world made it.
   planned: string[];
   thumbnail?: string;
+  // The start of its first scene's intro, under its title on its card.
+  intro?: string;
 };
 
 // ── The generator's commands, run by the studio (see lib/server/jobs.ts) ─────

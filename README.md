@@ -79,6 +79,10 @@ reads and writes the same files as the generator, formatted by Biome, and writes
 the lists of both apps again (`content/worlds/index.ts`, `images.ts`) after it
 saves a scene. Commit as usual once done (see Committing).
 
+- **The worlds** (`/`): dark, as the apps' home screen: each world a card, its
+  first scene's background as its cover, shaded to black below, with its
+  title, the start of that scene's intro, its id and its scenes' count, and
+  Open →; the header over the first world's cover, blurred; Generate a world.
 - **A game** (`/worlds/<game>`): its title and its first scene; its **scenes**,
   each a card in a grid, the start first, then in the order the links reach
   them, then the plan's scenes not painted yet (Paint); each exit on a card led

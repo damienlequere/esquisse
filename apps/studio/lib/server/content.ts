@@ -147,6 +147,10 @@ export const listGames = (): StudioSummary[] =>
         scenes,
         planned: (game.generation?.scenes ?? []).map((s) => s.id),
         thumbnail: first === undefined ? undefined : media(join(sceneDir(id, first), "fond.webp")),
+        intro:
+          first === undefined
+            ? undefined
+            : readJson<Scene>(join(sceneDir(id, first), "scene.json")).intro,
       },
     ];
   });

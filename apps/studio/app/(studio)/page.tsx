@@ -85,54 +85,86 @@ export default function Home() {
     };
   }, [ids, onDone, reload]);
 
+  const backdrop = games?.find((g) => g.thumbnail)?.thumbnail;
   return (
-    <main className={cx(PAGE, "px-6 py-10")}>
-      <header className="mb-8 flex items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-white">Esquisse Studio</h1>
-          <p className="mt-1 text-sm text-zinc-500">
-            content/worlds, edited in place. Commit as usual when you are done.
-          </p>
-        </div>
-        <Button variant="primary" onClick={() => setCreating(true)}>
-          Generate a world
-        </Button>
-      </header>
-      {error && <p className="text-sm text-red-300">{error}</p>}
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4">
-        {games?.map((g) => (
-          <li key={g.id}>
-            <Link
-              href={`/worlds/${g.id}`}
-              className="group block overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 transition hover:border-zinc-600"
-            >
-              <div className="aspect-[4/3] overflow-hidden bg-zinc-800">
-                {g.thumbnail && (
-                  <img
-                    src={g.thumbnail}
-                    alt=""
-                    className="size-full object-cover opacity-80 transition group-hover:opacity-100"
-                  />
-                )}
-              </div>
-              <div className="p-3">
-                <p className="font-medium text-zinc-100">{g.title}</p>
-                <p className="mt-0.5 text-xs text-zinc-500">
-                  {g.id} · {g.scenes.length} scene{g.scenes.length === 1 ? "" : "s"}
-                  {g.planned.length > g.scenes.length &&
-                    ` · ${g.planned.length - g.scenes.length} planned`}
-                </p>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <div className="relative min-h-dvh overflow-hidden">
+      {backdrop && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 -top-16 h-[36rem] bg-cover bg-center opacity-40 blur-2xl saturate-50"
+          style={{ backgroundImage: `url(${backdrop})` }}
+        />
+      )}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[40rem] bg-gradient-to-b from-zinc-950/30 via-zinc-950/80 to-zinc-950"
+      />
+      <main className={cx(PAGE, "relative px-6 pt-16 pb-20 sm:px-8 sm:pt-20")}>
+        <header className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <p className="text-xs font-medium tracking-[0.3em] text-zinc-400 uppercase">
+              {games ? `${games.length} ${games.length === 1 ? "world" : "worlds"}` : "Worlds"}
+            </p>
+            <h1 className="mt-3 font-serif text-5xl font-semibold tracking-tight text-white">
+              Esquisse Studio
+            </h1>
+            <p className="mt-3 text-sm text-zinc-400">
+              content/worlds, edited in place. Commit as usual when you are done.
+            </p>
+          </div>
+          <Button variant="primary" onClick={() => setCreating(true)}>
+            Generate a world
+          </Button>
+        </header>
+        {error && <p className="mt-6 text-sm text-red-300">{error}</p>}
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+          {games?.map((g) => {
+            const planned = g.planned.length - g.scenes.length;
+            return (
+              <li key={g.id}>
+                <Link
+                  href={`/worlds/${g.id}`}
+                  className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl bg-zinc-900 shadow-2xl shadow-black/50 ring-1 ring-white/10"
+                >
+                  {g.thumbnail && (
+                    <img
+                      src={g.thumbnail}
+                      alt=""
+                      className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/0" />
+                  <div className="relative p-6">
+                    <h2 className="font-serif text-3xl font-semibold leading-tight text-white">
+                      {g.title}
+                    </h2>
+                    {g.intro && (
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-300">
+                        {g.intro}
+                      </p>
+                    )}
+                    <div className="mt-5 flex items-center justify-between gap-4">
+                      <span className="text-xs text-zinc-400">
+                        {g.id} · {g.scenes.length} scene{g.scenes.length === 1 ? "" : "s"}
+                        {planned > 0 && ` · ${planned} planned`}
+                      </span>
+                      <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-zinc-950 transition-colors group-hover:bg-zinc-200">
+                        Open <span aria-hidden>→</span>
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </main>
       <Dialog open={creating} onClose={() => setCreating(false)} wide>
         {creating && (
           <NewGame taken={games?.map((g) => g.id) ?? []} onStarted={() => setCreating(false)} />
         )}
       </Dialog>
-    </main>
+    </div>
   );
 }
 
