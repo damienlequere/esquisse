@@ -1,14 +1,16 @@
 "use client";
 
 // What is selected in a scene, in fields: an object (its name, its actions,
-// what it holds), a character (its place, its dialogue, its layer), or the
-// scene itself (its texts, its back button, what it was generated from).
+// what it holds), a character (its place, its dialogue, its layer), an
+// animation (what it does, its zones), or the scene itself (its texts, its
+// back button, what it was generated from).
 
 import {
   type Box,
   boxPoints,
   type Character,
   CONTAINER_SLOTS,
+  type Effect,
   type Items,
   type ObjectAction,
   type ObjectBox,
@@ -18,7 +20,8 @@ import {
 } from "@esquisse/engine";
 import { type ReactNode, useEffect, useState } from "react";
 import { Button, cx, Field, FoldedSection, Section, TextArea } from "../ui.tsx";
-import { polygonBox } from "./Canvas.tsx";
+import { polygonBox, withBox } from "./Canvas.tsx";
+import { effectInfo } from "./effects.ts";
 
 const ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 
@@ -890,5 +893,144 @@ export const SceneForm = ({ doc, onChange }: { doc: SceneData; onChange: Change 
         </div>
       </FoldedSection>
     </>
+  );
+};
+
+// ── An animation ──────────────────────────────────────────────────────────────
+
+export const EffectForm = ({
+  doc,
+  effect,
+  zone,
+  drawing,
+  saved,
+  onChange,
+  onDraw,
+  onSelectZone,
+  onRemove,
+}: {
+  doc: SceneData;
+  effect: Effect;
+  // The zone selected, if one is.
+  zone?: number;
+  // Whether a press on the image draws a zone.
+  drawing: boolean;
+  // Whether its mask is on disk.
+  saved: boolean;
+  onChange: Change;
+  onDraw(): void;
+  onSelectZone(zone: number | undefined): void;
+  onRemove(): void;
+}) => {
+  const info = effectInfo(effect.kind);
+  const zones = effect.zones;
+  const box = zone === undefined ? undefined : zones?.[zone];
+  return (
+    <Section title={`${info?.label ?? effect.kind} · ${effect.id}`}>
+      <div className="flex flex-col gap-3">
+        {info && (
+          <>
+            <p className="text-xs text-zinc-300">{info.what}</p>
+            <p className="text-xs text-zinc-500">{info.needs}</p>
+          </>
+        )}
+        {effect.detect && (
+          <p className="text-xs text-zinc-500">Found by an older generator: {effect.detect}</p>
+        )}
+        {zones === undefined && info?.zoned && (
+          <p className="text-xs text-zinc-500">
+            Its mask was made without zones: draw one to make it again from them.
+          </p>
+        )}
+        {(zones !== undefined || info?.zoned) && (
+          <Field
+            label={`Zones (${zones?.length ?? 0})`}
+            hint="Its mask is made from them when the scene is saved, and shown tinted on the image as last saved"
+          >
+            {() => (
+              <div className="flex flex-col gap-1">
+                {(zones ?? []).map((z, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => onSelectZone(zone === i ? undefined : i)}
+                    className={cx(
+                      "rounded border px-2 py-1 text-left text-xs",
+                      zone === i
+                        ? "border-sky-500 bg-sky-500/15 text-sky-200"
+                        : "border-zinc-800 text-zinc-300 hover:bg-zinc-800",
+                    )}
+                  >
+                    Zone {i + 1} · {z.points ? `polygon, ${z.points.length} corners` : "box"}
+                  </button>
+                ))}
+                <div className="flex gap-2">
+                  <Button className="text-xs" onClick={onDraw}>
+                    {drawing ? "Drawing: drag on the image (Esc)" : "+ Zone"}
+                  </Button>
+                </div>
+                {zones !== undefined && zones.length > 0 && !saved && (
+                  <p className="text-xs text-zinc-500">Save to see its mask.</p>
+                )}
+              </div>
+            )}
+          </Field>
+        )}
+        {box !== undefined && zone !== undefined && (
+          <Field
+            label="Shape"
+            hint={
+              box.points
+                ? "Drag its corners; the dot in the middle of an edge adds one, a double click on a corner removes it"
+                : "A polygon follows the image with oblique edges"
+            }
+          >
+            {() => (
+              <div className="flex gap-1">
+                {(["box", "polygon"] as const).map((shape) => {
+                  const on = (shape === "polygon") === (box.points !== undefined);
+                  return (
+                    <button
+                      key={shape}
+                      type="button"
+                      onClick={() => {
+                        if (on) return;
+                        const { points: _, ...bounds } = box;
+                        onChange(
+                          withBox(
+                            doc,
+                            { kind: "zone", effect: effect.id, index: zone },
+                            shape === "polygon" ? polygonBox(boxPoints(box)) : bounds,
+                          ),
+                          `${effect.id}#${zone}:shape`,
+                        );
+                      }}
+                      className={cx(
+                        "rounded border px-2 py-1 text-xs capitalize",
+                        on
+                          ? "border-sky-500 bg-sky-500/15 text-sky-200"
+                          : "border-zinc-700 text-zinc-300 hover:bg-zinc-800",
+                      )}
+                    >
+                      {shape}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </Field>
+        )}
+        <p className="text-xs text-zinc-500">
+          It plays by day, not at night: ▶ Play scene shows it, once saved.
+        </p>
+        {zone !== undefined && (
+          <div>
+            <Button variant="danger" className="text-xs" onClick={onRemove}>
+              Delete animation
+            </Button>
+          </div>
+        )}
+      </div>
+    </Section>
   );
 };

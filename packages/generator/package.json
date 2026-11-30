@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./art": "./src/art.ts"
+    "./art": "./src/art.ts",
+    "./masks": "./src/masks.ts"
   },
   "scripts": {
     "generate-world": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/generate-world.ts",

@@ -1,6 +1,8 @@
 // Written by packages/generator/src/generate-scene.ts: do not edit by hand.
 
+import newWorldScenePasserelleDesBrumesCascade from "./new-world/scenes/passerelle-des-brumes/cascade.webp";
 import newWorldScenePasserelleDesBrumesFond from "./new-world/scenes/passerelle-des-brumes/fond.webp";
+import newWorldScenePasserelleDesBrumesLueur from "./new-world/scenes/passerelle-des-brumes/lueur.webp";
 import newWorldScenePasserelleDesBrumesNuit from "./new-world/scenes/passerelle-des-brumes/nuit.webp";
 import newWorldSceneSerreSuspendueFond from "./new-world/scenes/serre-suspendue/fond.webp";
 import newWorldSceneSerreSuspendueNuit from "./new-world/scenes/serre-suspendue/nuit.webp";
@@ -45,7 +47,11 @@ export const gameImages = {
         background: newWorldScenePasserelleDesBrumesFond,
         night: newWorldScenePasserelleDesBrumesNuit,
         characters: {},
-        effects: {},
+        effects: {
+          cascade: [newWorldScenePasserelleDesBrumesCascade],
+          pluie: [],
+          lueur: [newWorldScenePasserelleDesBrumesLueur],
+        },
       },
       "serre-suspendue": {
         background: newWorldSceneSerreSuspendueFond,

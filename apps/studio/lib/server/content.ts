@@ -4,7 +4,15 @@
 // scene is saved. Only on the server.
 
 import { execFile } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import {
@@ -15,6 +23,7 @@ import {
   type ObjectBoxes,
   type Scene,
 } from "@esquisse/engine";
+import { effectMask, isZoned } from "@esquisse/generator/masks";
 import type { StudioGame, StudioScene, StudioSummary } from "../types.ts";
 
 const run = promisify(execFile);
@@ -218,6 +227,10 @@ export const writeScene = async (game: string, id: string, value: unknown) => {
     throw new HttpError(400, "A scene has objects and characters");
   for (const o of scene.objects) checkId(o.id);
   for (const c of scene.characters) checkId(c.id);
+  for (const e of scene.effects ?? [])
+    if (["fond", "nuit", ...scene.characters.map((c) => c.id)].includes(checkId(e.id)))
+      throw new HttpError(400, `The animation « ${e.id} » would take another image's file`);
+  const before = readJson<Scene>(join(dir, "scene.json"));
   const files = {
     [join(dir, "scene.json")]: scene,
     [join(dir, "objects.json")]: value.objects,
@@ -225,7 +238,40 @@ export const writeScene = async (game: string, id: string, value: unknown) => {
   };
   for (const [file, content] of Object.entries(files)) writeFileSync(file, json(content));
   await format(Object.keys(files));
+  await writeMasks(dir, before, scene);
   await writeRegistries();
+};
+
+// The masks of the animations drawn on zones, made again when their zones or
+// their kind changed, or when it is missing; those of the animations removed,
+// removed.
+const writeMasks = async (dir: string, before: Scene, scene: Scene) => {
+  const sharp = (await import("sharp")).default;
+  const previous = new Map((before.effects ?? []).map((e) => [e.id, e]));
+  const kept = new Set((scene.effects ?? []).map((e) => e.id));
+  for (const e of before.effects ?? [])
+    if (!kept.has(e.id))
+      for (const f of effectFiles(e)) rmSync(join(dir, `${f}.webp`), { force: true });
+  const todo = (scene.effects ?? []).filter((e) => {
+    if (!isZoned(e.kind) || e.zones === undefined) return false;
+    const old = previous.get(e.id);
+    return (
+      !existsSync(join(dir, `${e.id}.webp`)) ||
+      old?.kind !== e.kind ||
+      JSON.stringify(old.zones) !== JSON.stringify(e.zones)
+    );
+  });
+  if (todo.length === 0) return;
+  // The original if there is one, the apps' image otherwise, at the apps' size.
+  const original = join(dir, "sources", "fond.jpg");
+  const background = readFileSync(existsSync(original) ? original : join(dir, "fond.webp"));
+  const { width = 0, height = 0 } = await sharp(join(dir, "fond.webp")).metadata();
+  for (const e of todo)
+    if (isZoned(e.kind))
+      writeFileSync(
+        join(dir, `${e.id}.webp`),
+        await effectMask(e.kind, e.zones ?? [], background, { width, height }),
+      );
 };
 
 // A character's layer, from an image with its transparency: its original in

@@ -154,10 +154,46 @@ half4 main(float2 xy) {
 }
 `;
 
-const SHADERS = { firelight: FIRELIGHT, sky: SKY, glow: GLOW, rain: RAIN } satisfies Record<
-  EffectKind,
-  string
->;
+// A waterfall: the water painted in its mask falls, its picture slid down
+// again and again over WATER_DROP image heights, each WATER_CYCLE seconds, in
+// two phases half a cycle apart that fade into each other, so that it never
+// jumps back; a slight shimmer across it, and paler streaks that fall faster.
+// Only what is surely water is slid in: above its top, the image stays as it is.
+// Its image: its mask, white where the water is.
+const WATER_DROP = 0.05;
+const WATER_CYCLE = 0.7;
+
+const WATERFALL = `${HEADER}
+uniform shader mask;
+
+half4 water(float2 xy, float phase) {
+  float2 from = xy - float2(0.0, phase * ${WATER_DROP} * size.y);
+  return mask.eval(from).r > 0.6 ? image.eval(from) : image.eval(xy);
+}
+
+half4 main(float2 xy) {
+  float m = mask.eval(xy).r;
+  if (m < 0.004) return half4(0.0);
+  float2 uv = xy / size.y;
+  float t = time / ${WATER_CYCLE};
+  float shimmer = (noise(float2(uv.x * 160.0, uv.y * 12.0 - time * 3.0)) - 0.5) * 0.0015 * size.y;
+  float2 at = xy + float2(shimmer, 0.0);
+  float a = fract(t);
+  float b = fract(t + 0.5);
+  half4 color = mix(water(at, a), water(at, b), half(abs(2.0 * a - 1.0)));
+  float streak = noise(float2(uv.x * 90.0, uv.y * 7.0 - time * 5.0));
+  color.rgb *= half(0.94 + 0.16 * smoothstep(0.55, 0.95, streak));
+  return clamp(color, 0.0, 1.0) * half(m);
+}
+`;
+
+const SHADERS = {
+  firelight: FIRELIGHT,
+  sky: SKY,
+  glow: GLOW,
+  rain: RAIN,
+  waterfall: WATERFALL,
+} satisfies Record<EffectKind, string>;
 
 // The shader of a kind of effect; none for a kind this version does not know.
 export const effectShader = (kind: string): string | undefined =>

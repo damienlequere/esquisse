@@ -110,6 +110,7 @@ saves a scene. Commit as usual once done (see Committing).
   `characters.json`); and in fields, each object's label, actions (`exit`,
   `sets`, `requires`, `search`), what it holds from the game's items, each
   character's dialogue, and the scene's title, intro, opening and back button.
+  Its **animations** too (see Animating a scene): + Animation lists them.
   ▶ Play scene, before Remove, plays it alone in its own window, the size of
   a phone, as it is edited, saved or not (↺ Play again once it plays). Remove
   asks « Are you sure? », with Cancel and Yes, remove it. Ctrl+Z undoes, Ctrl+S
@@ -350,6 +351,7 @@ $ pnpm check-world
 | `packages/generator/src/generate-world.ts` | A new game: its plan, then each of its scenes as generate-scene makes one, kept in its `world.json` |
 | `packages/generator/src/link-world.ts` | A game linked from its plan: each exit's threshold found in its scene, made an object, and the game's links |
 | `packages/generator/src/generate-night.ts` | Each scene's night, its background painted again, listed for both apps |
+| `packages/generator/src/masks.ts` | The masks of a scene's animations, made from the zones drawn in the studio |
 | `packages/generator/src/write-game.ts`, `session.ts` | The game's plan with Claude; what both commands share (the questions, a background painted until validated, saved) |
 | `packages/generator/src/write-scene.ts`, `paint.ts`, `registry.ts` | The writing with Claude, the image with Gemini and the renders, the generated lists |
 
@@ -626,8 +628,36 @@ What is validated is saved (`scene.json`, an empty `objects.json` and
 is listed for both apps (`content/worlds/index.ts`, `content/worlds/images.ts`).
 
 The objects, the characters and the animations are not generated: they are
-written in `scene.json` (and the objects' boxes in `objects.json`) by hand.
-`pnpm show-scene` shows where they fall on the background.
+written in `scene.json` (and the objects' boxes in `objects.json`) by hand, or
+in the studio. `pnpm show-scene` shows where they fall on the background.
+
+## Animating a scene
+
+In the studio, on a scene's page, **+ Animation** lists what the game can
+animate in its background (`packages/engine/src/scenes/effects.ts`), each with
+what it does and what the painting needs for it
+(`apps/studio/components/scene/effects.ts`):
+
+| Animation | Kind | What moves |
+| --- | --- | --- |
+| Flickering firelight | `firelight` | In its zones, the lights painted lit and orange (windows, lanterns, a hearth) flicker, each at its own pace, with their glow on the wall |
+| Red glow | `glow` | In its zones, a painted red glow is out most of the time, its reds a cold grey, and comes back every 30 s |
+| Falling water | `waterfall` | In its zones, the water, paler than what is around it, flows down endlessly, with a shimmer and paler streaks, fading out at the zones' sides and bottom |
+| Rain | `rain` | Fine rain over the whole image, no zone; one per scene |
+
+The drifting sky (`sky`) is not offered: it needs another sky painted, which
+an older generator made. An animation drawn on zones is selected at once, for
+its first zone to be drawn on the image as an object's box; + Zone, in its
+fields, draws another. Its zones are boxes or polygons, moved, resized and
+reshaped as objects' boxes are (Shape), dashed in pink, its own solid once it
+is selected, with its id. They are kept in `scene.json`, in the animation's
+`zones`. When the scene is saved, the mask of each animation whose zones
+changed is made from them (`packages/generator/src/masks.ts`): `<id>.webp` in
+the scene's folder, white where it moves, from the background's original
+(`sources/fond.jpg`) at the size of `fond.webp`. The selected animation's
+mask, as last saved, is tinted pink over the image. Removing an animation
+removes its images. The outline lists the animations, an animation with no zone
+or not saved yet said so; ▶ Play scene plays them. They play by day only.
 
 Running it again on an existing scene asks, then deletes it and starts over.
 Its new brief, title, intro, style, light and background are in its

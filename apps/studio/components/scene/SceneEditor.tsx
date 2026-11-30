@@ -2,10 +2,11 @@
 
 // A scene, edited: its image with its objects and characters on it, what is
 // selected in fields, and the scene played beside it as it is being edited.
-// Saved, it is its scene.json, objects.json and characters.json, and the lists
-// of both apps. Its background and its night are painted again from here.
+// Saved, it is its scene.json, objects.json and characters.json, the masks of
+// its animations, and the lists of both apps. Its background and its night are
+// painted again from here.
 
-import type { Box, Character, SceneData, SceneObject } from "@esquisse/engine";
+import type { Box, Character, Effect, SceneData, SceneObject } from "@esquisse/engine";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -17,9 +18,20 @@ import { PlannedScene } from "../game/Generation.tsx";
 import { useJobs } from "../jobs/Jobs.tsx";
 import { draftGame, usePlayWindow } from "../Preview.tsx";
 import { Button, cx, Dialog, Field, FoldedSection, PAGE, Section, TextArea } from "../ui.tsx";
-import { Canvas, type Guides, isExit, type Selection, type Tool, translateBox } from "./Canvas.tsx";
+import {
+  boxOf,
+  Canvas,
+  type Guides,
+  isExit,
+  type Selection,
+  selectionTarget,
+  type Tool,
+  translateBox,
+  withBox,
+} from "./Canvas.tsx";
+import { EFFECTS, effectInfo } from "./effects.ts";
 import { useHistory } from "./history.ts";
-import { CharacterForm, ObjectForm, SceneForm } from "./Inspector.tsx";
+import { CharacterForm, EffectForm, ObjectForm, SceneForm } from "./Inspector.tsx";
 
 const EMPTY: SceneData = {
   scene: {
@@ -71,7 +83,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
   const [tab, setTab] = useState<"selection" | "scene" | "check">("scene");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string>();
-  const [dialog, setDialog] = useState<"repaint" | "remove">();
+  const [dialog, setDialog] = useState<"repaint" | "animation" | "remove">();
   const jobs = useJobs();
   const running = jobs.running(gameId);
   const router = useRouter();
@@ -113,6 +125,37 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
 
   const objectIds = doc.scene.objects.map((o) => o.id);
   const characterIds = doc.scene.characters.map((c) => c.id);
+  const effects = doc.scene.effects ?? [];
+  // The names of the scene's images, which a character's layer or an
+  // animation's mask must not take.
+  const fileIds = [
+    "fond",
+    "nuit",
+    ...characterIds,
+    ...effects.flatMap((e) => [e.id, `${e.id}-devant`]),
+  ];
+  const setEffects = (next: Effect[], key?: string) => {
+    const { effects: _, ...scene } = doc.scene;
+    change({ ...doc, scene: next.length > 0 ? { ...scene, effects: next } : scene }, key);
+  };
+
+  // A new animation: one drawn on zones is selected for its first zone to be
+  // drawn at once.
+  const createEffect = (kind: string) => {
+    const info = effectInfo(kind);
+    if (info === undefined) return;
+    const id = freeId(info.id, fileIds);
+    setEffects([...effects, { id, kind, ...(info.zoned ? { zones: [] } : {}) }]);
+    select({ kind: "effect", id });
+    setTool(info.zoned ? "zone" : "select");
+  };
+
+  const createZone = (effect: string, box: Box) => {
+    const zones = effects.find((e) => e.id === effect)?.zones ?? [];
+    setEffects(effects.map((e) => (e.id === effect ? { ...e, zones: [...zones, box] } : e)));
+    select({ kind: "effect", id: effect, zone: zones.length });
+    setTool("select");
+  };
 
   const createObject = (box: Box) => {
     const id = freeId("objet", objectIds);
@@ -127,7 +170,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
   };
 
   const createCharacter = (anchor: { x: number; y: number }) => {
-    const id = freeId("personnage", characterIds);
+    const id = freeId("personnage", fileIds);
     const character: Character = {
       id,
       name: "Personnage",
@@ -143,6 +186,22 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
 
   const remove = (target: Selection) => {
     if (target === undefined) return;
+    if (target.kind === "effect") {
+      if (target.zone !== undefined) {
+        setEffects(
+          effects.map((e) =>
+            e.id === target.id
+              ? { ...e, zones: (e.zones ?? []).filter((_, i) => i !== target.zone) }
+              : e,
+          ),
+        );
+        setSelection({ kind: "effect", id: target.id });
+      } else {
+        setEffects(effects.filter((e) => e.id !== target.id));
+        setSelection(undefined);
+      }
+      return;
+    }
     if (target.kind === "object") {
       const { [target.id]: _, ...objects } = doc.objects;
       change({
@@ -177,13 +236,11 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
   };
 
   const nudge = (dx: number, dy: number) => {
-    if (selection?.kind === "object") {
-      const b = doc.objects[selection.id];
+    const target = selectionTarget(selection);
+    if (target !== undefined) {
+      const b = boxOf(doc, target);
       if (b === undefined) return;
-      change(
-        { ...doc, objects: { ...doc.objects, [selection.id]: translateBox(b, dx, dy) } },
-        `nudge:${selection.id}`,
-      );
+      change(withBox(doc, target, translateBox(b, dx, dy)), `nudge:${JSON.stringify(target)}`);
     } else if (selection?.kind === "character") {
       change(
         {
@@ -227,7 +284,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
       } else if (mod && e.key === "d") {
         e.preventDefault();
         duplicate(selection);
-      } else if (e.key === "Delete" || e.key === "Backspace") {
+      } else if ((e.key === "Delete" || e.key === "Backspace") && selection !== undefined) {
         e.preventDefault();
         remove(selection);
       } else if (e.key === "Escape") {
@@ -319,6 +376,8 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
     selection?.kind === "character"
       ? doc.scene.characters.find((c) => c.id === selection.id)
       : undefined;
+  const selectedEffect =
+    selection?.kind === "effect" ? effects.find((e) => e.id === selection.id) : undefined;
   const landscape = doc.scene.imageRatio === "16:9";
   // What the game's plan says of this scene, if generate-world made it.
   const plan = studio.game.generation?.scenes.find((s) => s.id === sceneId);
@@ -440,6 +499,14 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
           {toolButton("select", "Select", "V")}
           {toolButton("object", "+ Object", "O")}
           {toolButton("character", "+ Character", "C")}
+          <button
+            type="button"
+            onClick={() => setDialog("animation")}
+            title="Animates a part of the image, or the whole of it"
+            className="rounded px-2 py-1 text-xs text-zinc-300 hover:bg-zinc-800"
+          >
+            + Animation
+          </button>
         </div>
         <span className="h-4 w-px bg-zinc-800" />
         {guide("safe", "Safe zone")}
@@ -480,6 +547,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
           selection={selection}
           onSelect={select}
           missingLayers={(id) => studioScene.images.characters[id] === undefined}
+          savedMasks={studioScene.images.effects}
         />
         <Canvas
           doc={doc}
@@ -491,6 +559,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
           onChange={change}
           onCreateObject={createObject}
           onCreateCharacter={createCharacter}
+          onCreateZone={createZone}
         />
         <aside className="flex w-[24rem] shrink-0 flex-col border-l border-zinc-800">
           <nav className="flex border-b border-zinc-800 px-2">
@@ -539,10 +608,26 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
                   onSelect={(id) => setSelection({ kind: "character", id })}
                   onUpload={(file) => upload(selectedCharacter.id, file)}
                 />
+              ) : selectedEffect && selection?.kind === "effect" ? (
+                <EffectForm
+                  key={selectedEffect.id}
+                  doc={doc}
+                  effect={selectedEffect}
+                  zone={selection.zone}
+                  drawing={tool === "zone"}
+                  saved={studioScene.images.effects[selectedEffect.id] !== undefined}
+                  onChange={change}
+                  onDraw={() => setTool(tool === "zone" ? "select" : "zone")}
+                  onSelectZone={(zone) =>
+                    setSelection({ kind: "effect", id: selectedEffect.id, zone })
+                  }
+                  onRemove={() => remove({ kind: "effect", id: selectedEffect.id })}
+                />
               ) : (
                 <p className="p-4 text-sm text-zinc-500">
-                  Select an object or a character, on the image or in the list. Draw a new object
-                  with <b>+ Object</b> (O); place a character with <b>+ Character</b> (C).
+                  Select an object, a character or an animation, on the image or in the list. Draw a
+                  new object with <b>+ Object</b> (O); place a character with <b>+ Character</b>{" "}
+                  (C).
                 </p>
               ))}
             {tab === "scene" && (
@@ -573,7 +658,11 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
               )}
               <span className="flex-1" />
               <Button variant="danger" className="text-xs" onClick={() => remove(selection)}>
-                Delete
+                {selection.kind === "effect"
+                  ? selection.zone !== undefined
+                    ? "Delete zone"
+                    : "Delete animation"
+                  : "Delete"}
               </Button>
             </div>
           )}
@@ -587,6 +676,15 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
           onSubmit={(orientation, brief) => {
             setDialog(undefined);
             start({ command: "generate-scene", game: gameId, scene: sceneId, orientation, brief });
+          }}
+        />
+      </Dialog>
+      <Dialog open={dialog === "animation"} onClose={() => setDialog(undefined)} wide>
+        <AnimationPicker
+          taken={effects.map((e) => e.kind)}
+          onPick={(kind) => {
+            setDialog(undefined);
+            createEffect(kind);
           }}
         />
       </Dialog>
@@ -626,14 +724,17 @@ const Outline = ({
   selection,
   onSelect,
   missingLayers,
+  savedMasks,
 }: {
   doc: SceneData;
   selection: Selection;
   onSelect(s: Selection): void;
   missingLayers(id: string): boolean;
+  // The masks on disk, by animation.
+  savedMasks: Record<string, string[]>;
 }) => {
   const row = (
-    kind: "object" | "character",
+    kind: "object" | "character" | "effect",
     id: string,
     label: string,
     note: string | undefined,
@@ -644,7 +745,7 @@ const Outline = ({
       <li key={`${kind}:${id}`}>
         <button
           type="button"
-          onClick={() => onSelect({ kind, id })}
+          onClick={() => onSelect({ kind, id } as Selection)}
           className={cx(
             "flex w-full items-center gap-2 px-3 py-1 text-left text-xs",
             on ? "bg-zinc-800 text-white" : "text-zinc-300 hover:bg-zinc-900",
@@ -687,9 +788,28 @@ const Outline = ({
           ),
         )}
       </ul>
+      <h3 className="px-3 pb-1 text-[11px] font-semibold tracking-wide text-zinc-500 uppercase">
+        Animations ({(doc.scene.effects ?? []).length})
+      </h3>
+      <ul className="mb-3">
+        {(doc.scene.effects ?? []).map((e) =>
+          row(
+            "effect",
+            e.id,
+            `${e.id} · ${effectInfo(e.kind)?.label ?? e.kind}`,
+            e.zones !== undefined && e.zones.length === 0
+              ? "no zone"
+              : e.zones !== undefined && savedMasks[e.id] === undefined
+                ? "not saved"
+                : undefined,
+            "bg-fuchsia-400",
+          ),
+        )}
+      </ul>
       <p className="px-3 text-[11px] leading-snug text-zinc-600">
         <span className="text-emerald-400">■</span> exit · <span className="text-zinc-300">■</span>{" "}
-        object · <span className="text-violet-400">■</span> character
+        object · <span className="text-violet-400">■</span> character ·{" "}
+        <span className="text-fuchsia-400">■</span> animation
         <br />
         Arrows nudge (Shift: more), Delete removes, Ctrl+Z undoes.
       </p>
@@ -745,3 +865,33 @@ const Repaint = ({
     </form>
   );
 };
+
+// The animations + Animation adds, each with what it does and what the
+// painting needs for it; rain only once.
+const AnimationPicker = ({ taken, onPick }: { taken: string[]; onPick(kind: string): void }) => (
+  <div className="flex flex-col gap-2">
+    <p className="text-sm text-zinc-300">
+      What should move? An animation drawn on zones is then drawn on the image, as an object&apos;s
+      box; its mask is made from its zones when the scene is saved.
+    </p>
+    {EFFECTS.filter((e) => e.offered).map((e) => {
+      const once = e.kind === "rain" && taken.includes("rain");
+      return (
+        <button
+          key={e.kind}
+          type="button"
+          disabled={once}
+          onClick={() => onPick(e.kind)}
+          className="flex flex-col gap-1 rounded-md border border-zinc-800 px-3 py-2 text-left hover:border-zinc-600 hover:bg-zinc-900 disabled:opacity-40 disabled:hover:bg-transparent"
+        >
+          <span className="text-sm font-medium text-zinc-100">
+            {e.label}
+            {once && <span className="ml-2 text-xs text-zinc-500">already there</span>}
+          </span>
+          <span className="text-xs text-zinc-400">{e.what}</span>
+          <span className="text-xs text-zinc-500">{e.needs}</span>
+        </button>
+      );
+    })}
+  </div>
+);

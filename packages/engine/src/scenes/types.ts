@@ -55,12 +55,14 @@ export type Character = {
 };
 
 // An animation of the background: the shader of its kind is in effects.ts, its
-// images are assets/scenes/<scene>/<file>.webp (see effectFiles there). Its
+// images are <file>.webp in the scene's folder (see effectFiles there). Its
 // kind is one of EffectKind, but read from scene.json it is only a string.
-// Firelight and glow are found by the generator from what detect describes;
-// the rain has nothing to find.
-export type EffectKind = "firelight" | "sky" | "glow" | "rain";
-export type Effect = { id: string; kind: string; detect?: string };
+// Firelight, glow and waterfall apply to zones the author draws in the studio
+// (boxes or polygons, as objects' boxes), their mask made from them when the
+// scene is saved (see masks.ts in packages/generator); the rain covers the
+// whole image. detect: what an older generator found it from, in words.
+export type EffectKind = "firelight" | "sky" | "glow" | "rain" | "waterfall";
+export type Effect = { id: string; kind: string; detect?: string; zones?: ObjectBox[] };
 
 export type Scene = {
   // What the scene was written from, by the generator (packages/generator).

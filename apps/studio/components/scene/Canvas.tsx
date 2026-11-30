@@ -5,7 +5,9 @@
 // what a phone and a tablet crop. Boxes are drawn, moved and resized here, in
 // fractions of the image, as the apps place them. An object's box can be made a
 // polygon (see ObjectBox): its corners are then dragged one by one, the handle
-// in the middle of an edge adds one, a double click on one removes it.
+// in the middle of an edge adds one, a double click on one removes it. The
+// animations drawn on zones (see Effect) have theirs here too, edited the same
+// way, and the selected one its mask, as last saved, tinted over the image.
 
 import {
   type Box,
@@ -21,9 +23,51 @@ import {
 import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react";
 import type { StudioImages } from "../../lib/types.ts";
 import { cx } from "../ui.tsx";
+import { effectInfo } from "./effects.ts";
 
-export type Selection = { kind: "object" | "character"; id: string } | undefined;
-export type Tool = "select" | "object" | "character";
+export type Selection =
+  | { kind: "object" | "character"; id: string }
+  // An animation, and one of its zones.
+  | { kind: "effect"; id: string; zone?: number }
+  | undefined;
+export type Tool = "select" | "object" | "character" | "zone";
+
+// What a box or a polygon belongs to: an object (objects.json), or an
+// animation's zone (scene.json).
+export type Target =
+  | { kind: "object"; id: string }
+  | { kind: "zone"; effect: string; index: number };
+
+export const targetKey = (t: Target) => (t.kind === "object" ? t.id : `${t.effect}#${t.index}`);
+
+export const boxOf = (doc: SceneData, t: Target): ObjectBox | undefined =>
+  t.kind === "object"
+    ? doc.objects[t.id]
+    : doc.scene.effects?.find((e) => e.id === t.effect)?.zones?.[t.index];
+
+// The scene with a target's box or polygon changed.
+export const withBox = (doc: SceneData, t: Target, box: ObjectBox): SceneData =>
+  t.kind === "object"
+    ? { ...doc, objects: { ...doc.objects, [t.id]: box } }
+    : {
+        ...doc,
+        scene: {
+          ...doc.scene,
+          effects: (doc.scene.effects ?? []).map((e) =>
+            e.id === t.effect
+              ? { ...e, zones: (e.zones ?? []).map((z, i) => (i === t.index ? box : z)) }
+              : e,
+          ),
+        },
+      };
+
+// What the selection's box or polygon is, if it has one.
+export const selectionTarget = (selection: Selection): Target | undefined =>
+  selection?.kind === "object"
+    ? { kind: "object", id: selection.id }
+    : selection?.kind === "effect" && selection.zone !== undefined
+      ? { kind: "zone", effect: selection.id, index: selection.zone }
+      : undefined;
 export type Guides = { safe: boolean; phone: boolean; tablet: boolean; night: boolean };
 
 const DEFAULT_ASPECT = 0.4;
@@ -106,22 +150,23 @@ const resize = (b: Box, handle: Handle, dx: number, dy: number): Box => ({
 });
 
 type Drag =
-  | { type: "move-object"; id: string; start: ObjectBox; from: { x: number; y: number } }
+  | { type: "move-box"; target: Target; start: ObjectBox; from: { x: number; y: number } }
   | {
       type: "vertex";
-      id: string;
+      target: Target;
       index: number;
       start: ObjectBox;
       from: { x: number; y: number };
     }
   | {
-      type: "resize-object";
-      id: string;
+      type: "resize-box";
+      target: Target;
       handle: Handle;
       start: Box;
       from: { x: number; y: number };
     }
-  | { type: "draw"; from: { x: number; y: number }; id?: string }
+  // A new object, an object's first box (id), or an animation's new zone.
+  | { type: "draw"; from: { x: number; y: number }; id?: string; zoneOf?: string }
   | {
       type: "move-character";
       id: string;
@@ -143,6 +188,7 @@ export const Canvas = ({
   onChange,
   onCreateObject,
   onCreateCharacter,
+  onCreateZone,
 }: {
   doc: SceneData;
   images: StudioImages;
@@ -154,6 +200,7 @@ export const Canvas = ({
   onChange(doc: SceneData, key: string): void;
   onCreateObject(box: Box): void;
   onCreateCharacter(anchor: { x: number; y: number }): void;
+  onCreateZone(effect: string, box: Box): void;
 }) => {
   const { scene, objects, aspects } = doc;
   const ratio = sceneRatio(scene);
@@ -165,7 +212,7 @@ export const Canvas = ({
   const [drawn, setDrawn] = useState<Box>();
   const gesture = useRef(0);
   // The last corner pressed, and when: pressed again soon, it is removed.
-  const lastVertex = useRef<{ id: string; index: number; time: number }>(undefined);
+  const lastVertex = useRef<{ key: string; index: number; time: number }>(undefined);
 
   // The image as large as its space allows, in its proportions.
   useEffect(() => {
@@ -204,25 +251,19 @@ export const Canvas = ({
     const dy = p.y - drag.from.y;
     const key = `gesture-${gesture.current}`;
     switch (drag.type) {
-      case "move-object":
-        onChange(
-          { ...doc, objects: { ...objects, [drag.id]: translateBox(drag.start, dx, dy) } },
-          key,
-        );
+      case "move-box":
+        onChange(withBox(doc, drag.target, translateBox(drag.start, dx, dy)), key);
         break;
       case "vertex": {
         const points = boxPoints(drag.start).map((q, i) =>
           i === drag.index ? { x: q.x + dx, y: q.y + dy } : q,
         );
-        onChange({ ...doc, objects: { ...objects, [drag.id]: polygonBox(points) } }, key);
+        onChange(withBox(doc, drag.target, polygonBox(points)), key);
         break;
       }
-      case "resize-object":
+      case "resize-box":
         onChange(
-          {
-            ...doc,
-            objects: { ...objects, [drag.id]: normalize(resize(drag.start, drag.handle, dx, dy)) },
-          },
+          withBox(doc, drag.target, normalize(resize(drag.start, drag.handle, dx, dy))),
           key,
         );
         break;
@@ -271,7 +312,8 @@ export const Canvas = ({
   const onPointerUp = () => {
     if (drag?.type === "draw" && drawn !== undefined) {
       const big = drawn.x1 - drawn.x0 > 0.01 && drawn.y1 - drawn.y0 > 0.01;
-      if (big && drag.id !== undefined)
+      if (big && drag.zoneOf !== undefined) onCreateZone(drag.zoneOf, drawn);
+      else if (big && drag.id !== undefined)
         onChange({ ...doc, objects: { ...objects, [drag.id]: drawn } }, `draw-${gesture.current}`);
       else if (big) onCreateObject(drawn);
     }
@@ -287,6 +329,16 @@ export const Canvas = ({
       selection?.kind === "object" && objects[selection.id] === undefined
         ? selection.id
         : undefined;
+    // An animation drawn on zones, selected: with the zone tool, or while it
+    // has none, a press draws one.
+    const zoned =
+      selection?.kind === "effect"
+        ? scene.effects?.find((e) => e.id === selection.id && effectInfo(e.kind)?.zoned)
+        : undefined;
+    if (zoned && (tool === "zone" || (zoned.zones ?? []).length === 0)) {
+      begin(e, { type: "draw", from: p, zoneOf: zoned.id });
+      return;
+    }
     if (tool === "object" || unplaced !== undefined) {
       begin(e, { type: "draw", from: p, ...(unplaced ? { id: unplaced } : {}) });
       return;
@@ -304,7 +356,47 @@ export const Canvas = ({
   const background = guides.night && images.night ? images.night : images.background;
   const selectedObject =
     selection?.kind === "object" ? scene.objects.find((o) => o.id === selection.id) : undefined;
-  const selectedBox = selectedObject && objects[selectedObject.id];
+  const target = selectionTarget(selection);
+  const selectedBox = target && boxOf(doc, target);
+  const selectedEffect =
+    selection?.kind === "effect" ? scene.effects?.find((e) => e.id === selection.id) : undefined;
+  const mask = selectedEffect?.zones && images.effects[selectedEffect.id]?.[0];
+  // The animations' zones: the selected animation's over the objects, the
+  // others under them.
+  const zoned = (scene.effects ?? []).filter((e) => (e.zones ?? []).length > 0);
+  const zonesOf = (effects: typeof zoned) =>
+    effects.flatMap((effect) =>
+      (effect.zones ?? []).map((box, index) => {
+        const on = selectedEffect === effect;
+        const picked = on && selection?.kind === "effect" && selection.zone === index;
+        return (
+          <polygon
+            key={`${effect.id}#${index}`}
+            points={svgPoints(box)}
+            vectorEffect="non-scaling-stroke"
+            strokeWidth={2}
+            strokeLinejoin="round"
+            strokeDasharray={on ? undefined : "6 4"}
+            onPointerDown={(e) => {
+              onSelect({ kind: "effect", id: effect.id, zone: index });
+              const t: Target = { kind: "zone", effect: effect.id, index };
+              if (tool === "select" || picked)
+                begin(e, { type: "move-box", target: t, start: box, from: at(e) });
+              else e.stopPropagation();
+            }}
+            className={cx(
+              "pointer-events-auto",
+              picked
+                ? "fill-sky-400/10 stroke-sky-400"
+                : on
+                  ? "fill-fuchsia-400/10 stroke-fuchsia-400"
+                  : "fill-fuchsia-400/5 stroke-fuchsia-400/70 hover:fill-fuchsia-400/15",
+              tool === "select" ? "cursor-move" : "",
+            )}
+          />
+        );
+      }),
+    );
   const placed = scene.objects.filter((o) => objects[o.id] !== undefined);
   // The selected one drawn last, over the others.
   const ordered = [
@@ -363,6 +455,30 @@ export const Canvas = ({
           />
         )}
 
+        {/* The selected animation's mask, as last saved, tinted. */}
+        {mask && (
+          <div
+            className="pointer-events-none absolute inset-0 bg-fuchsia-500/70"
+            style={{
+              maskImage: `url(${mask})`,
+              maskMode: "luminance",
+              maskSize: "100% 100%",
+              WebkitMaskImage: `url(${mask})`,
+              WebkitMaskSize: "100% 100%",
+            }}
+          />
+        )}
+
+        {/* The other animations' zones, under the objects. */}
+        <svg
+          className="pointer-events-none absolute inset-0 z-10 size-full overflow-visible"
+          viewBox="0 0 1 1"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {zonesOf(zoned.filter((e) => e !== selectedEffect))}
+        </svg>
+
         {/* The objects' polygons (a box is one with four corners), the
             selected one on top. */}
         <svg
@@ -385,7 +501,12 @@ export const Canvas = ({
                 onPointerDown={(e) => {
                   onSelect({ kind: "object", id: object.id });
                   if (tool === "select" || on)
-                    begin(e, { type: "move-object", id: object.id, start: box, from: at(e) });
+                    begin(e, {
+                      type: "move-box",
+                      target: { kind: "object", id: object.id },
+                      start: box,
+                      from: at(e),
+                    });
                   else e.stopPropagation();
                 }}
                 className={cx(
@@ -401,6 +522,34 @@ export const Canvas = ({
             );
           })}
         </svg>
+
+        {/* The selected animation's zones, over the objects. */}
+        {selectedEffect && (
+          <svg
+            className="pointer-events-none absolute inset-0 z-20 size-full overflow-visible"
+            viewBox="0 0 1 1"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {zonesOf([selectedEffect])}
+          </svg>
+        )}
+        {zoned.map((effect) => {
+          const first = (effect.zones ?? [])[0] as ObjectBox;
+          const on = effect === selectedEffect;
+          return (
+            <span
+              key={`effect:${effect.id}`}
+              className={cx(
+                "pointer-events-none absolute -translate-y-full rounded-sm px-1 text-[11px] leading-4 font-semibold whitespace-nowrap text-black",
+                on ? "z-30 bg-fuchsia-300" : "z-20 bg-fuchsia-300/80",
+              )}
+              style={{ left: pct(first.x0), top: `calc(${pct(first.y0)} - 2px)` }}
+            >
+              ≈ {effect.id}
+            </span>
+          );
+        })}
 
         {placed.map((object) => {
           const box = objects[object.id] as ObjectBox;
@@ -424,7 +573,7 @@ export const Canvas = ({
         {/* The selected object's handles: the box's sides and corners, or its
             polygon's corners and, in the middle of each edge, one to add. */}
         {selectedBox !== undefined &&
-          selection !== undefined &&
+          target !== undefined &&
           (selectedBox.points === undefined ? (
             <div className="pointer-events-none absolute z-30" style={place(selectedBox)}>
               {HANDLES.map((h) => (
@@ -432,8 +581,8 @@ export const Canvas = ({
                   key={h}
                   onPointerDown={(e) =>
                     begin(e, {
-                      type: "resize-object",
-                      id: selection.id,
+                      type: "resize-box",
+                      target,
                       handle: h,
                       start: selectedBox,
                       from: at(e),
@@ -447,7 +596,7 @@ export const Canvas = ({
           ) : (
             (() => {
               const points = boxPoints(selectedBox);
-              const id = selection.id;
+              const id = targetKey(target);
               return (
                 <>
                   {points.map((p, i) => {
@@ -464,11 +613,14 @@ export const Canvas = ({
                             ...points.slice(i + 1),
                           ];
                           const box = polygonBox(next);
-                          begin(e, { type: "vertex", id, index: i + 1, start: box, from: at(e) });
-                          onChange(
-                            { ...doc, objects: { ...objects, [id]: box } },
-                            `gesture-${gesture.current}`,
-                          );
+                          begin(e, {
+                            type: "vertex",
+                            target,
+                            index: i + 1,
+                            start: box,
+                            from: at(e),
+                          });
+                          onChange(withBox(doc, target, box), `gesture-${gesture.current}`);
                         }}
                         className="absolute z-30 size-2 -translate-x-1/2 -translate-y-1/2 cursor-copy rounded-full border border-sky-300 bg-sky-950/80"
                         style={{ left: pct((p.x + q.x) / 2), top: pct((p.y + q.y) / 2) }}
@@ -482,9 +634,9 @@ export const Canvas = ({
                       onPointerDown={(e) => {
                         const now = Date.now();
                         const last = lastVertex.current;
-                        lastVertex.current = { id, index: i, time: now };
+                        lastVertex.current = { key: id, index: i, time: now };
                         if (
-                          last?.id === id &&
+                          last?.key === id &&
                           last.index === i &&
                           now - last.time < DOUBLE_CLICK &&
                           points.length > 3
@@ -492,18 +644,18 @@ export const Canvas = ({
                           e.stopPropagation();
                           lastVertex.current = undefined;
                           onChange(
-                            {
-                              ...doc,
-                              objects: {
-                                ...objects,
-                                [id]: polygonBox(points.filter((_, j) => j !== i)),
-                              },
-                            },
+                            withBox(doc, target, polygonBox(points.filter((_, j) => j !== i))),
                             `remove-${now}`,
                           );
                           return;
                         }
-                        begin(e, { type: "vertex", id, index: i, start: selectedBox, from: at(e) });
+                        begin(e, {
+                          type: "vertex",
+                          target,
+                          index: i,
+                          start: selectedBox,
+                          from: at(e),
+                        });
                       }}
                       className="absolute z-30 size-2.5 -translate-x-1/2 -translate-y-1/2 cursor-move rounded-sm border border-sky-900 bg-sky-300"
                       style={{ left: pct(p.x), top: pct(p.y) }}
