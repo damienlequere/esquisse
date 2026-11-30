@@ -117,10 +117,12 @@ saves a scene. Commit as usual once done (see Committing).
   same API keys (`packages/generator/.env.local`): a new game from a brief
   (`generate-world`), a scene added to a game or painted again
   (`generate-scene`), the exits linked from the plan (`link-world`), the nights
-  (`generate-night`), a scene or a game removed. Each one opens its console, on
-  the right: what it prints, its renders, and its questions as buttons
-  (« valider », « repeindre »…) or a text field. The dock, in the bottom right
-  corner, lists those running; one at a time per game.
+  (`generate-night`), a scene or a game removed. Each one opens its console in
+  a window of its own, on the right of the screen (`/jobs/<id>`): what it
+  prints, its renders, its questions as buttons (« valider », « repeindre »…)
+  or a text field, and Stop while it runs. The dock, in the bottom right
+  corner, lists those running, a press bringing its window to the front; one
+  at a time per game.
 
 The studio runs each command as a child process with `ESQUISSE_STUDIO=1`: its
 questions and its renders are then lines of JSON after `@studio `

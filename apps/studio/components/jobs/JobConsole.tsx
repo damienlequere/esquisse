@@ -1,14 +1,46 @@
 "use client";
 
-// A job's console, on the right of the page: what the command prints, its
-// renders, and its questions, as buttons (its choices) or a text field. The
-// page stays usable beside it; the dock's button, or Escape, hides it.
+// A job's console, in a window of its own on the right of the screen
+// (openConsole, app/(console)/jobs/[id]): what the command prints, its renders,
+// and its questions, as buttons (its choices) or a text field; Stop while it
+// runs.
 
 import { useEffect, useRef, useState } from "react";
 import { api, send } from "../../lib/client/api.ts";
 import type { JobEvent, JobSummary } from "../../lib/types.ts";
 import { Button, TextArea } from "../ui.tsx";
-import { jobLabel, StatusDot } from "./Jobs.tsx";
+import { jobLabel } from "./Jobs.tsx";
+
+// The console's window: 44rem wide, the screen's height, on its right.
+const WIDTH = 704;
+const consoles = new Map<string, Window>();
+
+// Opens a console's window, blank until its job is known (see Jobs' start: it
+// is opened at the click, before the server answers, for the browser to allow
+// it), or brings it to the front.
+export const openConsole = (id?: string): Window | null => {
+  const opened = id !== undefined ? consoles.get(id) : undefined;
+  if (opened !== undefined && !opened.closed) {
+    opened.focus();
+    return opened;
+  }
+  const { availWidth, availHeight } = window.screen;
+  const left =
+    ((window.screen as Screen & { availLeft?: number }).availLeft ?? 0) + availWidth - WIDTH;
+  const w = window.open(
+    id !== undefined ? `/jobs/${id}` : "",
+    "_blank",
+    `popup,width=${WIDTH},height=${availHeight},left=${left},top=0`,
+  );
+  if (w !== null && id !== undefined) consoles.set(id, w);
+  return w;
+};
+
+// Shows a job in a window opened blank for it.
+export const showConsole = (w: Window, id: string) => {
+  w.location.href = `/jobs/${id}`;
+  consoles.set(id, w);
+};
 
 const useEvents = (id: string) => {
   const [events, setEvents] = useState<JobEvent[]>([]);
@@ -25,8 +57,23 @@ const useEvents = (id: string) => {
   return events;
 };
 
-export const JobConsole = ({ job, onHide }: { job: JobSummary; onHide(): void }) => {
-  const events = useEvents(job.id);
+// The job, as the server lists it: its command and its arguments.
+const useJob = (id: string) => {
+  const [job, setJob] = useState<JobSummary>();
+  useEffect(() => {
+    api<JobSummary[]>("/api/jobs")
+      .then((list) => setJob(list.find((j) => j.id === id)))
+      .catch(() => undefined);
+  }, [id]);
+  useEffect(() => {
+    if (job !== undefined) document.title = jobLabel(job);
+  }, [job]);
+  return job;
+};
+
+export const JobConsole = ({ id }: { id: string }) => {
+  const job = useJob(id);
+  const events = useEvents(id);
   const bottom = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string>();
   const [text, setText] = useState("");
@@ -41,18 +88,10 @@ export const JobConsole = ({ job, onHide }: { job: JobSummary; onHide(): void })
     bottom.current?.scrollIntoView({ block: "end" });
   }, [events.length]);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && zoom === undefined) onHide();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onHide, zoom]);
-
   const answer = async (value: string) => {
     setError(undefined);
     try {
-      await send(`/api/jobs/${job.id}`, "POST", { answer: value });
+      await send(`/api/jobs/${id}`, "POST", { answer: value });
       setText("");
     } catch (e) {
       setError((e as Error).message);
@@ -60,21 +99,19 @@ export const JobConsole = ({ job, onHide }: { job: JobSummary; onHide(): void })
   };
 
   return (
-    <aside className="fixed top-0 right-0 bottom-0 z-30 flex w-[min(44rem,100vw)] flex-col border-l border-zinc-800 bg-zinc-900/95 shadow-2xl backdrop-blur">
-      <header className="flex items-center gap-2 border-b border-zinc-800 px-4 py-2.5">
-        <StatusDot job={job} />
-        <span className="flex-1 truncate text-sm font-medium">{jobLabel(job)}</span>
-        {job.status === "running" && (
-          <Button variant="danger" onClick={() => api(`/api/jobs/${job.id}`, { method: "DELETE" })}>
+    <div className="flex h-full flex-col bg-zinc-900">
+      <header className="flex items-start gap-3 border-b border-zinc-800 px-4 py-2.5">
+        <p className="flex-1 self-center break-all font-mono text-xs text-zinc-500">
+          {job !== undefined &&
+            `$ pnpm ${job.command} ${job.args.map((a) => (/\s/.test(a) ? JSON.stringify(a) : a)).join(" ")}`}
+        </p>
+        {!end && (job?.status === "running" || events.length > 0) && (
+          <Button variant="danger" onClick={() => api(`/api/jobs/${id}`, { method: "DELETE" })}>
             Stop
           </Button>
         )}
       </header>
       <div className="flex-1 overflow-y-auto px-4 py-3 font-mono text-xs leading-relaxed">
-        <p className="mb-2 break-all text-zinc-500">
-          $ pnpm {job.command}{" "}
-          {job.args.map((a) => (/\s/.test(a) ? JSON.stringify(a) : a)).join(" ")}
-        </p>
         {events.map((event) => {
           switch (event.type) {
             case "log":
@@ -180,6 +217,6 @@ export const JobConsole = ({ job, onHide }: { job: JobSummary; onHide(): void })
           <img src={zoom} alt="Render" className="max-h-full max-w-full" />
         </button>
       )}
-    </aside>
+    </div>
   );
 };

@@ -2,7 +2,7 @@
 
 // The generator's commands run by the studio (see lib/server/jobs.ts), on
 // every page: the dock in the bottom right corner lists them, a press opens
-// one's console, where its questions are answered. A page asks to be told when
+// one's console in its window, where its questions are answered. A page asks to be told when
 // a job on its game is over, to read the game again.
 
 import {
@@ -18,13 +18,13 @@ import {
 import { api, send } from "../../lib/client/api.ts";
 import type { JobRequest, JobSummary } from "../../lib/types.ts";
 import { cx } from "../ui.tsx";
-import { JobConsole } from "./JobConsole.tsx";
+import { openConsole, showConsole } from "./JobConsole.tsx";
 
 type JobsContext = {
   jobs: JobSummary[];
   // Starts a command and opens its console; throws what the server refused.
   start(request: JobRequest): Promise<JobSummary>;
-  open(id: string | undefined): void;
+  open(id: string): void;
   // Called when a job on that game is over.
   onDone(game: string, listener: (job: JobSummary) => void): () => void;
   running(game: string): JobSummary | undefined;
@@ -53,7 +53,6 @@ export const jobLabel = (job: JobSummary) =>
 
 export const Jobs = ({ children }: { children: ReactNode }) => {
   const [jobs, setJobs] = useState<JobSummary[]>([]);
-  const [openId, setOpenId] = useState<string>();
   const listeners = useRef(new Map<string, Set<(job: JobSummary) => void>>());
   const previous = useRef(new Map<string, JobSummary["status"]>());
 
@@ -80,13 +79,24 @@ export const Jobs = ({ children }: { children: ReactNode }) => {
     () => ({
       jobs,
       start: async (request) => {
-        const job = await send<JobSummary>("/api/jobs", "POST", request);
+        // Opened at the click, before the server answers, for the browser to
+        // allow it.
+        const w = openConsole();
+        let job: JobSummary;
+        try {
+          job = await send<JobSummary>("/api/jobs", "POST", request);
+        } catch (e) {
+          w?.close();
+          throw e;
+        }
         previous.current.set(job.id, "running");
         setJobs((list) => [job, ...list]);
-        setOpenId(job.id);
+        if (w !== null) showConsole(w, job.id);
         return job;
       },
-      open: setOpenId,
+      open: (id) => {
+        openConsole(id);
+      },
       onDone: (game, listener) => {
         const set = listeners.current.get(game) ?? new Set();
         set.add(listener);
@@ -98,27 +108,20 @@ export const Jobs = ({ children }: { children: ReactNode }) => {
     [jobs],
   );
 
-  const opened = jobs.find((j) => j.id === openId);
-  const visible = jobs.filter((j) => j.status === "running" || j.id === openId).slice(0, 4);
+  const visible = jobs.filter((j) => j.status === "running").slice(0, 4);
   const over = jobs.filter((j) => j.status !== "running");
 
   return (
     <Context.Provider value={value}>
       {children}
-      {opened && <JobConsole job={opened} onHide={() => setOpenId(undefined)} />}
       {(visible.length > 0 || over.length > 0) && (
         <div className="fixed right-3 bottom-3 z-40 flex flex-col items-end gap-1.5">
           {visible.map((job) => (
             <button
               key={job.id}
               type="button"
-              onClick={() => setOpenId(openId === job.id ? undefined : job.id)}
-              className={cx(
-                "flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs shadow-lg transition",
-                job.id === openId
-                  ? "border-zinc-400 bg-zinc-700 text-white"
-                  : "border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800",
-              )}
+              onClick={() => openConsole(job.id)}
+              className="flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-200 shadow-lg transition hover:bg-zinc-800"
             >
               <StatusDot job={job} />
               {jobLabel(job)}
@@ -128,7 +131,7 @@ export const Jobs = ({ children }: { children: ReactNode }) => {
           {over.length > 0 && (
             <HistoryMenu
               jobs={over}
-              onOpen={setOpenId}
+              onOpen={(id) => openConsole(id)}
               onClear={() => api("/api/jobs", { method: "DELETE" }).then(refresh)}
             />
           )}
