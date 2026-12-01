@@ -47,6 +47,7 @@ export const COMMANDS: Record<JobSummary["command"], string> = {
   "generate-night": "Paint nights",
   "remove-scene": "Remove scene",
   "remove-world": "Remove game",
+  "animate-scene": "Animate",
 };
 
 export const jobLabel = (job: JobSummary) =>

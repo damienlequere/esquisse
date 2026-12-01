@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     "./art": "./src/art.ts",
-    "./masks": "./src/masks.ts"
+    "./masks": "./src/masks.ts",
+    "./animate": "./src/animate.ts"
   },
   "scripts": {
     "generate-world": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/generate-world.ts",
@@ -17,11 +18,13 @@
     "show-scene": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/show-scene.ts",
     "check-world": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/check-world.ts",
     "typecheck": "tsc",
-    "write-registries": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/write-registries.ts"
+    "write-registries": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/write-registries.ts",
+    "animate-scene": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/animate-scene.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "catalog:",
     "@esquisse/engine": "workspace:*",
+    "canvaskit-wasm": "0.42.0",
     "sharp": "catalog:",
     "zod": "catalog:"
   },

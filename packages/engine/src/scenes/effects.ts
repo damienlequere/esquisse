@@ -6,15 +6,16 @@
 //
 // Every shader gets the background, then the effect's own images (see
 // effectFiles), all drawn at the size of the image on screen, and that size and
-// the time (HEADER):
+// the time (EFFECT_HEADER):
 //   uniform shader image;  the background
 //   uniform float2 size;   the image's size on screen, in pixels
 //   uniform float time;    seconds since the scene opened
 
 import type { Effect, EffectKind } from "./types.ts";
 
-// The inputs, and smooth noise, for every shader.
-const HEADER = `
+// The inputs, and smooth noise, for every shader; a custom animation's shader
+// is written to follow it.
+export const EFFECT_HEADER = `
 uniform shader image;
 uniform float2 size;
 uniform float time;
@@ -38,7 +39,7 @@ float noise(float2 p) {
 // one at its own pace (it follows the place), brighter and more orange as the
 // flame rises; their glow on the wall around them flickers with them. Its
 // image: its mask, white where it flickers.
-const FIRELIGHT = `${HEADER}
+const FIRELIGHT = `${EFFECT_HEADER}
 uniform shader mask;
 
 half4 main(float2 xy) {
@@ -71,7 +72,7 @@ export const SKY_ASPECT = 1.9;
 // Its drift, in image heights per second.
 const SKY_SPEED = 0.003;
 
-const SKY = `${HEADER}
+const SKY = `${EFFECT_HEADER}
 uniform shader sky;
 uniform shader front;
 
@@ -97,7 +98,7 @@ const GLOW_RISE = 4;
 const GLOW_STAY = 2;
 const GLOW_FOR = 2 * GLOW_RISE + GLOW_STAY;
 
-const GLOW = `${HEADER}
+const GLOW = `${EFFECT_HEADER}
 uniform shader mask;
 
 half4 main(float2 xy) {
@@ -125,7 +126,7 @@ half4 main(float2 xy) {
 // the nearer, the wider, longer, faster and more seen; light, never a
 // downpour. It has no image of its own: it is drawn from noise alone.
 
-const RAIN = `${HEADER}
+const RAIN = `${EFFECT_HEADER}
 // One depth of the rain: columns across the image, cut in cells down it that
 // fall; a cell holds a drop or not. Its intensity at uv, in image heights.
 float drops(float2 uv, float columns, float cell, float speed, float len, float width, float seed) {
@@ -163,7 +164,7 @@ half4 main(float2 xy) {
 const WATER_DROP = 0.05;
 const WATER_CYCLE = 0.7;
 
-const WATERFALL = `${HEADER}
+const WATERFALL = `${EFFECT_HEADER}
 uniform shader mask;
 
 half4 water(float2 xy, float phase) {
@@ -193,17 +194,25 @@ const SHADERS = {
   glow: GLOW,
   rain: RAIN,
   waterfall: WATERFALL,
-} satisfies Record<EffectKind, string>;
+} satisfies Record<Exclude<EffectKind, "custom">, string>;
 
-// The shader of a kind of effect; none for a kind this version does not know.
-export const effectShader = (kind: string): string | undefined =>
-  Object.hasOwn(SHADERS, kind) ? SHADERS[kind as EffectKind] : undefined;
+// An effect's shader: its kind's, or a custom one's own after EFFECT_HEADER; none
+// for a kind this version does not know.
+export const effectShader = ({ kind, shader }: Pick<Effect, "kind" | "shader">) => {
+  if (kind === "custom") return shader === undefined ? undefined : `${EFFECT_HEADER}\n${shader}`;
+  return Object.hasOwn(SHADERS, kind) ? SHADERS[kind as keyof typeof SHADERS] : undefined;
+};
 
 // The animations that go on at night, drawn from the night's image (same
 // framing: their masks fit it): all but the drifting sky, a day's sky.
 export const nightEffects = (effects: Effect[]) => effects.filter((e) => e.kind !== "sky");
 
 // An effect's own images, in the order its shader takes them after the
-// background: assets/scenes/<scene>/<file>.webp. The rain has none.
+// background: assets/scenes/<scene>/<file>.webp. The rain and a custom
+// animation have none.
 export const effectFiles = (e: Pick<Effect, "id" | "kind">) =>
-  e.kind === "sky" ? [e.id, `${e.id}-devant`] : e.kind === "rain" ? [] : [e.id];
+  e.kind === "sky"
+    ? [e.id, `${e.id}-devant`]
+    : e.kind === "rain" || e.kind === "custom"
+      ? []
+      : [e.id];

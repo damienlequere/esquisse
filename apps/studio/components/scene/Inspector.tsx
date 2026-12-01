@@ -1021,7 +1021,7 @@ export const EffectForm = ({
           </Field>
         )}
         <p className="text-xs text-zinc-500">
-          It plays by day, not at night: ▶ Play scene shows it, once saved.
+          It plays by day and at night: ▶ Play scene shows it{info?.zoned ? ", once saved" : ""}.
         </p>
         {zone !== undefined && (
           <div>

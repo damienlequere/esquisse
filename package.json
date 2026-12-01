@@ -16,6 +16,7 @@
     "generate-map": "pnpm --filter @esquisse/generator generate-map",
     "link-world": "pnpm --filter @esquisse/generator link-world",
     "generate-night": "pnpm --filter @esquisse/generator generate-night",
+    "animate-scene": "pnpm --filter @esquisse/generator animate-scene",
     "remove-scene": "pnpm --filter @esquisse/generator remove-scene",
     "remove-world": "pnpm --filter @esquisse/generator remove-world",
     "show-scene": "pnpm --filter @esquisse/generator show-scene",

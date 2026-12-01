@@ -61,8 +61,21 @@ export type Character = {
 // (boxes or polygons, as objects' boxes), their mask made from them when the
 // scene is saved (see masks.ts in packages/generator); the rain covers the
 // whole image. detect: what an older generator found it from, in words.
-export type EffectKind = "firelight" | "sky" | "glow" | "rain" | "waterfall";
-export type Effect = { id: string; kind: string; detect?: string; zones?: ObjectBox[] };
+// A custom animation is one asked for in the studio, for one scene: Claude
+// writes its shader (shader, the body that follows effects.ts's EFFECT_HEADER) from
+// the painting and what was asked (request, then each change asked for), and
+// names it (label) and says what moves (what). It has no image of its own.
+export type EffectKind = "firelight" | "sky" | "glow" | "rain" | "waterfall" | "custom";
+export type Effect = {
+  id: string;
+  kind: string;
+  detect?: string;
+  zones?: ObjectBox[];
+  label?: string;
+  what?: string;
+  request?: string[];
+  shader?: string;
+};
 
 export type Scene = {
   // What the scene was written from, by the generator (packages/generator).

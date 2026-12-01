@@ -60,7 +60,7 @@ export const Effects = ({
       const sk = (i: HTMLImageElement) => CK.MakeImageFromCanvasImageSource(i);
       const skImage = sk(image);
       const layers = effects.flatMap((e, k) => {
-        const shader = effectShader(e.kind);
+        const shader = effectShader(e);
         const runtime = shader === undefined ? null : CK.RuntimeEffect.Make(shader);
         return runtime ? [{ runtime, images: (own[k] ?? []).map(sk) }] : [];
       });

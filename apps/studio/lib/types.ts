@@ -64,7 +64,8 @@ export type Command =
   | "link-world"
   | "generate-night"
   | "remove-scene"
-  | "remove-world";
+  | "remove-world"
+  | "animate-scene";
 
 export type JobEvent = { seq: number } & (
   | { type: "log"; text: string; error?: boolean }
@@ -72,6 +73,9 @@ export type JobEvent = { seq: number } & (
   | { type: "ask"; question: string }
   | { type: "answer"; text: string }
   | { type: "render"; url: string }
+  // What the command gives the page that started it (animate-scene: the
+  // animation written).
+  | { type: "result"; value: unknown }
   | { type: "end"; status: JobStatus; code: number | null }
 );
 
@@ -100,4 +104,8 @@ export type JobRequest = {
   model?: string;
   // The images' direction (--art), when not the default one.
   artDirection?: string;
+  // animate-scene: what was asked first, then each change; the animation as
+  // it is, when a change is asked for.
+  requests?: string[];
+  current?: { label: string; what: string; shader: string };
 };

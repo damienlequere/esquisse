@@ -69,9 +69,9 @@ const Layer = ({
   size: Size;
 }) => {
   const source = useMemo(() => {
-    const sksl = effectShader(effect.kind);
+    const sksl = effectShader(effect);
     return sksl === undefined ? null : Skia.RuntimeEffect.Make(sksl);
-  }, [effect.kind]);
+  }, [effect]);
   const first = useImage(files[0] as DataSourceParam);
   const second = useImage(files[1] as DataSourceParam);
   const own = [first, second].slice(0, files.length);

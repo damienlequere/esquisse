@@ -413,6 +413,9 @@ importers:
       '@esquisse/engine':
         specifier: workspace:*
         version: link:../engine
+      canvaskit-wasm:
+        specifier: 0.42.0
+        version: 0.42.0
       sharp:
         specifier: 'catalog:'
         version: 0.35.5(@types/node@24.19.1)

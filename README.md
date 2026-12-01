@@ -47,6 +47,7 @@ pnpm generate-map <game> [--model <id>]  # a game's map, drawn from its first sc
 pnpm generate-scene <game> <id> portrait|landscape "brief" [--art <id>|"direction"]  # a new scene of a game, its background only (see Generating a scene)
 pnpm link-world <game>  # links a game made by pnpm generate-world, from its plan: its exits found in its scenes, its links (see Linking a game)
 pnpm generate-night <game> [<scene>…]  # each scene's night, painted from its background (see A game's night)
+pnpm animate-scene <game> <id> "request" ["change"…] [--from <file>]  # a custom animation of a scene, written by Claude, printed (see Animating a scene)
 pnpm remove-scene <game> <id> # removes a scene, its texts, its images, its links and its place in the plan
 pnpm remove-world <game> # removes a game, all its scenes and its items
 pnpm show-scene <game> <id> # the scene's background with what is clickable outlined, in the image viewer
@@ -702,8 +703,8 @@ in the studio. `pnpm show-scene` shows where they fall on the background.
 
 ## Animating a scene
 
-In the studio, on a scene's page, **+ Animation** lists what the game can
-animate in its background (`packages/engine/src/scenes/effects.ts`), each with
+The game can animate a scene's background in these ways
+(`packages/engine/src/scenes/effects.ts`), each described in the studio with
 what it does and what the painting needs for it
 (`apps/studio/components/scene/effects.ts`):
 
@@ -713,9 +714,12 @@ what it does and what the painting needs for it
 | Red glow | `glow` | In its zones, a painted red glow is out most of the time, its reds a cold grey, and comes back every 30 s |
 | Falling water | `waterfall` | In its zones, the water, paler than what is around it, flows down endlessly, with a shimmer and paler streaks, fading out at the zones' sides and bottom |
 | Rain | `rain` | Fine rain over the whole image, no zone; one per scene |
+| Custom animation | `custom` | What was asked for this scene, written by Claude as a shader of its own, in `scene.json` |
 
-The drifting sky (`sky`) is not offered: it needs another sky painted, which
-an older generator made. An animation drawn on zones is selected at once, for
+In the studio, on a scene's page, **+ Animation** offers only the rain, the
+same in any scene: the others are too particular to each one's painting, and
+are kept, edited and removed where a scene already has them. The drifting sky
+(`sky`) needs another sky painted, which an older generator made. An animation drawn on zones is selected at once, for
 its first zone to be drawn on the image as an object's box; + Zone, in its
 fields, draws another. Its zones are boxes or polygons, moved, resized and
 reshaped as objects' boxes are (Shape), dashed in pink, its own solid once it
@@ -728,6 +732,25 @@ mask, as last saved, is tinted pink over the image. Removing an animation
 removes its images. The outline lists the animations, an animation with no zone
 or not saved yet said so; ▶ Play scene plays them. At night they play over
 the night's image, drawn from it, all but the drifting sky.
+
+Below the rain, in + Animation's dialog, an animation of this scene is
+**asked for in words** (« the lantern on the left sways in the wind »). The
+studio runs `pnpm animate-scene <game> <scene> <request> [<change>…] [--from
+<file>]` (`packages/generator/src/animate-scene.ts`), in its console as any
+command: Claude looks at the painting and writes it (`animate.ts`), its shader
+in SkSL, the body that follows the engine's `EFFECT_HEADER` (the background,
+its size, the time, a noise), placed from what it sees, with its name and what
+moves. CanvasKit compiles it, as the web site will; what does not compile goes
+back to Claude with its errors, three times at most. The console shows each
+step, the animation over the painting at 0, 2 and 5 s, and its shader; it is
+then given to the studio (a `result` among the job's events), which adds it to
+the scene as it is edited, **on trial**: ▶ Play scene plays it at once, saved
+or not. Keep it, Discard it, or ask for a change: the command again, with every
+request so far and the animation as it is (`--from`, a JSON file), then on
+trial again. In the terminal, it is printed as JSON; nothing is saved. Its kind
+is `custom`, its `label`, `what`, `request` (each thing asked) and `shader` are
+kept in `scene.json`; it has no image and no zone. Saving the scene keeps it,
+on trial or not; its shader is shown, folded, in its fields.
 
 Running it again on an existing scene asks, then deletes it and starts over.
 Its new brief, title, intro, style, light and background are in its

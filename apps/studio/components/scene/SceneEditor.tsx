@@ -7,12 +7,13 @@
 // painted again from here.
 
 import type { Box, Character, Effect, SceneData, SceneObject } from "@esquisse/engine";
+import type { Animation } from "@esquisse/generator/animate";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, send } from "../../lib/client/api.ts";
 import { useGame } from "../../lib/client/useGame.ts";
-import type { StudioGame } from "../../lib/types.ts";
+import type { JobEvent, JobSummary, StudioGame } from "../../lib/types.ts";
 import { CheckReport, useCheck } from "../game/CheckReport.tsx";
 import { PlannedScene } from "../game/Generation.tsx";
 import { useJobs } from "../jobs/Jobs.tsx";
@@ -29,6 +30,7 @@ import {
   translateBox,
   withBox,
 } from "./Canvas.tsx";
+import { AskAnimation, CustomEffectForm } from "./CustomAnimation.tsx";
 import { EFFECTS, effectInfo } from "./effects.ts";
 import { useHistory } from "./history.ts";
 import { CharacterForm, EffectForm, ObjectForm, SceneForm } from "./Inspector.tsx";
@@ -54,6 +56,37 @@ const freeId = (base: string, taken: string[]) => {
   if (!taken.includes(base)) return base;
   for (let n = 2; ; n++) if (!taken.includes(`${base}-${n}`)) return `${base}-${n}`;
 };
+
+// An id from a name: kebab-case, plain letters.
+const slug = (name: string) => {
+  const id = name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^[^a-z]+|-+$/g, "");
+  return id === "" ? "animation" : id;
+};
+
+// What a job gives the page that started it (a "result" among its events),
+// once it is over; nothing if it gave nothing.
+const jobResult = (id: string) =>
+  new Promise<unknown>((resolve) => {
+    let value: unknown;
+    const source = new EventSource(`/api/jobs/${id}/events`);
+    source.onmessage = (message) => {
+      const event = JSON.parse(message.data) as JobEvent;
+      if (event.type === "result") value = event.value;
+      if (event.type === "end") {
+        source.close();
+        resolve(value);
+      }
+    };
+    // Gone (the studio's server started again): nothing.
+    source.onerror = () => {
+      if (source.readyState === EventSource.CLOSED) resolve(undefined);
+    };
+  });
 
 const typing = (e: KeyboardEvent) => {
   const t = e.target as HTMLElement | null;
@@ -84,6 +117,11 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string>();
   const [dialog, setDialog] = useState<"repaint" | "animation" | "remove">();
+  // The custom animations being written (by id, "" for a new one), the last
+  // writing's error, and those written but not kept yet.
+  const [writing, setWriting] = useState<string>();
+  const [writeError, setWriteError] = useState<{ id: string; text: string }>();
+  const [trying, setTrying] = useState<string[]>([]);
   const jobs = useJobs();
   const running = jobs.running(gameId);
   const router = useRouter();
@@ -113,8 +151,10 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
     setMessage(undefined);
     try {
       const next = await send<StudioGame>(`/api/worlds/${gameId}/scenes/${sceneId}`, "PUT", doc);
-      // Taken back as written: what it now is on disk.
+      // Taken back as written: what it now is on disk. The animations on
+      // trial are kept.
       setBase(undefined);
+      setTrying([]);
       setGame(next);
     } catch (e) {
       setMessage((e as Error).message);
@@ -149,6 +189,77 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
     select({ kind: "effect", id });
     setTool(info.zoned ? "zone" : "select");
   };
+
+  // The scene as it is now, once Claude has written: it may have been edited
+  // in the meantime.
+  const latest = useRef(doc);
+  latest.current = doc;
+
+  // A custom animation written by Claude, from what was asked: a new one, or
+  // one written again; on trial until it is kept. pnpm animate-scene writes it,
+  // in its console (see animate-scene.ts in packages/generator), and gives it
+  // back among its events.
+  const askAnimation = async (requests: string[], effect?: Effect) => {
+    const id = effect?.id ?? "";
+    setWriteError(undefined);
+    setMessage(undefined);
+    const fail = (text: string) =>
+      effect === undefined ? setMessage(text) : setWriteError({ id, text });
+    let job: JobSummary;
+    try {
+      job = await jobs.start({
+        command: "animate-scene",
+        game: gameId,
+        scene: sceneId,
+        requests,
+        ...(effect?.shader === undefined
+          ? {}
+          : {
+              current: {
+                label: effect.label ?? "",
+                what: effect.what ?? "",
+                shader: effect.shader,
+              },
+            }),
+      });
+    } catch (e) {
+      // Refused: said where it was asked.
+      setWriteError({ id, text: (e as Error).message });
+      return;
+    }
+    setDialog(undefined);
+    setWriting(id);
+    const a = (await jobResult(job.id)) as Animation | undefined;
+    setWriting(undefined);
+    if (a === undefined) {
+      fail("No animation written: see its console.");
+      return;
+    }
+    const now = latest.current;
+    const all = now.scene.effects ?? [];
+    const { effects: _, ...scene } = now.scene;
+    const written = {
+      kind: "custom",
+      label: a.label,
+      what: a.what,
+      request: requests,
+      shader: a.shader,
+    };
+    let next: Effect[];
+    let at = id;
+    if (effect !== undefined && all.some((e) => e.id === id)) {
+      next = all.map((e) => (e.id === id ? { id, ...written } : e));
+    } else {
+      const taken = ["fond", "nuit", ...now.scene.characters.map((c) => c.id)];
+      at = freeId(slug(a.label), [...taken, ...all.flatMap((e) => [e.id, `${e.id}-devant`])]);
+      next = [...all, { id: at, ...written }];
+    }
+    change({ ...now, scene: { ...scene, effects: next } });
+    setTrying((t) => [...t.filter((x) => x !== at), at]);
+    select({ kind: "effect", id: at });
+    setTool("select");
+  };
+  const keep = (id: string) => setTrying((t) => t.filter((x) => x !== id));
 
   const createZone = (effect: string, box: Box) => {
     const zones = effects.find((e) => e.id === effect)?.zones ?? [];
@@ -198,6 +309,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
         setSelection({ kind: "effect", id: target.id });
       } else {
         setEffects(effects.filter((e) => e.id !== target.id));
+        setTrying((t) => t.filter((x) => x !== target.id));
         setSelection(undefined);
       }
       return;
@@ -548,6 +660,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
           onSelect={select}
           missingLayers={(id) => studioScene.images.characters[id] === undefined}
           savedMasks={studioScene.images.effects}
+          trying={trying}
         />
         <Canvas
           doc={doc}
@@ -607,6 +720,21 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
                   onChange={change}
                   onSelect={(id) => setSelection({ kind: "character", id })}
                   onUpload={(file) => upload(selectedCharacter.id, file)}
+                />
+              ) : selectedEffect?.kind === "custom" ? (
+                <CustomEffectForm
+                  key={selectedEffect.id}
+                  effect={selectedEffect}
+                  trying={trying.includes(selectedEffect.id)}
+                  writing={writing === selectedEffect.id || running !== undefined}
+                  error={writeError?.id === selectedEffect.id ? writeError.text : undefined}
+                  playing={player.playing}
+                  onPlay={player.play}
+                  onKeep={() => keep(selectedEffect.id)}
+                  onDiscard={() => remove({ kind: "effect", id: selectedEffect.id })}
+                  onAskChange={(c) =>
+                    askAnimation([...(selectedEffect.request ?? []), c], selectedEffect)
+                  }
                 />
               ) : selectedEffect && selection?.kind === "effect" ? (
                 <EffectForm
@@ -687,6 +815,11 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
             createEffect(kind);
           }}
         />
+        <AskAnimation
+          writing={writing !== undefined || running !== undefined}
+          error={writeError?.id === "" ? writeError.text : undefined}
+          onAsk={(request) => askAnimation([request])}
+        />
       </Dialog>
       <Dialog open={dialog === "remove"} onClose={() => setDialog(undefined)}>
         <p className="text-sm font-medium text-zinc-100">Are you sure?</p>
@@ -725,6 +858,7 @@ const Outline = ({
   onSelect,
   missingLayers,
   savedMasks,
+  trying,
 }: {
   doc: SceneData;
   selection: Selection;
@@ -732,6 +866,8 @@ const Outline = ({
   missingLayers(id: string): boolean;
   // The masks on disk, by animation.
   savedMasks: Record<string, string[]>;
+  // The custom animations on trial.
+  trying: string[];
 }) => {
   const row = (
     kind: "object" | "character" | "effect",
@@ -796,12 +932,14 @@ const Outline = ({
           row(
             "effect",
             e.id,
-            `${e.id} · ${effectInfo(e.kind)?.label ?? e.kind}`,
-            e.zones !== undefined && e.zones.length === 0
-              ? "no zone"
-              : e.zones !== undefined && savedMasks[e.id] === undefined
-                ? "not saved"
-                : undefined,
+            `${e.id} · ${e.label ?? effectInfo(e.kind)?.label ?? e.kind}`,
+            trying.includes(e.id)
+              ? "on trial"
+              : e.zones !== undefined && e.zones.length === 0
+                ? "no zone"
+                : e.zones !== undefined && savedMasks[e.id] === undefined
+                  ? "not saved"
+                  : undefined,
             "bg-fuchsia-400",
           ),
         )}
@@ -870,10 +1008,7 @@ const Repaint = ({
 // painting needs for it; rain only once.
 const AnimationPicker = ({ taken, onPick }: { taken: string[]; onPick(kind: string): void }) => (
   <div className="flex flex-col gap-2">
-    <p className="text-sm text-zinc-300">
-      What should move? An animation drawn on zones is then drawn on the image, as an object&apos;s
-      box; its mask is made from its zones when the scene is saved.
-    </p>
+    <p className="text-sm text-zinc-300">What should move?</p>
     {EFFECTS.filter((e) => e.offered).map((e) => {
       const once = e.kind === "rain" && taken.includes("rain");
       return (

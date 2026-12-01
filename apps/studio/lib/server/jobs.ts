@@ -7,7 +7,9 @@
 
 import { type ChildProcessWithoutNullStreams, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { existsSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type { JobEvent, JobRequest, JobStatus, JobSummary } from "../types.ts";
 import { checkId, GENERATOR, HttpError } from "./content.ts";
 
@@ -73,6 +75,7 @@ const line = (job: Job, text: string, error: boolean) => {
         });
       if (event.type === "ask" && typeof event.question === "string")
         return emit(job, { type: "ask", question: event.question });
+      if (event.type === "animation") return emit(job, { type: "result", value: event.animation });
     } catch {
       // Not ours after all: a line of log.
     }
@@ -142,6 +145,17 @@ const argsOf = (r: JobRequest): { args: string[]; scene?: string } => {
     }
     case "remove-world":
       return { args: [game, "--yes"] };
+    case "animate-scene": {
+      const scene = checkId(r.scene ?? "");
+      const requests = (r.requests ?? []).map((q) => String(q).trim());
+      if (requests.length === 0 || requests.some((q) => q === ""))
+        throw new HttpError(400, "Say what should move");
+      if (r.current === undefined) return { args: [game, scene, ...requests], scene };
+      // The animation as it is, in a file the command reads.
+      const file = join(tmpdir(), `esquisse-animation-${randomUUID()}.json`);
+      writeFileSync(file, JSON.stringify(r.current));
+      return { args: [game, scene, ...requests, "--from", file], scene };
+    }
     default:
       throw new HttpError(400, `Unknown command: ${String(r.command)}`);
   }
