@@ -1,0 +1,308 @@
+{
+  "brief": "nouveau monde dans l'univer de blade runner",
+  "title": "Basse-Ville 2047",
+  "start": "marche-des-ruelles",
+  "links": {
+    "marche-des-ruelles": {
+      "ruelle-rouge": "ruelle-rouge"
+    },
+    "ruelle-rouge": {
+      "marche-des-ruelles": "marche-des-ruelles"
+    }
+  },
+  "generation": {
+    "command": "generate-world",
+    "date": "2026-12-01",
+    "textModel": "claude-opus-5-5",
+    "imageModel": "gemini-nano-banana-2.1",
+    "world": {
+      "setting": "En 2047, dans une mégapole portuaire de la côte Pacifique, des années après l'interdiction des réplicants sur Terre, quand ceux qui se cachent encore dans la foule sont traqués par les unités spéciales de la police. Il fait nuit, une nuit qui semble ne jamais finir, sous une pluie fine et acide qui tombe sans relâche d'un ciel bas, brun et plombé où ne perce aucune étoile. La lumière ne vient que de la ville : des néons des étages inférieurs, des fenêtres innombrables des tours, des projecteurs d'un dirigeable publicitaire qui tourne au-dessus du centre, et à l'est des flammes orangées des torchères de la raffinerie, qui teintent les nuages par en dessous. La ville est empilée en couches : au niveau du sol, la Basse-Ville, labyrinthe de ruelles marchandes, d'échoppes, de passerelles métalliques et d'escaliers de secours, où vivent ceux qui n'ont pas pu partir vers les colonies ; au-dessus, les tours d'habitation et les blocs de béton se perdent dans la brume ; au nord, sur une hauteur, domine la pyramide de la corporation qui fabriquait les réplicants ; au sud, la mer grise est retenue par une digue colossale. Partout le même béton fissuré et suintant, l'acier riveté et rouillé, la tôle, les faisceaux de câbles, le verre sale, l'asphalte détrempé qui renvoie les reflets des enseignes.",
+      "landmarks": [
+        {
+          "id": "pyramide-corporative",
+          "description": "Une immense pyramide à degrés, noire et massive, haute de plusieurs centaines d'étages, dont les flancs sont striés de milliers de fenêtres dorées et dont le sommet est couronné de faisceaux lumineux pointés vers les nuages.",
+          "where": "au nord, sur la hauteur qui domine toute la ville"
+        },
+        {
+          "id": "torcheres-raffinerie",
+          "description": "Une forêt de hautes cheminées industrielles en acier noirci, dont les sommets crachent par intermittence de grandes gerbes de flammes orangées qui éclairent les nuages par en dessous.",
+          "where": "à l'est, au-delà des derniers quartiers, sur la plaine industrielle"
+        },
+        {
+          "id": "dirigeable-publicitaire",
+          "description": "Un dirigeable gris sombre et ventru, flanqué d'un immense écran lumineux où défile le visage d'une femme souriante, qui dérive lentement en balayant la pluie de ses projecteurs blancs.",
+          "where": "dans le ciel au-dessus du centre de la ville, tournant lentement entre les tours"
+        },
+        {
+          "id": "digue",
+          "description": "Une muraille de béton colossale, grise et ruisselante, longue de plusieurs kilomètres, hérissée de feux rouges clignotants, qui retient l'océan au-dessus du niveau des rues.",
+          "where": "au sud, tout le long du rivage"
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "marche-des-ruelles",
+        "orientation": "landscape",
+        "opening": true,
+        "brief": "Une rue marchande étroite de la Basse-Ville, en 2047, la nuit sous la pluie acide : échoppes fermées par des rideaux de fer, comptoirs de nouilles vides sous des auvents de tôle, néons sans écriture, vapeur s'échappant des grilles et asphalte détrempé couvert de reflets, sans aucun passant ni véhicule. On voit nettement un escalier de secours métallique qui monte à droite vers une passerelle suspendue, l'entrée sombre d'une ruelle à gauche, éclairée d'un néon rouge, et au fond, au bout de la rue, un passage couvert sous un immeuble, d'où sort une lumière bleutée.",
+        "viewpoint": "Au cœur de la Basse-Ville, à l'abri d'un auvent de tôle au milieu d'une rue marchande, face au nord, vers la hauteur de la pyramide.",
+        "landmarks": [
+          {
+            "id": "pyramide-corporative",
+            "where": "au fond, au centre, au-dessus des toits, à demi voilée par la pluie et la brume"
+          },
+          {
+            "id": "dirigeable-publicitaire",
+            "where": "en haut à gauche, dans le ciel entre deux tours, ses projecteurs traversant la pluie"
+          }
+        ],
+        "title": "La rue des rideaux de fer",
+        "intro": "Tu t'abrites sous un auvent de tôle qui crépite sous la pluie acide, au milieu d'une rue marchande déserte où les néons brillent pour personne. Au bout de la rue, au-dessus des toits, la pyramide de la corporation veille dans la brume.",
+        "style": "Matte painting numérique de cinéma, réaliste et très détaillé, dans l'esprit des grands décors de science-fiction néo-noir : mégapole verticale noyée sous une pluie perpétuelle, perspectives justes et vertigineuses, proportions et anatomie exactes, visages naturels. Les matières sont palpables et usées : béton suintant et taché de coulures, acier rouillé et riveté, tôle ondulée, câbles gainés pendant en grappes, vitres embuées et fendues, plastique jauni, asphalte détrempé qui reflète chaque lumière, tissus synthétiques luisants de pluie. Palette nocturne froide de bleu pétrole, d'ardoise et de noir profond, déchirée par les néons cyan, magenta, ambre et rouge sang, et par les lueurs orangées des flammes industrielles. Lumière crédible et motivée : enseignes au néon, projecteurs balayant la pluie, hologrammes, lampes à vapeur, feux de torchères, avec des ombres nettes, des contre-jours et un clair-obscur dense. Atmosphère lourde et mélancolique : vapeur montant des bouches d'aération, brume chargée de pollution, halos diffus, gouttes en suspension, flaques irisées. Les enseignes et écrans ne montrent que des formes lumineuses abstraites, des pictogrammes, des visages ou des motifs, jamais d'écriture. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+        "light": "Nuit sous la pluie : néons cyan, magenta et ambre des échoppes en éclairage latéral bas, néon rouge sang venant de la gauche (ruelle), lueur bleutée froide en contre-jour depuis le fond de la rue, halo doré lointain de la pyramide au nord, projecteurs blancs du dirigeable tombant d'en haut à gauche, reflet orangé des torchères de l'est teintant les nuages à droite ; reflets mouillés sur l'asphalte, ombres nettes et dures.",
+        "background": "Une rue marchande étroite de la Basse-Ville, la nuit sous une pluie fine et acide, vue de face à hauteur d'homme depuis l'abri d'un auvent de tôle ondulée dont le bord rouillé et dégoulinant de gouttes traverse le haut de l'image au premier plan, la rue fuyant en perspective centrale droit vers le nord. La moitié inférieure de l'image est occupée par l'asphalte détrempé et dégagé de la chaussée, fissuré et rapiécé, couvert de flaques irisées qui reflètent en longues traînées verticales les néons cyan, magenta, ambre et rouge ; des grilles d'égout et de ventilation en fonte rouillée y laissent échapper des panaches de vapeur blanche qui s'effilochent dans la pluie. De part et d'autre, des façades de béton suintant taché de coulures noires, couvertes d'échoppes fermées par des rideaux de fer ondulés, cabossés et rouillés, constellés d'autocollants délavés sans écriture ; entre elles, des comptoirs de nouilles vides en inox terni, tabourets de plastique jauni retournés, sous des auvents de tôle d'où ruissellent des filets d'eau ; des néons sans écriture en formes abstraites, pictogrammes de bol fumant, poisson stylisé, cercles et motifs géométriques, certains clignotants ou à demi éteints ; des grappes de câbles gainés pendent d'une façade à l'autre au-dessus de la rue, des climatiseurs rouillés gouttent, des tuyaux et conduits rivetés courent le long des murs, des lanternes de papier plastifié trempées se balancent. À gauche, vers le quart gauche de l'image et nettement en retrait du bord, l'entrée sombre et étroite d'une ruelle entre deux façades de béton, bien visible et dégagée, encadrée et baignée par un long néon rouge sang vertical qui teinte de rouge le mur humide, les flaques et la vapeur à son seuil, l'intérieur de la ruelle se perdant dans l'ombre et la brume. À droite, vers le trois quarts droit de l'image et loin du bord, un escalier de secours métallique en acier riveté et rouillé, aux marches en caillebotis luisantes de pluie et à la rampe tordue, part du trottoir et monte en zigzag le long d'une façade jusqu'à une passerelle suspendue en métal qui franchit la rue en hauteur, accrochée par des câbles et des poutrelles, gouttant de pluie, ses garde-corps soulignés par un liseré de néon cyan. Au fond, au centre, au bout de la rue, la base d'un immeuble massif de béton percée d'un passage couvert, large arche basse et sombre d'où sort une lumière bleutée froide qui se diffuse dans la brume et s'étire en reflets bleus sur l'asphalte mouillé jusqu'au milieu de la rue, le seuil dégagé et bien lisible. Au-dessus des toits, au fond et au centre, à demi voilée par la pluie et la brume brune, la pyramide de la corporation : une immense pyramide à degrés, noire et massive, haute de plusieurs centaines d'étages, aux flancs striés de milliers de fenêtres dorées, son sommet couronné de faisceaux lumineux pointés vers les nuages. En haut à gauche, dans le ciel bas, brun et plombé entre deux tours d'habitation aux fenêtres innombrables, le dirigeable publicitaire : gris sombre et ventru, flanqué d'un immense écran lumineux montrant le visage d'une femme souriante, ses projecteurs blancs traversant la pluie en faisceaux obliques. Sur la droite du ciel, les nuages sont teintés par en dessous d'une lueur orangée lointaine venant de l'est. Aucune étoile, aucune personne, aucun animal, aucun véhicule ; la rue est déserte, seule la pluie, la vapeur et les néons l'habitent.",
+        "exits": [
+          {
+            "id": "ruelle-rouge",
+            "label": "S'engager",
+            "to": "ruelle-rouge",
+            "threshold": "l'entrée sombre et étroite d'une ruelle entre deux façades de béton suintant, encadrée d'un long néon rouge sang vertical qui teinte de rouge le mur humide, les flaques et la vapeur à son seuil",
+            "zone": {
+              "x": "left",
+              "y": "middle"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "parvis-des-colonies",
+            "label": "Passer",
+            "to": "parvis-des-colonies",
+            "threshold": "le passage couvert au bout de la rue, large arche basse et sombre percée dans la base d'un immeuble massif de béton, d'où sort une lumière bleutée froide qui se diffuse dans la brume",
+            "zone": {
+              "x": "center",
+              "y": "middle"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "coursive-des-toits",
+            "label": "Monter",
+            "to": "coursive-des-toits",
+            "threshold": "le pied de l'escalier de secours en acier riveté et rouillé, aux marches en caillebotis luisantes de pluie et à la rampe tordue, qui monte en zigzag le long de la façade vers la passerelle au liseré de néon cyan",
+            "zone": {
+              "x": "right",
+              "y": "bottom"
+            },
+            "oneWay": false
+          }
+        ]
+      },
+      {
+        "id": "ruelle-rouge",
+        "orientation": "portrait",
+        "opening": false,
+        "brief": "Une ruelle très étroite de la Basse-Ville, en 2047, la nuit sous la pluie acide : murs de béton suintant si proches qu'on pourrait les toucher, faisceaux de câbles et conduits rouillés au-dessus, flaques et vapeur teintées de rouge par un néon, sans aucun passant. À droite, une porte d'acier blindée cabossée sous une petite enseigne de néon en forme d'œil ; au fond à gauche, un portail grillagé rouillé entrouvert sur un escalier de béton qui descend vers le sud.",
+        "viewpoint": "Juste entré dans la ruelle, dos à la rue marchande et à son long néon rouge, face à l'ouest.",
+        "landmarks": [],
+        "exits": [
+          {
+            "id": "marche-des-ruelles",
+            "label": "Revenir",
+            "to": "marche-des-ruelles",
+            "threshold": "l'entrée de la ruelle derrière toi, entre deux façades de béton suintant, encadrée du long néon rouge sang vertical dont la lueur rouge tremble dans les flaques au premier plan",
+            "zone": {
+              "x": "center",
+              "y": "bottom"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "atelier-des-yeux",
+            "label": "Entrer",
+            "to": "atelier-des-yeux",
+            "threshold": "une porte d'acier blindée cabossée et rivetée, perlée de pluie, sous une petite enseigne de néon bleu pâle en forme d'œil",
+            "zone": {
+              "x": "right",
+              "y": "middle"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "pied-de-la-digue",
+            "label": "Descendre",
+            "to": "pied-de-la-digue",
+            "threshold": "au fond de la ruelle, à gauche, un portail grillagé rouillé entrouvert, sur les premières marches d'un escalier de béton fissuré qui descend",
+            "zone": {
+              "x": "left",
+              "y": "middle"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "marche-des-ruelles",
+        "title": "La ruelle de l'Œil",
+        "intro": "Tu quittes le vacarme feutré de la rue marchande et t'enfonces dans une ruelle si étroite que tes épaules frôlent presque le béton qui suinte, sous une pluie acide qui crépite sur les câbles. Derrière toi, le néon rouge sang teinte encore les flaques et la vapeur, tandis qu'au loin, dans la pénombre, brille le petit œil bleu pâle d'une enseigne au-dessus d'une porte blindée.",
+        "style": "Matte painting numérique de cinéma, réaliste et très détaillé, dans l'esprit des grands décors de science-fiction néo-noir : mégapole verticale noyée sous une pluie perpétuelle, perspectives justes et vertigineuses, proportions et anatomie exactes, visages naturels. Les matières sont palpables et usées : béton suintant et taché de coulures, acier rouillé et riveté, tôle ondulée, câbles gainés pendant en grappes, vitres embuées et fendues, plastique jauni, asphalte détrempé qui reflète chaque lumière, tissus synthétiques luisants de pluie. Palette nocturne froide de bleu pétrole, d'ardoise et de noir profond, déchirée par les néons cyan, magenta, ambre et rouge sang, et par les lueurs orangées des flammes industrielles. Lumière crédible et motivée : enseignes au néon, projecteurs balayant la pluie, hologrammes, lampes à vapeur, feux de torchères, avec des ombres nettes, des contre-jours et un clair-obscur dense. Atmosphère lourde et mélancolique : vapeur montant des bouches d'aération, brume chargée de pollution, halos diffus, gouttes en suspension, flaques irisées. Les enseignes et écrans ne montrent que des formes lumineuses abstraites, des pictogrammes, des visages ou des motifs, jamais d'écriture. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+        "light": "Nuit sous la pluie : néon rouge sang venant de derrière le spectateur (est, entrée de la ruelle), rasant le sol et teintant de rouge les flaques et la vapeur au premier plan ; petit néon bleu pâle en forme d'œil sur la droite à mi-hauteur, halo froid sur la porte et le mur ; faible lueur ambrée d'une lampe à vapeur au fond à gauche près du portail ; mince bande de ciel brun teintée d'orangé terne par les torchères lointaines de l'est ; reflets mouillés, ombres nettes et dures, clair-obscur dense.",
+        "background": "Une ruelle très étroite de la Basse-Ville, la nuit sous une pluie fine et acide, vue de face à hauteur d'homme depuis son entrée, fuyant en perspective centrale droit vers l'ouest, entre deux hauts murs de béton si proches qu'ils semblent se refermer sur le spectateur. Le tiers inférieur de l'image est occupé par le sol dégagé de la ruelle : dalles de béton fissurées et asphalte rapiécé détrempé, creusé de flaques irisées, une rigole centrale où ruisselle une eau sombre, une grille d'égout en fonte rouillée d'où monte un panache de vapeur. En bas, au centre, au premier plan, le seuil de l'entrée de la ruelle derrière le spectateur : les arêtes humides et tachées de coulures noires des deux façades de béton qui encadrent l'embouchure apparaissent en bord de vision de part et d'autre, et la lueur du long néon rouge sang vertical de la rue marchande, invisible dans le dos du spectateur, baigne ces arêtes et tremble en longues traînées rouges dans les flaques du premier plan, colorant de rouge la vapeur qui s'élève au ras du sol, bien lisible et sans personne. Les murs de béton suintant, verdis de mousse et rongés par la pluie acide, portent des coulures de rouille et de crasse, des tags effacés en simples taches de couleur délavée sans aucune écriture, des tuyaux et conduits rivetés qui serpentent en zigzag, des compteurs électriques éventrés aux boîtiers rouillés, des climatiseurs cabossés qui gouttent, des fenêtres grillagées aux vitres embuées et fendues, des bâches de plastique jauni claquant sous la pluie. Au-dessus, une voûte enchevêtrée de faisceaux de câbles gainés pendant en grappes, de conduits rouillés et de passerelles de service en caillebotis relie les deux murs, ruisselante de gouttes, ne laissant voir qu'une mince bande de ciel bas, brun et plombé, sans aucune étoile, teinté d'un orangé terne. À droite, vers le trois quarts droit de l'image et nettement en retrait du bord, à mi-hauteur, une porte d'acier blindée cabossée et rivetée, perlée de pluie, aux renforts rouillés et aux charnières massives, encastrée dans le béton au-dessus d'une marche usée, surmontée d'une petite enseigne de néon bleu pâle en forme d'œil, sans aucune écriture, dont le halo froid glace le métal humide et se reflète dans une flaque à ses pieds ; seuil dégagé, bien visible et sans personne. Au fond de la ruelle, à gauche, vers le quart gauche de l'image et loin du bord, à mi-hauteur, un portail grillagé rouillé, aux mailles tordues et au cadre d'acier écaillé, entrouvert sur les premières marches d'un escalier de béton fissuré qui descend et s'enfonce dans l'ombre et la brume, éclairé chichement par une lampe à vapeur ambrée grillagée fixée au mur ; seuil dégagé, bien lisible et sans personne. Tout au fond, la ruelle se perd dans une brume épaisse et une obscurité bleu pétrole. Aucun repère lointain visible, aucune personne, aucun animal, aucun véhicule ; la ruelle est déserte, seules la pluie, la vapeur et les néons l'habitent."
+      },
+      {
+        "id": "atelier-des-yeux",
+        "orientation": "landscape",
+        "opening": false,
+        "brief": "L'atelier clandestin d'un fabricant d'yeux artificiels dans la Basse-Ville, en 2047, la nuit : une pièce basse et glaciale aux murs de béton givrés, établis d'inox encombrés de microscopes, de pinces et de bocaux où flottent des yeux dans un liquide trouble, chambres froides exhalant de la buée, lumière bleue et blanche crue de lampes articulées, la pluie ruisselant sur une lucarne de verre sale ; personne n'y travaille.",
+        "viewpoint": "Juste passé la porte d'acier blindée, dos à la ruelle, face au nord.",
+        "landmarks": [],
+        "exits": [
+          {
+            "id": "ruelle-rouge",
+            "label": "Sortir",
+            "to": "ruelle-rouge",
+            "threshold": "la porte d'acier blindée cabossée et rivetée, entrouverte derrière toi, dont la lueur rouge de la ruelle filtre en un trait sur le sol carrelé au premier plan",
+            "zone": {
+              "x": "center",
+              "y": "bottom"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "ruelle-rouge"
+      },
+      {
+        "id": "pied-de-la-digue",
+        "orientation": "landscape",
+        "opening": false,
+        "brief": "Une esplanade détrempée au pied de la digue, en 2047, la nuit sous la pluie acide : dalles de béton inondées, canal d'écoulement grillagé, pompes et vannes d'acier rouillé, conteneurs empilés et baraques de tôle abandonnées, avec au fond la muraille colossale qui retient l'océan au-dessus des rues ; aucun passant ni véhicule.",
+        "viewpoint": "En bas de l'escalier de béton, juste passé le portail grillagé, dos à lui, face au sud, vers la digue.",
+        "landmarks": [
+          {
+            "id": "digue",
+            "where": "au fond, sur toute la largeur de l'image, muraille grise ruisselante hérissée de feux rouges clignotants"
+          },
+          {
+            "id": "torcheres-raffinerie",
+            "where": "loin à gauche, à l'horizon, au-dessus des toits, leurs flammes orangées teintant les nuages"
+          }
+        ],
+        "exits": [
+          {
+            "id": "ruelle-rouge",
+            "label": "Remonter",
+            "to": "ruelle-rouge",
+            "threshold": "derrière toi, le portail grillagé rouillé entrouvert en haut de l'escalier de béton fissuré, dont la lueur rouge de la ruelle se reflète dans les flaques au premier plan",
+            "zone": {
+              "x": "center",
+              "y": "bottom"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "ruelle-rouge"
+      },
+      {
+        "id": "parvis-des-colonies",
+        "orientation": "portrait",
+        "opening": false,
+        "brief": "Un vaste parvis dallé et inondé au nord de la Basse-Ville, en 2047, la nuit sous la pluie acide : façades de béton couvertes d'écrans publicitaires géants sans écriture vantant les colonies, bornes et barrières de contrôle de police désertes, flaques reflétant les écrans, et au-dessus, sur la hauteur, la pyramide qui écrase tout ; aucun passant ni véhicule.",
+        "viewpoint": "Au débouché du passage couvert, dos à lui, face au nord, vers la hauteur de la pyramide.",
+        "landmarks": [
+          {
+            "id": "pyramide-corporative",
+            "where": "au fond, au centre, occupant le haut de l'image au-dessus du parvis, ses faisceaux perçant les nuages"
+          }
+        ],
+        "exits": [
+          {
+            "id": "marche-des-ruelles",
+            "label": "Repasser",
+            "to": "marche-des-ruelles",
+            "threshold": "derrière toi, le passage couvert, large arche basse et sombre sous l'immeuble massif de béton, dont la lumière bleutée froide s'étire sur les dalles mouillées au premier plan",
+            "zone": {
+              "x": "center",
+              "y": "bottom"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "marche-des-ruelles"
+      },
+      {
+        "id": "coursive-des-toits",
+        "orientation": "landscape",
+        "opening": false,
+        "brief": "Une longue coursive métallique en caillebotis sur les toits de la Basse-Ville, en 2047, la nuit sous la pluie acide : garde-corps rouillés, climatiseurs gouttants, antennes, faisceaux de câbles et toits de tôle à perte de vue, la nuit teintée d'orange à l'horizon ; aucun passant.",
+        "viewpoint": "Sur le palier en haut de l'escalier de secours, dos à lui, face à l'est, vers la raffinerie.",
+        "landmarks": [
+          {
+            "id": "torcheres-raffinerie",
+            "where": "au fond, au centre, à l'horizon au-delà des toits, crachant leurs flammes orangées sous les nuages"
+          },
+          {
+            "id": "digue",
+            "where": "loin à droite, ligne grise de feux rouges clignotants au-dessus des toits"
+          },
+          {
+            "id": "pyramide-corporative",
+            "where": "à l'extrême gauche, au loin, sa masse noire striée de fenêtres dorées dans la brume"
+          }
+        ],
+        "exits": [
+          {
+            "id": "marche-des-ruelles",
+            "label": "Descendre",
+            "to": "marche-des-ruelles",
+            "threshold": "le haut de l'escalier de secours en acier riveté et rouillé, aux marches en caillebotis luisantes de pluie et à la rampe tordue, qui redescend en zigzag vers la rue",
+            "zone": {
+              "x": "left",
+              "y": "bottom"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "marche-des-ruelles"
+      }
+    ],
+    "map": {
+      "prompt": "Carte illustrée d'une mégapole portuaire de la côte Pacifique en 2047, vue de dessus, le nord en haut, en matte painting numérique de cinéma, réaliste et très détaillé, la nuit sous une pluie fine et acide, dans une palette de béton gris-bleu détrempé, d'asphalte noir luisant, de néons rouge sang, cyan, magenta et ambre, de lueurs bleutées froides et de reflets orangés venant de l'est. Au nord, sur une hauteur rocheuse et bâtie qui domine toute la ville, une immense pyramide à degrés noire et massive vue d'en haut, ses flancs striés de milliers de fenêtres dorées, son sommet couronné de faisceaux lumineux. À l'est, au-delà des derniers quartiers, sur une plaine industrielle, une forêt de hautes cheminées d'acier noirci dont les torchères crachent des flammes orangées qui éclairent les nuages par en dessous. Au sud, tout le long du rivage, une digue de béton colossale, grise et ruisselante, hérissée de feux rouges, retient une mer grise plus haute que les rues. Au centre, au-dessus de la ville, un dirigeable gris sombre et ventru, flanqué d'un écran lumineux, dont les projecteurs blancs balaient la pluie entre les toits de tours d'habitation. Entre ces repères, la Basse-Ville : un labyrinthe serré de ruelles et de toits de tôle ondulée rouillée, de faisceaux de câbles tendus d'une façade à l'autre, de passerelles métalliques et d'escaliers de secours, de blocs de béton fissuré et de tours se perdant dans la brume. Au centre, la rue marchande droite orientée nord-sud, bordée d'auvents de tôle et de néons, traversée par une passerelle suspendue soulignée de cyan, avec un escalier de secours sur son côté est et, à son extrémité nord, un passage couvert lumineux de bleu sous un immeuble massif. À l'ouest du centre, une ruelle étroite partant de la rue marchande, baignée de rouge. Au nord-ouest, collé à cette ruelle, un bloc de béton trapu au toit encombré de groupes frigorifiques givrés, abritant un atelier. Au sud-ouest, au bout d'un escalier de béton descendant de la ruelle, une esplanade détrempée et une cour d'écoulement au pied de la digue. Au nord, entre la Basse-Ville et la hauteur de la pyramide, un vaste parvis dallé et inondé, bordé de façades couvertes d'écrans publicitaires géants. À l'est de la rue marchande, en hauteur, une longue coursive métallique sur les toits, entre climatiseurs et antennes, regardant vers la raffinerie. Les lieux sont répartis sur toute la carte, sans être collés à ses bords. Aucun texte, aucune lettre, aucun chiffre, aucun pictogramme, aucune rose des vents, aucune légende, aucun personnage : seulement le lieu peint.",
+      "places": {
+        "marche-des-ruelles": {
+          "name": "La rue des rideaux de fer",
+          "where": "au centre de la carte, au cœur de la Basse-Ville",
+          "x": 0.52,
+          "y": 0.638
+        },
+        "ruelle-rouge": {
+          "name": "La ruelle du néon rouge",
+          "where": "à l'ouest de la rue marchande, au cœur de la Basse-Ville",
+          "x": 0.424,
+          "y": 0.606
+        },
+        "atelier-des-yeux": {
+          "name": "L'atelier des yeux",
+          "where": "au nord-ouest, dans un bloc de béton trapu bordant la ruelle",
+          "x": 0.322,
+          "y": 0.596
+        },
+        "pied-de-la-digue": {
+          "name": "Le pied de la digue",
+          "where": "au sud-ouest, au bord du rivage, au pied de la digue",
+          "x": 0.159,
+          "y": 0.848
+        },
+        "parvis-des-colonies": {
+          "name": "Le parvis des colonies",
+          "where": "au nord de la Basse-Ville, au pied de la hauteur de la pyramide",
+          "x": 0.504,
+          "y": 0.325
+        },
+        "coursive-des-toits": {
+          "name": "La coursive des toits",
+          "where": "à l'est de la rue marchande, en hauteur au-dessus des toits de la Basse-Ville",
+          "x": 0.593,
+          "y": 0.529
+        }
+      }
+    }
+  }
+}

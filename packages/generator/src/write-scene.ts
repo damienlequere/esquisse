@@ -150,13 +150,14 @@ export const conversation = <T extends z.ZodType>(
 // scene to fit in it, and its style, the same for all its scenes. A game whose
 // plan is a map adds its world, the scene's plan (its viewpoint, its landmarks,
 // its exits) and its neighbors already painted, those its exits lead to or
-// come from.
+// come from. A game with its map (see map.ts) adds where the scene is on it.
 export type GameContext = {
   brief: string;
   style: string;
   world?: World;
   scene?: GeneratedScene;
   neighbors?: GeneratedScene[];
+  where?: string;
 };
 
 // An exit's cell of the grid, in words (see PlannedExit).
@@ -166,7 +167,7 @@ export const zoneWords = ({ x, y }: { x: string; y: string }) =>
   `${X[x as keyof typeof X] ?? x}, ${Y[y as keyof typeof Y] ?? y}`;
 
 // What Claude is told of the world, the scene's place in it, and its neighbors.
-const mapContext = ({ world, scene, neighbors = [] }: GameContext) => {
+const mapContext = ({ world, scene, neighbors = [], where }: GameContext) => {
   if (world === undefined || scene === undefined) return "";
   const lines = [`\n\nLe monde du jeu : ${world.setting}`];
   if (world.landmarks.length > 0) {
@@ -174,6 +175,7 @@ const mapContext = ({ world, scene, neighbors = [] }: GameContext) => {
     for (const l of world.landmarks) lines.push(`- ${l.id} : ${l.description} (${l.where})`);
   }
   lines.push(`\nCette scène est un point de vue sur ce monde : ${scene.viewpoint ?? ""}`);
+  if (where !== undefined) lines.push(`Sur la carte du jeu, elle est ${where}.`);
   const seen = scene.landmarks ?? [];
   lines.push(
     seen.length === 0

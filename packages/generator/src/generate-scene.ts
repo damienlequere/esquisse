@@ -22,6 +22,10 @@
 // A scene of a game made by pnpm generate-world keeps the game's style: when its
 // world.json keeps its brief and its "generation" gives all its painted scenes
 // one style, Claude writes within the game and that style is kept as it is. A
+// scene of its plan (drawn on its map, see map.ts) is written as a place of its
+// world: its viewpoint, its landmarks, its exits' thresholds, where it is on
+// the map, and its neighbors already painted, by the game's model; once
+// validated, what was painted is kept in its plan, for the scenes after it. A
 // scene painted again keeps whether it has an opening, from its scene.json, or
 // from the game's plan for a scene not made yet.
 //
@@ -75,13 +79,39 @@ const previous = read<Scene>(SCENE);
 const artDirection = artOverride ?? gameJson?.artDirection;
 
 // The game's style: one for all the scenes generate-world painted.
+const generation = gameJson?.generation;
 const styles = new Set(
-  (gameJson?.generation?.scenes ?? []).flatMap((s) => (s.style === undefined ? [] : [s.style])),
+  (generation?.scenes ?? []).flatMap((s) => (s.style === undefined ? [] : [s.style])),
 );
 const [style] = styles;
+// The scene as its game plans it, on its map: its viewpoint, its landmarks, its
+// exits, where it is on the map, and its neighbors already painted, those its
+// exits lead to or come from.
+const plan = generation?.scenes.find((s) => s.id === id);
+const onMap = generation?.world !== undefined && plan !== undefined;
+const neighbors = onMap
+  ? (generation?.scenes ?? []).filter(
+      (n) =>
+        n.background !== undefined &&
+        n.id !== id &&
+        ((plan.exits ?? []).some((e) => e.to === n.id) || (n.exits ?? []).some((e) => e.to === id)),
+    )
+  : [];
+const where = generation?.map?.places[id]?.where;
 const context =
   gameJson?.brief !== undefined && styles.size === 1 && style !== undefined
-    ? { brief: gameJson.brief, style }
+    ? {
+        brief: gameJson.brief,
+        style,
+        ...(onMap
+          ? {
+              world: generation.world,
+              scene: plan,
+              neighbors,
+              ...(where !== undefined ? { where } : {}),
+            }
+          : {}),
+      }
     : undefined;
 // false: no opening, as the scene had, or as the game's plan has it.
 const opening =
@@ -112,12 +142,18 @@ if (!existsSync(GAME)) {
 }
 
 if (context !== undefined) console.log(`Within the game "${game}": its brief and its style`);
+if (context?.world !== undefined)
+  console.log(
+    `On its map${where !== undefined ? `, ${where}` : ""}${neighbors.length > 0 ? `, next to ${neighbors.map((n) => n.id).join(", ")}` : ""}`,
+  );
 if (opening === false) console.log(`"${id}" has no opening`);
 if (artDirection !== undefined)
   console.log(
     `Art direction${artOverride !== undefined ? "" : " of the game"}: ${artDirection.label ?? "the author's own"}`,
   );
-const writer = baseWriter(anthropicKey, FORMAT, context, undefined, artDirection);
+// The game's model for a scene of its plan.
+const model = plan !== undefined ? generation?.textModel : undefined;
+const writer = baseWriter(anthropicKey, FORMAT, context, model, artDirection);
 const painted = await paintScene({
   session: author,
   geminiKey,
@@ -130,4 +166,26 @@ const painted = await paintScene({
 });
 if (painted === undefined) process.exit(0);
 author.close();
+// A scene of the plan keeps there what was painted, for the scenes painted
+// after it, its neighbors.
+if (plan !== undefined && existsSync(GAME)) {
+  const current = JSON.parse(readFileSync(GAME, "utf8")) as Game;
+  const scenes = (current.generation?.scenes ?? []).map((s) =>
+    s.id !== id
+      ? s
+      : {
+          ...s,
+          ...(painted.changes.length > 0 ? { changes: painted.changes } : {}),
+          title: painted.scene.title,
+          intro: painted.scene.intro,
+          style: painted.scene.style,
+          light: painted.scene.light,
+          background: painted.scene.background.prompt,
+        },
+  );
+  if (current.generation !== undefined) {
+    writeFileSync(GAME, json({ ...current, generation: { ...current.generation, scenes } }));
+    format([GAME]);
+  }
+}
 console.log(`✓ ${painted.scene.title}: /game/${game}/scene/${id}, run pnpm dev to see it`);

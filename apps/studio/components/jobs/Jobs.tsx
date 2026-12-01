@@ -42,6 +42,7 @@ export const useJobs = () => {
 export const COMMANDS: Record<JobSummary["command"], string> = {
   "generate-world": "New world",
   "generate-scene": "Paint a scene",
+  "generate-map": "Draw the map",
   "link-world": "Link exits",
   "generate-night": "Paint nights",
   "remove-scene": "Remove scene",

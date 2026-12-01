@@ -26,6 +26,8 @@ export type StudioGame = {
   items: Items;
   // Each item's image, by its id.
   itemImages: Record<string, string>;
+  // Its map (carte.webp), if it has one.
+  map?: string;
 };
 
 // What the studio sends its preview (see components/Preview.tsx): the game as
@@ -58,6 +60,7 @@ export type StudioSummary = {
 export type Command =
   | "generate-world"
   | "generate-scene"
+  | "generate-map"
   | "link-world"
   | "generate-night"
   | "remove-scene"

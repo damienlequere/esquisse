@@ -48,8 +48,24 @@ export type Generation = {
   changes?: string[];
   // The world the scenes are viewpoints of, for a game whose plan is a map.
   world?: World;
+  // The game's map, painted from its first scene once validated (see
+  // packages/generator/src/map.ts): the scenes after it are planned on it.
+  map?: GameMap;
   scenes: GeneratedScene[];
 };
+
+// The map of a game seen from above, north up: what Gemini got (its prompt,
+// with the first scene's image as reference), the changes asked to it, and
+// where each scene of the plan is on it, found in the painted map, as
+// fractions of the image (x from the left, y from the top), with its name and
+// its place in words.
+export type GameMap = {
+  prompt: string;
+  changes?: string[];
+  places: Record<string, MapPlace>;
+};
+
+export type MapPlace = { name: string; where: string; x: number; y: number };
 
 // The whole place a game's scenes are seen from: what they share, and the
 // landmarks seen from afar, the same wherever they are seen from.

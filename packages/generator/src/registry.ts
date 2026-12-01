@@ -41,8 +41,15 @@ type ListedScene = {
   characters: string[];
   effects: { id: string; files: string[] }[];
 };
-// items: those with an image; catalog: whether items/index.ts lists them.
-type ListedGame = { id: string; scenes: ListedScene[]; items: string[]; catalog: boolean };
+// items: those with an image; catalog: whether items/index.ts lists them; map:
+// whether it has its map (carte.webp).
+type ListedGame = {
+  id: string;
+  scenes: ListedScene[];
+  items: string[];
+  catalog: boolean;
+  map: boolean;
+};
 
 const folders = (dir: string) =>
   existsSync(dir)
@@ -101,6 +108,7 @@ export const listGames = (): ListedGame[] =>
               .sort()
           : [],
         catalog: existsSync(join(items, "index.ts")),
+        map: existsSync(join(gameDir(id), "carte.webp")),
       },
     ];
   });
@@ -164,6 +172,7 @@ export const isGameId = (id: string): id is GameId => Object.hasOwn(games, id);
 const sceneAsset = (game: string, scene: string, file: string) =>
   `./${game}/scenes/${scene}/${file}.webp`;
 const itemAsset = (game: string, item: string) => `./${game}/items/${item}.webp`;
+const mapAsset = (game: string) => `./${game}/carte.webp`;
 
 const sceneFiles = ({ night, characters, effects }: ListedScene) => [
   "fond",
@@ -175,11 +184,11 @@ const sceneFiles = ({ night, characters, effects }: ListedScene) => [
 // A game's images, as an object literal, from how each one is written (its
 // import's name).
 const gameImages = (
-  { id, scenes, items }: ListedGame,
+  { id, scenes, items, map }: ListedGame,
   scene: (s: string, file: string) => string,
   item: (i: string) => string,
 ) =>
-  `  ${key(id)}: {\n    scenes: {\n${scenes
+  `  ${key(id)}: {\n${map ? `    map: ${camel(id)}Map,\n` : ""}    scenes: {\n${scenes
     .map(
       ({ id: s, night, characters, effects }) =>
         `      ${key(s)}: {\n        background: ${scene(s, "fond")},\n${night ? `        night: ${scene(s, "nuit")},\n` : ""}        characters: {\n${characters
@@ -206,10 +215,14 @@ ${imports(
       const path = itemAsset(g.id, i);
       return [path, `import ${itemName(g.id, i)} from "${path}";`];
     }),
+    ...(g.map
+      ? [[mapAsset(g.id), `import ${camel(g.id)}Map from "${mapAsset(g.id)}";`] as [string, string]]
+      : []),
   ]),
 )}
 
-// The games' images, for both apps: each scene's background, its night if it
+// The games' images, for both apps: its map if it has one (carte.webp), opened
+// from the ring menu; each scene's background, its night if it
 // has one, its characters' layers, and the images of its background's
 // animations, by effect (see effectFiles); and the items', by id. Each app's bundler makes each import
 // what it shows: Next a StaticImageData, Metro an ImageSourcePropType. Each
@@ -222,6 +235,7 @@ export type SceneImages<Image> = {
   effects: Record<string, Image[]>;
 };
 export type GameImages<Image> = {
+  map?: Image;
   scenes: Record<string, SceneImages<Image>>;
   items: Record<string, Image>;
 };

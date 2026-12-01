@@ -1,29 +1,34 @@
-// Makes a new game with its author, in the terminal, from one brief:
+// Makes a new game with its author, in the terminal, from one brief, step by
+// step:
 //
 //   pnpm generate-world <game> "brief" [--model <id>] [--art <id>|"direction"]
 //
-// --model is the Claude model that writes the plan and the scenes, claude-opus-5-5
-// by default; it is checked before anything is paid for. --art is the images'
-// direction, one of art.ts's by its id or a text of its own, in place of the
-// default one (matte-painting), kept in world.json's artDirection for the
-// scenes added later.
+// --model is the Claude model that writes the game, claude-opus-5-5 by
+// default; it is checked before anything is paid for, and kept for the scenes
+// painted after (generation's textModel). --art is the images' direction, one
+// of art.ts's by its id or a text of its own, in place of the default one
+// (matte-painting), kept in world.json's artDirection for the scenes added
+// later.
 //
-// Claude writes the game's plan from the brief, a map of the game: its title,
-// one style for all its images, the world its scenes are viewpoints of (its
-// setting, its landmarks), and its scenes, each with its id, its orientation,
-// whether it has an opening, its viewpoint, its own brief, the landmarks seen
-// from it, its exits (each a threshold, where in the image, the scene it leads
-// to) and the one its back button takes. The author validates the plan or asks
-// for a change. Then each scene is made as pnpm generate-scene makes one,
-// written within the game (its brief, its style, its world, its place in it,
-// and its neighbors already painted) and validated on its render, then saved at
-// once.
+// 1. Claude writes, from the brief, the game's title, one style for all its
+//    images, the world its scenes are viewpoints of (its setting, its
+//    landmarks), and its first scene, where it starts: its id, its
+//    orientation, whether it has an opening, its viewpoint, its own brief and
+//    the landmarks seen from it. The author validates them or asks for a
+//    change.
+// 2. The first scene is painted as pnpm generate-scene paints one, written
+//    within the game, and validated on its render, then saved at once.
+// 3. The author is asked whether to draw the game's map from it (see map.ts):
+//    the map and every scene of the game as a place on it, the first one with
+//    its exits, found in its painting. Declined, it is drawn later with pnpm
+//    generate-map.
+// 4. The next scenes are painted from the map, each one when the player can
+//    reach it, next to a scene painted (the game's page in the studio, or pnpm
+//    generate-scene), then linked (pnpm link-world).
 //
 // world.json keeps the game's brief and, in "generation", how it was generated:
-// the changes asked to the plan, the world, and each scene's plan (its map), then, once validated,
-// what was painted, with the changes asked to it. It is written once, whatever
-// the scenes become after (their scene.json). Quitting keeps the scenes
-// validated: the others are in the plan, to make with pnpm generate-scene.
+// the changes asked, the world, the map, and each scene's plan, then, once
+// validated, what was painted, with the changes asked to it.
 //
 // The game must not exist: pnpm remove-world first. Needs ANTHROPIC_API_KEY and
 // GEMINI_API_KEY, as pnpm generate-scene (see env.ts).
@@ -33,12 +38,13 @@ import { join } from "node:path";
 import type { Game, Generation } from "@esquisse/engine";
 import { keptArt } from "./art.ts";
 import { apiKey } from "./env.ts";
+import { makeMap } from "./map.ts";
 import { artOption, option } from "./options.ts";
 import { IMAGE_MODEL } from "./paint.ts";
 import { format, gameDir, ID } from "./registry.ts";
 import { json, paintScene, session } from "./session.ts";
-import { gameWriter, type Plan, planErrors } from "./write-game.ts";
-import { baseWriter, checkModel, FORMATS, TEXT_MODEL, zoneWords } from "./write-scene.ts";
+import { type Start, worldWriter } from "./write-game.ts";
+import { baseWriter, checkModel, FORMATS, TEXT_MODEL } from "./write-scene.ts";
 
 const USAGE = 'Usage: pnpm generate-world <game> "brief" [--model <id>] [--art <id>|"direction"]';
 const argv = process.argv.slice(2);
@@ -63,76 +69,61 @@ await checkModel(anthropicKey, model);
 
 const author = session();
 
-const showPlan = (p: Plan) => {
-  console.log(`\n${p.title}\n\nStyle : ${p.style}\n\nMonde : ${p.world.setting}`);
-  for (const l of p.world.landmarks) console.log(`  ◆ ${l.id} : ${l.description} (${l.where})`);
-  console.log();
-  for (const [i, s] of p.scenes.entries()) {
-    const opening = s.opening ? ", avec ouverture" : "";
-    console.log(`${i + 1}. ${s.id} (${s.orientation}${opening}) — ${s.viewpoint}`);
-    console.log(`   Décor : ${s.brief}`);
-    if (s.landmarks.length > 0)
-      console.log(`   Repères : ${s.landmarks.map((l) => `${l.id} (${l.where})`).join(" ; ")}`);
-    for (const e of s.exits) {
-      const marks = [e.id === s.back ? "retour" : "", e.oneWay ? "sans retour" : ""].filter(
-        Boolean,
-      );
-      const tail = marks.length > 0 ? ` [${marks.join(", ")}]` : "";
-      console.log(`   → ${e.to} « ${e.label} » par ${e.threshold} (${zoneWords(e.zone)})${tail}`);
-    }
-  }
+const showStart = ({ title, style, world, scene: s }: Start) => {
+  console.log(`\n${title}\n\nStyle : ${style}\n\nMonde : ${world.setting}`);
+  for (const l of world.landmarks) console.log(`  ◆ ${l.id} : ${l.description} (${l.where})`);
+  const opening = s.opening ? ", avec ouverture" : "";
+  console.log(`\nPremière scène : ${s.id} (${s.orientation}${opening}) — ${s.viewpoint}`);
+  console.log(`   Décor : ${s.brief}`);
+  if (s.landmarks.length > 0)
+    console.log(`   Repères : ${s.landmarks.map((l) => `${l.id} (${l.where})`).join(" ; ")}`);
   console.log();
 };
 
-// The plan, until the author validates it.
+// ── 1. The world and the first scene ─────────────────────────────────────────
+
 if (artDirection !== undefined)
   console.log(`Art direction: ${artDirection.label ?? "the author's own (--art)"}`);
-const planner = gameWriter(anthropicKey, model, artDirection);
-const planChanges: string[] = [];
-let plan = await planner.write(brief);
+const writer = worldWriter(anthropicKey, model, artDirection);
+const changes: string[] = [];
+let start = await writer.write(brief);
 for (;;) {
-  const errors = planErrors(plan);
-  if (errors.length > 0) {
-    console.log(`The plan is not valid (${errors.join(" ; ")}): asking again.`);
-    plan = await planner.revise(`Corrige le plan : ${errors.join(" ; ")}.`);
+  if (!ID.test(start.scene.id)) {
+    console.log(`The id « ${start.scene.id} » is not kebab-case: asking again.`);
+    start = await writer.revise(
+      `L'id « ${start.scene.id} » n'est pas en minuscules, chiffres et tirets.`,
+    );
     continue;
   }
-  showPlan(plan);
-  const answer = await author.choose("Le plan :", { v: "valider", m: "modifier", q: "quitter" });
+  showStart(start);
+  const answer = await author.choose("Le monde et la première scène :", {
+    v: "valider",
+    m: "modifier",
+    q: "quitter",
+  });
   if (answer === "v") break;
   if (answer === "q") process.exit(0);
   const change = await author.ask("Que changer ?\n> ");
-  planChanges.push(change);
-  plan = await planner.revise(change);
+  changes.push(change);
+  start = await writer.revise(change);
 }
 
-// The game, written at once with its plan, then again as each scene is saved.
+const { id, orientation, opening, viewpoint, brief: sceneBrief, landmarks } = start.scene;
+const planned = { id, orientation, opening, brief: sceneBrief, viewpoint, landmarks };
 const generation: Generation = {
   command: "generate-world",
   date: new Date().toISOString().slice(0, 10),
   textModel: model,
   imageModel: IMAGE_MODEL,
-  ...(planChanges.length > 0 ? { changes: planChanges } : {}),
-  world: plan.world,
-  scenes: plan.scenes.map(
-    ({ id, orientation, opening, viewpoint, brief, landmarks, exits, back }) => ({
-      id,
-      orientation,
-      opening,
-      brief,
-      viewpoint,
-      landmarks,
-      exits,
-      ...(back !== null ? { back } : {}),
-    }),
-  ),
+  ...(changes.length > 0 ? { changes } : {}),
+  world: start.world,
+  scenes: [planned],
 };
-const first = plan.scenes[0]?.id ?? "";
 const gameJson: Game = {
   brief,
   ...keptArt(artDirection),
-  title: plan.title,
-  start: first,
+  title: start.title,
+  start: id,
   links: {},
   generation,
 };
@@ -142,56 +133,63 @@ const writeGame = () => {
 };
 mkdirSync(gameDir(game), { recursive: true });
 writeGame();
-console.log(`New game "${game}", starting in "${first}": ${GAME}`);
+console.log(`New game "${game}", starting in "${id}": ${GAME}`);
 
-for (const [i, planned] of generation.scenes.entries()) {
-  const { id, brief: sceneBrief } = planned;
-  console.log(`\n── ${i + 1}/${generation.scenes.length} : ${id} (${planned.orientation})`);
-  const FORMAT = FORMATS[planned.orientation as keyof typeof FORMATS];
-  // Its neighbors already painted: the scenes its exits lead to, or come from.
-  const neighbors = generation.scenes.filter(
-    (n) =>
-      n.background !== undefined &&
-      n.id !== id &&
-      ((planned.exits ?? []).some((e) => e.to === n.id) ||
-        (n.exits ?? []).some((e) => e.to === id)),
-  );
-  if (neighbors.length > 0) console.log(`Next to: ${neighbors.map((n) => n.id).join(", ")}`);
-  const writer = baseWriter(
+// ── 2. The first scene, painted ──────────────────────────────────────────────
+
+console.log(`\n── ${id} (${orientation})`);
+const FORMAT = FORMATS[orientation];
+const painted = await paintScene({
+  session: author,
+  geminiKey,
+  game,
+  id,
+  format: FORMAT,
+  brief: sceneBrief,
+  writer: baseWriter(
     anthropicKey,
     FORMAT,
-    { brief, style: plan.style, world: plan.world, scene: planned, neighbors },
+    { brief, style: start.style, world: start.world, scene: planned },
     model,
     artDirection,
-  );
-  const painted = await paintScene({
+  ),
+  opening,
+});
+if (painted === undefined) {
+  console.log(`Stopped: "${id}" not painted, its plan is in ${GAME} (pnpm generate-scene).`);
+  process.exit(0);
+}
+Object.assign(planned, {
+  ...(painted.changes.length > 0 ? { changes: painted.changes } : {}),
+  title: painted.scene.title,
+  intro: painted.scene.intro,
+  style: painted.scene.style,
+  light: painted.scene.light,
+  background: painted.scene.background.prompt,
+});
+writeGame();
+
+// ── 3. The map, from the first scene ─────────────────────────────────────────
+
+const drawMap = await author.choose(`Dessiner la carte du jeu à partir de « ${id} » ?`, {
+  o: "oui",
+  n: "non",
+});
+const made =
+  drawMap === "o" &&
+  (await makeMap({
     session: author,
+    anthropicKey,
     geminiKey,
     game,
-    id,
-    format: FORMAT,
-    brief: sceneBrief,
-    writer,
-    opening: planned.opening,
-  });
-  if (painted === undefined) {
-    const left = generation.scenes.slice(i).map((s) => s.id);
-    console.log(`Stopped: ${left.join(", ")} not made, their plan is in ${GAME}.`);
-    process.exit(0);
-  }
-  const { scene, changes } = painted;
-  Object.assign(planned, {
-    ...(changes.length > 0 ? { changes } : {}),
-    title: scene.title,
-    intro: scene.intro,
-    style: scene.style,
-    light: scene.light,
-    background: scene.background.prompt,
-  });
-  writeGame();
-}
+    model,
+    ...(artDirection !== undefined ? { art: artDirection } : {}),
+  }));
 author.close();
-console.log(`\n✓ ${plan.title}: /game/${game}, run pnpm dev to see it`);
+
+console.log(`\n✓ ${start.title}: /game/${game}, run pnpm dev to see it`);
 console.log(
-  "  Its scenes are not linked yet: their exits are in the plan, in world.json's generation.",
+  made
+    ? `  Next: paint the scenes next to "${id}", from the map (the game's page in the studio, or pnpm generate-scene), then pnpm link-world.`
+    : `  Its map is not drawn: pnpm generate-map ${game} draws it from "${id}".`,
 );

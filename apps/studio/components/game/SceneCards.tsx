@@ -2,7 +2,8 @@
 
 // A game's scenes, as cards in a grid: the start first, then the scenes in the
 // order the links reach them, then the others, then the scenes of the plan not
-// painted yet, to paint. Each card has its picture, its title, its exits, each
+// painted yet, to paint (on a game with its map, once the player can reach
+// them: see WorldMap). Each card has its picture, its title, its exits, each
 // one led by its select to a scene of the game or left closed, and the scenes
 // that lead to it. A click on a card's picture selects it: it grows by half,
 // outlined, with a button to edit it.
@@ -33,6 +34,7 @@ export const SceneCards = ({
   onChange,
   onPlay,
   onPaint,
+  reachable,
   playing,
   selected,
   onSelect,
@@ -44,6 +46,9 @@ export const SceneCards = ({
   onPlay(scene: string | undefined): void;
   // Paints a planned scene.
   onPaint(scene: string): void;
+  // On a game with its map, the planned scenes the player can reach from those
+  // painted: the others wait (see WorldMap).
+  reachable: Set<string>;
   playing?: string;
   // The scene whose card is larger, with its Edit button.
   selected?: string;
@@ -196,13 +201,20 @@ export const SceneCards = ({
           </div>
           <div className="flex items-center gap-2 border-t border-zinc-800 px-3 py-2">
             <span className="flex-1 truncate text-sm text-zinc-400">{plan.id}</span>
-            <button
-              type="button"
-              onClick={() => onPaint(plan.id)}
-              className="rounded border border-zinc-700 px-2 py-0.5 text-xs hover:bg-zinc-800"
-            >
-              Paint
-            </button>
+            {(() => {
+              const waits = studio.game.generation?.map !== undefined && !reachable.has(plan.id);
+              return (
+                <button
+                  type="button"
+                  onClick={() => onPaint(plan.id)}
+                  disabled={waits}
+                  title={waits ? "Not reachable yet: paint a scene next to it first" : undefined}
+                  className="rounded border border-zinc-700 px-2 py-0.5 text-xs hover:bg-zinc-800 disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  Paint
+                </button>
+              );
+            })()}
           </div>
         </div>
       ))}

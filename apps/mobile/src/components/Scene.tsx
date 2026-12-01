@@ -139,12 +139,15 @@ export const Scene = ({
   onBack,
   items,
   itemImages,
+  map,
 }: {
   data: SceneData;
   images: SceneImages<ImageSourcePropType>;
   // The game's items, and their images, by id.
   items: Items;
   itemImages: Record<string, ImageSourcePropType>;
+  // The game's map, where it has one (carte.webp), opened by the ring menu.
+  map?: ImageSourcePropType;
   state: GameState;
   dispatch(action: GameAction): void;
   // Leaves the scene by its back exit, where the game links it.
@@ -205,13 +208,15 @@ export const Scene = ({
   }, [inConversation, dispatch]);
 
   // The inventory's window, opened by the ring menu's pouch, the logbook's,
-  // opened by its book, the general menu's, opened by its cogwheel, and the
+  // opened by its book, the map's, opened by its map, the general menu's, opened by its cogwheel, and the
   // one of what an object searched holds: under them, the scene is hidden
   // from screen readers.
   const [inventoryOpen, setInventoryOpen] = useState(false);
   const [logbookOpen, setLogbookOpen] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
-  const inWindow = inventoryOpen || logbookOpen || gameMenuOpen || searching !== undefined;
+  const inWindow =
+    inventoryOpen || logbookOpen || mapOpen || gameMenuOpen || searching !== undefined;
 
   const panel = screen ? panelWidth(screen.width) : 0;
 
@@ -348,14 +353,15 @@ export const Scene = ({
       )}
 
       {/* The ring menu, in the bottom right corner: its pouch opens the
-          inventory, its book the logbook, where the scene has its night its
-          moon lets night fall and its sun the day break, its cogwheel the
+          inventory, its book the logbook, where the game has a map its map the
+          map, where the scene has its night its moon lets night fall and its sun the day break, its cogwheel the
           general menu (the web's has the same). */}
       <RingMenu
         frame={screen}
         items={[
           { id: "inventory", label: sceneText.inventory, icon: RING_ICONS.inventory },
           { id: "logbook", label: sceneText.logbook, icon: RING_ICONS.logbook },
+          ...(map ? [{ id: "map" as const, label: sceneText.map, icon: RING_ICONS.map }] : []),
           ...(images.night && scene.night
             ? [
                 {
@@ -371,6 +377,7 @@ export const Scene = ({
           if (item === "inventory") setInventoryOpen(true);
           if (item === "wait") dispatch({ type: "wait" });
           if (item === "logbook") setLogbookOpen(true);
+          if (item === "map") setMapOpen(true);
           if (item === "gameMenu") setGameMenuOpen(true);
         }}
       />
@@ -436,6 +443,14 @@ export const Scene = ({
               </Text>
             ))}
           </ScrollView>
+        </Window>
+      )}
+
+      {/* The game's map, opened by the ring menu's map: the whole image, as
+          large as the screen lets it be (the web's has the same). */}
+      {mapOpen && map && screen && (
+        <Window label={sceneText.map} onClose={() => setMapOpen(false)}>
+          <MapImage source={map} screen={screen} />
         </Window>
       )}
 
@@ -762,6 +777,24 @@ const Window = ({
         {children}
       </Animated.View>
     </Animated.View>
+  );
+};
+
+// The game's map, in its window: as large as the screen lets it be, less the
+// backdrop's and the window's margins (p-4, p-5), its proportions kept.
+const MAP_MARGIN = 2 * (16 + 20);
+const MapImage = ({ source, screen }: { source: ImageSourcePropType; screen: LayoutRectangle }) => {
+  // Its proportions, those of carte.webp; a portrait's until they are known.
+  const asset = Image.resolveAssetSource(source);
+  const ratio = asset?.width && asset.height ? asset.width / asset.height : 3 / 5;
+  const room = { width: screen.width - MAP_MARGIN, height: screen.height - MAP_MARGIN };
+  const w = Math.min(room.width, room.height * ratio);
+  return (
+    <Image
+      source={source}
+      accessibilityLabel={sceneText.map}
+      style={{ width: w, height: w / ratio, borderRadius: 14 }}
+    />
   );
 };
 

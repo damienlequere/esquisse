@@ -1,8 +1,8 @@
 // Removes a scene entirely: its texts and positions, its converted images and
 // its originals, then lists the remaining scenes for both apps (see registry.ts).
 // Its game forgets it too (world.json): its links from and to it, and its
-// place in the plan (generation.scenes), with the planned exits leading to it,
-// so the studio no longer offers to paint it.
+// place in the plan (generation.scenes) and on its map, with the planned exits
+// leading to it, so the studio no longer offers to paint it.
 //
 //   pnpm remove-scene <game> <id> [--yes]
 //
@@ -44,7 +44,18 @@ const forget = (g: Game): Game => {
       ...(s.exits === undefined ? {} : { exits: s.exits.filter((e) => e.to !== id) }),
       ...(back === undefined || back === id ? {} : { back }),
     }));
-  return { ...g, links, generation: { ...g.generation, scenes } };
+  const map = g.generation.map;
+  const places = map === undefined ? undefined : { ...map.places };
+  if (places !== undefined) delete places[id];
+  return {
+    ...g,
+    links,
+    generation: {
+      ...g.generation,
+      ...(map !== undefined && places !== undefined ? { map: { ...map, places } } : {}),
+      scenes,
+    },
+  };
 };
 const forgotten = gameJson === undefined ? undefined : forget(gameJson);
 const named = gameJson !== undefined && json(forgotten) !== json(gameJson);

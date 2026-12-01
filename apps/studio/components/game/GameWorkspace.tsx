@@ -17,6 +17,7 @@ import { Button, cx, Dialog, Field, PAGE, TextArea } from "../ui.tsx";
 import { CheckReport, useCheck } from "./CheckReport.tsx";
 import { GameGeneration } from "./Generation.tsx";
 import { SceneCards } from "./SceneCards.tsx";
+import { nextScenes, WorldMap } from "./WorldMap.tsx";
 
 const ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 
@@ -207,6 +208,19 @@ export const GameWorkspace = ({ id }: { id: string }) => {
       </div>
       <main className={cx(PAGE, "flex flex-col gap-6 px-6 py-6 lg:flex-row lg:items-start")}>
         <div className="flex min-w-0 flex-1 flex-col gap-6">
+          {(studio.map !== undefined || studio.game.generation?.world !== undefined) && (
+            <section className="flex flex-col gap-2">
+              <Heading>Map</Heading>
+              <WorldMap
+                studio={studio}
+                busy={running !== undefined}
+                selected={selected}
+                onSelect={setSelected}
+                onPaint={paintPlanned}
+                onDraw={() => start({ command: "generate-map", game: id })}
+              />
+            </section>
+          )}
           <section className="flex flex-col gap-2">
             <Heading>Scenes</Heading>
             <SceneCards
@@ -215,6 +229,7 @@ export const GameWorkspace = ({ id }: { id: string }) => {
               onChange={setDraft}
               onPlay={play}
               onPaint={paintPlanned}
+              reachable={new Set(nextScenes(studio).map((s) => s.id))}
               playing={playing}
               selected={selected}
               onSelect={setSelected}

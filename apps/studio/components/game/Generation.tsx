@@ -2,7 +2,8 @@
 
 // What a game was generated from, as world.json keeps it: its author's brief
 // and, in "generation", how pnpm generate-world made it (the models, the changes
-// asked to the plan, the world, and each scene's plan, then what was painted).
+// asked to the plan, the world, its map, and each scene's plan, then what was
+// painted).
 // Shown as it was written, once: the scenes' scene.json is what changes after.
 // The game's page shows the game's own (GameGeneration); each scene's plan
 // (PlannedScene) is shown with the scene selected, and on the scene's page.
@@ -129,6 +130,12 @@ export const GameGeneration = ({ game }: { game: Game }) => {
               </ul>
             </Block>
           )}
+        </>
+      )}
+      {g?.map && (
+        <>
+          <Block label="Map (Gemini's prompt)">{g.map.prompt}</Block>
+          <Changes changes={g.map.changes} label="Changes asked to the map" />
         </>
       )}
     </div>

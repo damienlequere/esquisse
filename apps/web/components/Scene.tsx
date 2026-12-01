@@ -88,6 +88,7 @@ export const Scene = ({
   onBack,
   items,
   itemImages,
+  map,
 }: {
   // On another site: its icon instead of the ring menu, and it never asks to turn
   // the screen, as a square cannot be turned.
@@ -97,6 +98,8 @@ export const Scene = ({
   // The game's items, and their images, by id.
   items: Items;
   itemImages: Record<string, StaticImageData>;
+  // The game's map, where it has one (carte.webp), opened by the ring menu.
+  map?: StaticImageData;
   state: GameState;
   dispatch(action: GameAction): void;
   // Leaves the scene by its back exit, where the game links it.
@@ -122,6 +125,9 @@ export const Scene = ({
 
   // The logbook's window, opened by the ring menu's book.
   const [logbookOpen, setLogbookOpen] = useState(false);
+
+  // The game's map, opened by the ring menu's map.
+  const [mapOpen, setMapOpen] = useState(false);
 
   // The title on black, then the intro under it, then the button to enter,
   // until it is pressed and they have faded out (see Intro), on the scene's
@@ -282,7 +288,8 @@ export const Scene = ({
       {onBack && <BackButton onPress={onBack} />}
 
       {/* The ring menu, in the bottom right corner: its pouch opens the
-          inventory, its book the logbook, where the scene has its night its
+          inventory, its book the logbook, where the game has a map its map
+          the map, where the scene has its night its
           moon lets night fall and its sun the day break, its cogwheel the
           general menu. */}
       {capsule?.onToggle && <CapsuleIcon expanded={capsule.expanded} onToggle={capsule.onToggle} />}
@@ -292,6 +299,7 @@ export const Scene = ({
           items={[
             { id: "inventory", label: sceneText.inventory, icon: RING_ICONS.inventory },
             { id: "logbook", label: sceneText.logbook, icon: RING_ICONS.logbook },
+            ...(map ? [{ id: "map" as const, label: sceneText.map, icon: RING_ICONS.map }] : []),
             ...(images.night && scene.night
               ? [
                   {
@@ -307,6 +315,7 @@ export const Scene = ({
             if (item === "inventory") setInventoryOpen(true);
             if (item === "wait") dispatch({ type: "wait" });
             if (item === "logbook") setLogbookOpen(true);
+            if (item === "map") setMapOpen(true);
             if (item === "gameMenu") setGameMenuOpen(true);
           }}
         />
@@ -372,6 +381,24 @@ export const Scene = ({
               </p>
             ))}
           </div>
+        </Window>
+      )}
+
+      {/* The game's map, opened by the ring menu's map: the whole image, as
+          large as the frame lets it be. */}
+      {mapOpen && map && (
+        <Window
+          label={sceneText.map}
+          className={styles.mapWindow}
+          onClose={() => setMapOpen(false)}
+        >
+          <img
+            className={styles.map}
+            src={map.src}
+            alt={sceneText.map}
+            draggable={false}
+            style={{ "--map-ratio": map.width / map.height } as CSSProperties}
+          />
         </Window>
       )}
 
@@ -469,11 +496,14 @@ export const Scene = ({
 const Window = ({
   label,
   titled,
+  className,
   onClose,
   children,
 }: {
   label: string;
   titled?: boolean;
+  // Its own, besides .window (the map's).
+  className?: string;
   onClose(): void;
   children: ReactNode;
 }) => {
@@ -501,7 +531,7 @@ const Window = ({
     >
       <div
         ref={ref}
-        className={styles.window}
+        className={className ? `${styles.window} ${className}` : styles.window}
         role="dialog"
         aria-modal="true"
         aria-label={titled ? undefined : label}

@@ -13,6 +13,7 @@
     "dev:all": "turbo run dev",
     "generate-world": "pnpm --filter @esquisse/generator generate-world",
     "generate-scene": "pnpm --filter @esquisse/generator generate-scene",
+    "generate-map": "pnpm --filter @esquisse/generator generate-map",
     "link-world": "pnpm --filter @esquisse/generator link-world",
     "generate-night": "pnpm --filter @esquisse/generator generate-night",
     "remove-scene": "pnpm --filter @esquisse/generator remove-scene",

@@ -35,6 +35,7 @@ export const Game = ({ id, game }: { id: string; game: GameData }) => {
         onBack={onBack}
         items={game.items}
         itemImages={IMAGES[id]?.items ?? {}}
+        map={IMAGES[id]?.map}
       />
     </>
   );

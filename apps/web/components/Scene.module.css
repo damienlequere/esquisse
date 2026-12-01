@@ -354,6 +354,25 @@
   margin-top: 0.75rem;
 }
 
+/* The game's map, in its window: the whole image, as large as the frame lets
+   it be, less the backdrop's and the window's paddings and borders, its
+   proportions (--map-ratio) kept; its corners rounded inside the window's. */
+.backdrop:has(.mapWindow) {
+  container-type: size;
+}
+
+.mapWindow {
+  padding: 0.5rem;
+}
+
+.map {
+  display: block;
+  width: min(100cqw - 3rem - 2px, (100cqh - 3rem - 2px) * var(--map-ratio));
+  height: auto;
+  border-radius: 0.875rem;
+  user-select: none;
+}
+
 /* The logbook's entries, in its window, as the intro is written: italic,
    a line between two. */
 .logbook {

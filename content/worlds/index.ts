@@ -5,6 +5,13 @@ import newWorldScenePasserelleDesBrumesAspects from "./new-world/scenes/passerel
 import newWorldScenePasserelleDesBrumesObjects from "./new-world/scenes/passerelle-des-brumes/objects.json";
 import newWorldScenePasserelleDesBrumesScene from "./new-world/scenes/passerelle-des-brumes/scene.json";
 import newWorldGame from "./new-world/world.json";
+import newWorld2SceneMarcheDesRuellesAspects from "./new-world2/scenes/marche-des-ruelles/characters.json";
+import newWorld2SceneMarcheDesRuellesObjects from "./new-world2/scenes/marche-des-ruelles/objects.json";
+import newWorld2SceneMarcheDesRuellesScene from "./new-world2/scenes/marche-des-ruelles/scene.json";
+import newWorld2SceneRuelleRougeAspects from "./new-world2/scenes/ruelle-rouge/characters.json";
+import newWorld2SceneRuelleRougeObjects from "./new-world2/scenes/ruelle-rouge/objects.json";
+import newWorld2SceneRuelleRougeScene from "./new-world2/scenes/ruelle-rouge/scene.json";
+import newWorld2Game from "./new-world2/world.json";
 import testCarteSceneAubergeAspects from "./test-carte/scenes/auberge/characters.json";
 import testCarteSceneAubergeObjects from "./test-carte/scenes/auberge/objects.json";
 import testCarteSceneAubergeScene from "./test-carte/scenes/auberge/scene.json";
@@ -36,6 +43,22 @@ export const games = {
         scene: newWorldScenePasserelleDesBrumesScene,
         objects: newWorldScenePasserelleDesBrumesObjects,
         aspects: newWorldScenePasserelleDesBrumesAspects,
+      },
+    },
+    items: {},
+  },
+  "new-world2": {
+    game: newWorld2Game,
+    scenes: {
+      "marche-des-ruelles": {
+        scene: newWorld2SceneMarcheDesRuellesScene,
+        objects: newWorld2SceneMarcheDesRuellesObjects,
+        aspects: newWorld2SceneMarcheDesRuellesAspects,
+      },
+      "ruelle-rouge": {
+        scene: newWorld2SceneRuelleRougeScene,
+        objects: newWorld2SceneRuelleRougeObjects,
+        aspects: newWorld2SceneRuelleRougeAspects,
       },
     },
     items: {},

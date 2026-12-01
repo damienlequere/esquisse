@@ -10,6 +10,7 @@
     "generate-world": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/generate-world.ts",
     "generate-scene": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/generate-scene.ts",
     "link-world": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/link-world.ts",
+    "generate-map": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/generate-map.ts",
     "generate-night": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/generate-night.ts",
     "remove-scene": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/remove-scene.ts",
     "remove-world": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/remove-world.ts",

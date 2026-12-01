@@ -183,6 +183,7 @@ export const readGame = (game: string): StudioGame => {
             })
         : [],
     ),
+    map: media(join(gameDir(game), "carte.webp")),
   };
 };
 

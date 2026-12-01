@@ -125,6 +125,11 @@ const argsOf = (r: JobRequest): { args: string[]; scene?: string } => {
         throw new HttpError(400, "The orientation is portrait or landscape");
       return { args: [game, scene, r.orientation as string, needBrief(), ...artArgs], scene };
     }
+    case "generate-map": {
+      const model = r.model?.trim();
+      if (model && !MODEL.test(model)) throw new HttpError(400, `Unknown model: ${model}`);
+      return { args: [game, ...(model ? ["--model", model] : [])] };
+    }
     case "link-world":
       return { args: [game] };
     case "generate-night": {

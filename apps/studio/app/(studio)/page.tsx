@@ -189,11 +189,20 @@ const NewGame = ({ taken, onStarted }: { taken: string[]; onStarted(): void }) =
         }
       }}
     >
-      <p className="text-sm text-zinc-400">
-        Claude writes the plan (its world, its scenes, their exits), you validate it, then each
-        scene is painted and validated in turn, as <code>pnpm generate-world</code> does. Then link
-        its exits and paint its nights from the game&apos;s page.
-      </p>
+      <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm text-zinc-400">
+        <li>
+          Claude writes the world and its first scene, where the game starts; you validate it.
+        </li>
+        <li>The first scene is painted; you validate it, have it painted again, or change it.</li>
+        <li>
+          The studio proposes to draw the game&apos;s map from it: the other scenes become places on
+          it; you validate it.
+        </li>
+        <li>
+          From the game&apos;s page, each next scene is painted from the map, where the player can
+          go from those painted. Then link its exits and paint its nights.
+        </li>
+      </ol>
       <div className="grid grid-cols-[1fr_14rem] gap-3">
         <Field label="Game id" hint={id && invalid}>
           {(fid) => (
@@ -217,7 +226,7 @@ const NewGame = ({ taken, onStarted }: { taken: string[]; onStarted(): void }) =
       </div>
       <Field
         label="Brief"
-        hint="Say what matters to you: how many scenes, their ids and orientations, which one opens on its title, how they follow one another and through which thresholds."
+        hint="Say what the world is, and where it starts: the first scene, its orientation, what the player sees there. The map and the other scenes come after it."
       >
         {(fid) => <TextArea id={fid} value={brief} onChange={setBrief} rows={6} />}
       </Field>
@@ -229,7 +238,7 @@ const NewGame = ({ taken, onStarted }: { taken: string[]; onStarted(): void }) =
           variant="primary"
           disabled={invalid !== "" || brief.trim() === "" || art.trim() === ""}
         >
-          Write the plan
+          Write the world and its first scene
         </Button>
       </div>
     </form>

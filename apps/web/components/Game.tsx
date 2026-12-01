@@ -52,6 +52,7 @@ export const Game = ({
         onBack={onBack}
         items={game.items}
         itemImages={IMAGES[id]?.items ?? {}}
+        map={IMAGES[id]?.map}
       />
     </SceneFrame>
   );
