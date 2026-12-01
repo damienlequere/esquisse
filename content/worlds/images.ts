@@ -6,6 +6,7 @@ import newWorldScenePasserelleDesBrumesFond from "./new-world/scenes/passerelle-
 import newWorldScenePasserelleDesBrumesNuit from "./new-world/scenes/passerelle-des-brumes/nuit.webp";
 import newWorld2Map from "./new-world2/carte.webp";
 import newWorld2SceneMarcheDesRuellesFond from "./new-world2/scenes/marche-des-ruelles/fond.webp";
+import newWorld2SceneMarcheDesRuellesNuit from "./new-world2/scenes/marche-des-ruelles/nuit.webp";
 import newWorld2SceneRuelleRougeFond from "./new-world2/scenes/ruelle-rouge/fond.webp";
 import testCarteSceneAubergeFond from "./test-carte/scenes/auberge/fond.webp";
 import testCarteSceneAubergeNuit from "./test-carte/scenes/auberge/nuit.webp";
@@ -64,6 +65,7 @@ export const gameImages = {
     scenes: {
       "marche-des-ruelles": {
         background: newWorld2SceneMarcheDesRuellesFond,
+        night: newWorld2SceneMarcheDesRuellesNuit,
         characters: {},
         effects: {},
       },
