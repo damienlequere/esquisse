@@ -8,22 +8,10 @@ import newWorld2Map from "./new-world2/carte.webp";
 import newWorld2SceneMarcheDesRuellesFond from "./new-world2/scenes/marche-des-ruelles/fond.webp";
 import newWorld2SceneMarcheDesRuellesNuit from "./new-world2/scenes/marche-des-ruelles/nuit.webp";
 import newWorld2SceneRuelleRougeFond from "./new-world2/scenes/ruelle-rouge/fond.webp";
-import testCarteSceneAubergeFond from "./test-carte/scenes/auberge/fond.webp";
-import testCarteSceneAubergeNuit from "./test-carte/scenes/auberge/nuit.webp";
-import testCarteSceneEtageFond from "./test-carte/scenes/etage/fond.webp";
-import testCarteSceneEtageNuit from "./test-carte/scenes/etage/nuit.webp";
-import testCarteSceneRueFond from "./test-carte/scenes/rue/fond.webp";
-import testCarteSceneRueNuit from "./test-carte/scenes/rue/nuit.webp";
-import tristramItemCouteau from "./tristram/items/couteau.webp";
-import tristramItemLanterne from "./tristram/items/lanterne.webp";
-import tristramItemPelle from "./tristram/items/pelle.webp";
-import tristramSceneAubergeFond from "./tristram/scenes/auberge/fond.webp";
-import tristramSceneEtageFond from "./tristram/scenes/etage/fond.webp";
-import tristramSceneRueCiel from "./tristram/scenes/rue/ciel.webp";
-import tristramSceneRueCielDevant from "./tristram/scenes/rue/ciel-devant.webp";
-import tristramSceneRueFeu from "./tristram/scenes/rue/feu.webp";
-import tristramSceneRueFond from "./tristram/scenes/rue/fond.webp";
-import tristramSceneRueLueur from "./tristram/scenes/rue/lueur.webp";
+import theVillageMap from "./the-village/carte.webp";
+import theVillageSceneEgliseFond from "./the-village/scenes/eglise/fond.webp";
+import theVillageScenePlaceDuVillageFond from "./the-village/scenes/place-du-village/fond.webp";
+import theVillageScenePlaceDuVillageNuit from "./the-village/scenes/place-du-village/nuit.webp";
 
 // The games' images, for both apps: its map if it has one (carte.webp), opened
 // from the ring menu; each scene's background, its night if it
@@ -77,56 +65,21 @@ export const gameImages = {
     },
     items: {},
   },
-  "test-carte": {
+  "the-village": {
+    map: theVillageMap,
     scenes: {
-      auberge: {
-        background: testCarteSceneAubergeFond,
-        night: testCarteSceneAubergeNuit,
+      eglise: {
+        background: theVillageSceneEgliseFond,
         characters: {},
         effects: {},
       },
-      etage: {
-        background: testCarteSceneEtageFond,
-        night: testCarteSceneEtageNuit,
-        characters: {},
-        effects: {},
-      },
-      rue: {
-        background: testCarteSceneRueFond,
-        night: testCarteSceneRueNuit,
+      "place-du-village": {
+        background: theVillageScenePlaceDuVillageFond,
+        night: theVillageScenePlaceDuVillageNuit,
         characters: {},
         effects: {},
       },
     },
     items: {},
-  },
-  tristram: {
-    scenes: {
-      auberge: {
-        background: tristramSceneAubergeFond,
-        characters: {},
-        effects: {},
-      },
-      etage: {
-        background: tristramSceneEtageFond,
-        characters: {},
-        effects: {},
-      },
-      rue: {
-        background: tristramSceneRueFond,
-        characters: {},
-        effects: {
-          ciel: [tristramSceneRueCiel, tristramSceneRueCielDevant],
-          lueur: [tristramSceneRueLueur],
-          feu: [tristramSceneRueFeu],
-          pluie: [],
-        },
-      },
-    },
-    items: {
-      couteau: tristramItemCouteau,
-      lanterne: tristramItemLanterne,
-      pelle: tristramItemPelle,
-    },
   },
 };

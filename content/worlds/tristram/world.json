@@ -1,9 +1,0 @@
-{
-  "title": "Tristram",
-  "start": "rue",
-  "links": {
-    "rue": { "auberge": "auberge" },
-    "auberge": { "rue": "rue", "etage": "etage" },
-    "etage": { "descendre": "auberge" }
-  }
-}
