@@ -4,9 +4,6 @@ import type { GameData } from "@esquisse/engine";
 import newWorldScenePasserelleDesBrumesAspects from "./new-world/scenes/passerelle-des-brumes/characters.json";
 import newWorldScenePasserelleDesBrumesObjects from "./new-world/scenes/passerelle-des-brumes/objects.json";
 import newWorldScenePasserelleDesBrumesScene from "./new-world/scenes/passerelle-des-brumes/scene.json";
-import newWorldSceneSerreSuspendueAspects from "./new-world/scenes/serre-suspendue/characters.json";
-import newWorldSceneSerreSuspendueObjects from "./new-world/scenes/serre-suspendue/objects.json";
-import newWorldSceneSerreSuspendueScene from "./new-world/scenes/serre-suspendue/scene.json";
 import newWorldGame from "./new-world/world.json";
 import testCarteSceneAubergeAspects from "./test-carte/scenes/auberge/characters.json";
 import testCarteSceneAubergeObjects from "./test-carte/scenes/auberge/objects.json";
@@ -39,11 +36,6 @@ export const games = {
         scene: newWorldScenePasserelleDesBrumesScene,
         objects: newWorldScenePasserelleDesBrumesObjects,
         aspects: newWorldScenePasserelleDesBrumesAspects,
-      },
-      "serre-suspendue": {
-        scene: newWorldSceneSerreSuspendueScene,
-        objects: newWorldSceneSerreSuspendueObjects,
-        aspects: newWorldSceneSerreSuspendueAspects,
       },
     },
     items: {},

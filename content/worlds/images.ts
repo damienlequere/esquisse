@@ -3,8 +3,6 @@
 import newWorldScenePasserelleDesBrumesCascade from "./new-world/scenes/passerelle-des-brumes/cascade.webp";
 import newWorldScenePasserelleDesBrumesFond from "./new-world/scenes/passerelle-des-brumes/fond.webp";
 import newWorldScenePasserelleDesBrumesNuit from "./new-world/scenes/passerelle-des-brumes/nuit.webp";
-import newWorldSceneSerreSuspendueFond from "./new-world/scenes/serre-suspendue/fond.webp";
-import newWorldSceneSerreSuspendueNuit from "./new-world/scenes/serre-suspendue/nuit.webp";
 import testCarteSceneAubergeFond from "./test-carte/scenes/auberge/fond.webp";
 import testCarteSceneAubergeNuit from "./test-carte/scenes/auberge/nuit.webp";
 import testCarteSceneEtageFond from "./test-carte/scenes/etage/fond.webp";
@@ -50,12 +48,6 @@ export const gameImages = {
           cascade: [newWorldScenePasserelleDesBrumesCascade],
           pluie: [],
         },
-      },
-      "serre-suspendue": {
-        background: newWorldSceneSerreSuspendueFond,
-        night: newWorldSceneSerreSuspendueNuit,
-        characters: {},
-        effects: {},
       },
     },
     items: {},

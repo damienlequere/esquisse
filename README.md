@@ -46,7 +46,7 @@ pnpm generate-world <game> "brief" [--model <id>] [--art <id>|"direction"]  # a 
 pnpm generate-scene <game> <id> portrait|landscape "brief" [--art <id>|"direction"]  # a new scene of a game, its background only (see Generating a scene)
 pnpm link-world <game>  # links a game made by pnpm generate-world, from its plan: its exits found in its scenes, its links (see Linking a game)
 pnpm generate-night <game> [<scene>…]  # each scene's night, painted from its background (see A game's night)
-pnpm remove-scene <game> <id> # removes a scene, its texts and its images
+pnpm remove-scene <game> <id> # removes a scene, its texts, its images, its links and its place in the plan
 pnpm remove-world <game> # removes a game, all its scenes and its items
 pnpm show-scene <game> <id> # the scene's background with what is clickable outlined, in the image viewer
 pnpm check-world [<id>] # checks a game's links, exits and flags against its scenes (every game without an id)
@@ -681,8 +681,13 @@ pnpm remove-scene <game> <id>
 ```
 
 It deletes the scene's folder (`content/worlds/<game>/scenes/<id>/`), after
-asking (`--yes` skips the question), then lists the remaining scenes for both
-apps. Its game may still name it: `pnpm check-world <game>` says where.
+asking (`--yes` skips the question), and makes its game forget it
+(`world.json`): its links from and to it, and its place in the plan
+(`generation.scenes`) with the planned exits leading to it, so the studio no
+longer offers to paint it. It then lists the remaining scenes for both apps. A
+scene whose folder is already gone but that its game still names is removed
+from it the same way. Its painted neighbours may still have an exit to it, now
+closed: `pnpm check-world <game>` says where.
 
 ### Removing a game
 
