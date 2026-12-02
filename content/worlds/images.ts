@@ -1,13 +1,12 @@
 // Written by packages/generator/src/generate-scene.ts: do not edit by hand.
 
-import newWorldMap from "./new-world/carte.webp";
-import newWorldScenePasserelleDesBrumesCascade from "./new-world/scenes/passerelle-des-brumes/cascade.webp";
-import newWorldScenePasserelleDesBrumesFond from "./new-world/scenes/passerelle-des-brumes/fond.webp";
-import newWorldScenePasserelleDesBrumesNuit from "./new-world/scenes/passerelle-des-brumes/nuit.webp";
 import newWorld2Map from "./new-world2/carte.webp";
 import newWorld2SceneMarcheDesRuellesFond from "./new-world2/scenes/marche-des-ruelles/fond.webp";
 import newWorld2SceneMarcheDesRuellesNuit from "./new-world2/scenes/marche-des-ruelles/nuit.webp";
 import newWorld2SceneRuelleRougeFond from "./new-world2/scenes/ruelle-rouge/fond.webp";
+import newWorld3Map from "./new-world3/carte.webp";
+import newWorld3SceneCampDesVeilleursFond from "./new-world3/scenes/camp-des-veilleurs/fond.webp";
+import newWorld3SceneCampDesVeilleursNuit from "./new-world3/scenes/camp-des-veilleurs/nuit.webp";
 import theVillageMap from "./the-village/carte.webp";
 import theVillageSceneEgliseFond from "./the-village/scenes/eglise/fond.webp";
 import theVillageScenePlaceDuVillageFond from "./the-village/scenes/place-du-village/fond.webp";
@@ -33,21 +32,6 @@ export type GameImages<Image> = {
 };
 
 export const gameImages = {
-  "new-world": {
-    map: newWorldMap,
-    scenes: {
-      "passerelle-des-brumes": {
-        background: newWorldScenePasserelleDesBrumesFond,
-        night: newWorldScenePasserelleDesBrumesNuit,
-        characters: {},
-        effects: {
-          cascade: [newWorldScenePasserelleDesBrumesCascade],
-          pluie: [],
-        },
-      },
-    },
-    items: {},
-  },
   "new-world2": {
     map: newWorld2Map,
     scenes: {
@@ -59,6 +43,18 @@ export const gameImages = {
       },
       "ruelle-rouge": {
         background: newWorld2SceneRuelleRougeFond,
+        characters: {},
+        effects: {},
+      },
+    },
+    items: {},
+  },
+  "new-world3": {
+    map: newWorld3Map,
+    scenes: {
+      "camp-des-veilleurs": {
+        background: newWorld3SceneCampDesVeilleursFond,
+        night: newWorld3SceneCampDesVeilleursNuit,
         characters: {},
         effects: {},
       },

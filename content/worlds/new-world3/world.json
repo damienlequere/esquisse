@@ -1,0 +1,310 @@
+{
+  "brief": "produce a new world inspired by diablo 2",
+  "title": "Les Marches de Cendre",
+  "start": "camp-des-veilleurs",
+  "links": {},
+  "generation": {
+    "command": "generate-world",
+    "date": "2026-12-02",
+    "textModel": "claude-opus-5-5",
+    "imageModel": "gemini-nano-banana-2.1",
+    "world": {
+      "setting": "Les Marches de Cendre, une lande frontalière d'un royaume médiéval sombre, à la fin d'un automne pluvieux, au crépuscule. Le soleil se couche à l'ouest derrière des collines pelées et teinte de rouge un ciel bas chargé de nuages ; une bruine fine tombe, une brume rampe sur les herbes rases et les marais. Au cœur de la lande, sur une butte, se tient le Camp des Veilleurs, dernier refuge des survivants : une enceinte de pieux taillés, fermée au nord par un grand portail de rondins et surmontée de chemins de ronde, abrite des tentes de cuir, des chariots et un grand foyer central. Au nord du camp, au-delà de la lande et d'un vieux pont de pierre, se dresse une falaise où domine une abbaye corrompue ; à l'est s'étendent les marais où pourrit une tour de mage ; à l'ouest, au bout de la route, brûle encore le bourg de Valmorne. Partout reviennent les mêmes matières : bois brut détrempé, pierre grise moussue et noircie de suie, fer rouillé, cuir usé, boue, ossements et fumée.",
+      "landmarks": [
+        {
+          "id": "abbaye-de-sombreval",
+          "description": "Une immense abbaye gothique de pierre noire perchée au bord d'une falaise, hérissée de flèches brisées et d'arcs-boutants, ses vitraux éclairés de l'intérieur d'une lueur rouge malsaine, une fumée sombre montant de son clocher effondré.",
+          "where": "au nord, au sommet de la falaise, au-delà de la lande et du vieux pont"
+        },
+        {
+          "id": "tour-du-marais",
+          "description": "Une tour de mage ronde et penchée, de pierre verdâtre rongée par l'humidité, à demi enfoncée dans le marais, son sommet couronné d'une lueur bleu pâle qui pulse dans la brume.",
+          "where": "à l'est, au milieu des marais"
+        },
+        {
+          "id": "valmorne-en-flammes",
+          "description": "Le bourg de Valmorne, toits de chaume et clocher de bois en proie à un incendie qui ne s'éteint pas, une haute colonne de fumée noire et un halo orangé qui illumine le dessous des nuages.",
+          "where": "à l'ouest, au bout de la route, au pied des collines du couchant"
+        },
+        {
+          "id": "arbre-des-pendus",
+          "description": "Un chêne mort gigantesque, noir et tordu, aux branches nues d'où pendent des cordes effilochées et des cages de fer rouillées.",
+          "where": "au nord-est, seul sur une crête de la lande"
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "camp-des-veilleurs",
+        "orientation": "landscape",
+        "opening": true,
+        "brief": "Le cœur d'un camp fortifié de survivants au crépuscule pluvieux d'un monde médiéval corrompu : un grand foyer de pierres où rougeoient des braises, des tentes de cuir détrempées et des râteliers vides sur une boue piétinée, encerclés par une palissade de pieux noircis, sans aucune âme qui vive. Trois seuils mènent ailleurs : au fond au centre, le grand portail de rondins entrouvert sur la lande brumeuse ; à droite, un escalier de bois grimpant au chemin de ronde de la palissade ; à gauche, une allée boueuse entre les tentes qui file vers une poterne éclairée d'une torche.",
+        "viewpoint": "Au centre du Camp des Veilleurs, près du grand foyer, dos aux chariots du sud, face au nord et au portail principal.",
+        "landmarks": [
+          {
+            "id": "abbaye-de-sombreval",
+            "where": "au fond, au centre, au-dessus du portail, silhouette noire sur la falaise lointaine"
+          },
+          {
+            "id": "valmorne-en-flammes",
+            "where": "à gauche, au loin, halo orangé et colonne de fumée au-dessus de la palissade"
+          },
+          {
+            "id": "arbre-des-pendus",
+            "where": "au fond à droite, petite silhouette tordue sur une crête au-dessus des pieux"
+          }
+        ],
+        "title": "Le Foyer des Veilleurs",
+        "intro": "Au cœur du Camp des Veilleurs, la bruine grésille sur les braises du grand foyer tandis que le couchant saigne au-dessus de la palissade. Le camp est désert ; seuls le vent, la fumée et le craquement des pieux te tiennent compagnie.",
+        "style": "Matte painting numérique de cinéma, réaliste et très détaillé, dans l'esprit d'un décor de film de dark fantasy médiévale : perspective, proportions et anatomie justes, visages naturels et graves. Les matières sont rendues avec précision et usure : bois brut fendu et noirci par l'humidité, pierre grise couverte de lichen et de suie, fer rouillé et cabossé, cuir craquelé, toile de tente détrempée, boue piétinée, ossements blanchis. Palette sombre et désaturée de bruns terreux, de gris d'ardoise et de verts éteints, déchirée par les ambres chaudes des feux et des torches et par un rouge sang dans le ciel au couchant. Lumière crédible et dirigée : lueurs vacillantes des flammes, dernier éclat du soleil couchant à l'ouest, ombres longues et nettes qui en découlent, clair-obscur profond. Atmosphère oppressante et mélancolique : bruine, brume basse, fumée qui traîne, braises qui volent, sentiment d'un monde corrompu au bord de la ruine, riche en détails secondaires qui racontent la guerre et la peur sans voler la vedette aux éléments importants. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+        "light": "Crépuscule pluvieux : dernier éclat rouge sang du soleil couchant venant de la gauche (ouest), rasant et bas, qui allonge les ombres vers la droite ; halo orangé de l'incendie lointain de Valmorne à gauche ; lueur ambrée chaude et vacillante d'un foyer de braises au premier plan central, éclairant par en dessous ; petites flammes de torches orangées sur la palissade et à la poterne de gauche ; ciel bas gris ardoise diffusant une lumière froide et humide.",
+        "background": "Vue de face, à hauteur d'homme, depuis le centre du Camp des Veilleurs, face au nord, au crépuscule pluvieux, vide de toute personne et de tout animal. La moitié inférieure de l'image est un vaste sol de boue piétinée, dégagé et plat, creusé d'ornières et de flaques où se reflètent le ciel rouge et les lueurs des torches, parsemé de paille pourrie, de cendres et de quelques planches enfoncées. Tout autour, une haute palissade circulaire de pieux taillés en pointe, noircis par la pluie et la suie, liés de cordes et de fer rouillé, ferme l'horizon ; quelques torches fixées aux pieux crachent une fumée grasse. Au fond, au centre, bien visible et dégagé, le grand portail de rondins massifs cerclés de fer rouillé, flanqué de deux tours de guet en bois, est entrouvert : par l'entrebâillement s'étend la lande brumeuse, herbes rases noyées dans une brume basse et grise. Au-dessus du portail, très loin, se dresse sur une falaise la silhouette noire de l'abbaye de Sombreval, immense abbaye gothique de pierre noire hérissée de flèches brisées et d'arcs-boutants, ses vitraux luisant d'une lueur rouge malsaine, une fumée sombre montant de son clocher effondré. À droite, en retrait du bord, un escalier de bois raide aux marches usées et glissantes, avec une rampe de perches brutes, grimpe le long de la palissade jusqu'au chemin de ronde, une passerelle de planches sur des étais qui court derrière la pointe des pieux. Au fond à droite, au-dessus des pieux, sur une crête lointaine de la lande, la petite silhouette noire et tordue de l'arbre des pendus, chêne mort gigantesque aux branches nues d'où pendent des cordes effilochées et des cages de fer rouillées. À gauche, en retrait du bord, une allée boueuse s'enfonce entre deux rangées de tentes de cuir détrempées, affaissées, rapiécées, aux haubans tendus et aux piquets de bois, et file vers une poterne étroite de planches renforcées de fer, éclairée d'une seule torche dont la flamme orangée se reflète dans les flaques de l'allée. Au loin à gauche, au-dessus de la palissade, monte la haute colonne de fumée noire de Valmorne en flammes, toits de chaume et clocher de bois embrasés, dont le halo orangé illumine le dessous des nuages bas, près du soleil couchant rouge sang derrière des collines pelées. Détails secondaires : boucliers fendus et peaux tendues sur les pieux, crânes d'animaux et ossements blanchis cloués près du portail, bannières en lambeaux trempées, chaudron renversé contre une tente, cordes de séchage vides, flèches brisées plantées dans les pieux, traces de griffes sur le bois. Ciel bas et lourd, bruine fine en oblique, fumée qui traîne au ras du sol, braises qui volent dans l'air humide.",
+        "exits": [
+          {
+            "id": "lande-du-portail",
+            "label": "Sortir",
+            "to": "lande-du-portail",
+            "threshold": "le grand portail de rondins massifs cerclés de fer rouillé, flanqué de deux tours de guet en bois, entrouvert sur la lande brumeuse, des crânes d'animaux cloués à ses montants",
+            "zone": {
+              "x": "center",
+              "y": "middle"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "chemin-de-ronde",
+            "label": "Monter",
+            "to": "chemin-de-ronde",
+            "threshold": "l'escalier de bois raide aux marches usées et glissantes, avec sa rampe de perches brutes, qui grimpe le long de la palissade jusqu'au chemin de ronde",
+            "zone": {
+              "x": "right",
+              "y": "bottom"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "route-de-valmorne",
+            "label": "Sortir",
+            "to": "route-de-valmorne",
+            "threshold": "la poterne étroite fermée d'une grille de fer rouillé, encastrée dans la palissade de pieux au bout de l'allée de tentes, éclairée d'une torche",
+            "zone": {
+              "x": "left",
+              "y": "middle"
+            },
+            "oneWay": false
+          }
+        ]
+      },
+      {
+        "id": "chemin-de-ronde",
+        "orientation": "landscape",
+        "opening": false,
+        "brief": "Le chemin de ronde de la palissade d'un camp médiéval au crépuscule pluvieux d'automne : une passerelle de planches détrempées sur des étais court derrière la pointe des pieux noircis, liés de cordes et de fer rouillé, avec une torche fumante, un bouclier fendu et un carquois vide, sans aucune sentinelle ; par-dessus les pieux s'étendent les marais embrumés, et une échelle de corde accrochée aux pieux pend vers l'extérieur. Le couchant rouge éclaire la scène par-derrière, la bruine tombe en oblique.",
+        "viewpoint": "Sur le chemin de ronde de la palissade est du camp, en haut de l'escalier de bois, dos au camp, face à l'est et aux marais.",
+        "landmarks": [
+          {
+            "id": "tour-du-marais",
+            "where": "au fond, au centre, au loin au-dessus des marais, sa lueur bleu pâle pulsant dans la brume"
+          },
+          {
+            "id": "arbre-des-pendus",
+            "where": "au fond à gauche, silhouette tordue sur une crête de la lande, au nord-est"
+          }
+        ],
+        "exits": [
+          {
+            "id": "camp-des-veilleurs",
+            "label": "Descendre",
+            "to": "camp-des-veilleurs",
+            "threshold": "le haut de l'escalier de bois raide aux marches usées et glissantes, avec sa rampe de perches brutes, qui plonge vers la boue du camp",
+            "zone": {
+              "x": "left",
+              "y": "bottom"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "lisiere-des-marais",
+            "label": "Descendre",
+            "to": "lisiere-des-marais",
+            "threshold": "l'échelle de corde effilochée aux barreaux de bois, accrochée par des crochets de fer rouillé à la pointe des pieux, qui descend vers les marais",
+            "zone": {
+              "x": "right",
+              "y": "middle"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "camp-des-veilleurs"
+      },
+      {
+        "id": "lisiere-des-marais",
+        "orientation": "landscape",
+        "opening": false,
+        "brief": "La lisière des marais au pied d'une palissade de pieux noircis, au crépuscule pluvieux d'un automne médiéval sombre : roseaux couchés, eau noire et stagnante, troncs morts, ossements à demi enfoncés dans la vase et brume épaisse au ras de l'eau, sans personne ni bête. Une échelle de corde pend contre les pieux sur la gauche, et la lumière rouge du couchant vient de derrière.",
+        "viewpoint": "Au pied de la palissade est du camp, au bas de l'échelle de corde, dos aux pieux, face à l'est et aux marais.",
+        "landmarks": [
+          {
+            "id": "tour-du-marais",
+            "where": "au fond, au centre, tour penchée à demi enfoncée dans le marais, sa lueur bleu pâle dans la brume"
+          }
+        ],
+        "exits": [
+          {
+            "id": "chemin-de-ronde",
+            "label": "Monter",
+            "to": "chemin-de-ronde",
+            "threshold": "l'échelle de corde effilochée aux barreaux de bois, accrochée par des crochets de fer rouillé à la pointe des pieux noircis, qui pend contre la palissade",
+            "zone": {
+              "x": "left",
+              "y": "middle"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "chemin-de-ronde"
+      },
+      {
+        "id": "lande-du-portail",
+        "orientation": "landscape",
+        "opening": false,
+        "brief": "Le versant nord d'une butte, devant le portail d'un camp fortifié, au crépuscule pluvieux d'un automne médiéval sombre : un chemin creux boueux descend à travers une lande d'herbes rases noyées de brume et passe entre deux bornes de pierre moussues, sans aucun voyageur. Au premier plan à droite se dressent le battant entrouvert du portail de rondins et la base d'une tour de guet ; le couchant rouge teinte le ciel à gauche.",
+        "viewpoint": "Juste au-dehors du grand portail du camp, au haut de la butte, dos au portail, face au nord et à la lande.",
+        "landmarks": [
+          {
+            "id": "abbaye-de-sombreval",
+            "where": "au fond, au centre, silhouette noire sur la falaise lointaine, vitraux rougeoyants"
+          },
+          {
+            "id": "arbre-des-pendus",
+            "where": "à droite, au loin, silhouette tordue seule sur une crête de la lande"
+          },
+          {
+            "id": "valmorne-en-flammes",
+            "where": "à gauche, très loin, halo orangé et colonne de fumée près de l'horizon rouge"
+          }
+        ],
+        "exits": [
+          {
+            "id": "camp-des-veilleurs",
+            "label": "Entrer",
+            "to": "camp-des-veilleurs",
+            "threshold": "le grand portail de rondins massifs cerclés de fer rouillé, entrouvert, dont un battant et la base d'une tour de guet en bois se dressent au premier plan, des crânes d'animaux cloués au montant",
+            "zone": {
+              "x": "right",
+              "y": "bottom"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "vieux-pont",
+            "label": "Avancer",
+            "to": "vieux-pont",
+            "threshold": "le chemin creux boueux qui file vers le nord entre deux bornes de pierre grise moussues et noircies",
+            "zone": {
+              "x": "center",
+              "y": "middle"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "camp-des-veilleurs"
+      },
+      {
+        "id": "vieux-pont",
+        "orientation": "portrait",
+        "opening": false,
+        "brief": "La tête d'un vieux pont de pierre à arches, aux parapets effondrés par endroits, qui enjambe une gorge où gronde un torrent sombre, au pied d'une haute falaise grise, au crépuscule pluvieux d'un automne médiéval corrompu ; mousse, suie, fers rouillés et ossements jonchent le tablier, sans personne. Au premier plan, de part et d'autre, deux bornes de pierre moussues ; la lumière rouge du couchant vient de la gauche.",
+        "viewpoint": "Au nord de la lande, juste passé les deux bornes de pierre moussues, à la tête du vieux pont, dos à la lande, face au nord et à la falaise.",
+        "landmarks": [
+          {
+            "id": "abbaye-de-sombreval",
+            "where": "en haut, au centre, au sommet de la falaise au-delà du pont, immense et noire, vitraux rouges et clocher fumant"
+          }
+        ],
+        "exits": [
+          {
+            "id": "lande-du-portail",
+            "label": "Revenir",
+            "to": "lande-du-portail",
+            "threshold": "les deux bornes de pierre grise moussues et noircies qui marquent le chemin creux boueux, de part et d'autre au premier plan",
+            "zone": {
+              "x": "left",
+              "y": "bottom"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "lande-du-portail"
+      },
+      {
+        "id": "route-de-valmorne",
+        "orientation": "landscape",
+        "opening": false,
+        "brief": "Une route boueuse aux ornières profondes qui descend une butte et file vers l'ouest entre des haies mortes et des charrettes renversées, au crépuscule pluvieux d'un automne médiéval sombre, sans voyageur ni bête ; le soleil rouge sang se couche droit devant derrière des collines pelées. Au premier plan à droite se dressent les pieux noircis de la palissade et le montant de la poterne à grille de fer, sous sa torche.",
+        "viewpoint": "À l'ouest du camp, à peine sorti de la poterne, sur la route qui descend la butte, dos à la palissade, face à l'ouest et au couchant.",
+        "landmarks": [
+          {
+            "id": "valmorne-en-flammes",
+            "where": "au fond, au centre, au bout de la route, toits et clocher embrasés, haute colonne de fumée noire et halo orangé sous les nuages"
+          }
+        ],
+        "exits": [
+          {
+            "id": "camp-des-veilleurs",
+            "label": "Entrer",
+            "to": "camp-des-veilleurs",
+            "threshold": "la poterne étroite fermée d'une grille de fer rouillé, encastrée dans la palissade de pieux noircis, éclairée d'une torche",
+            "zone": {
+              "x": "right",
+              "y": "bottom"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "camp-des-veilleurs"
+      }
+    ],
+    "map": {
+      "prompt": "Carte illustrée des Marches de Cendre, vue de dessus, le nord en haut, en matte painting numérique de cinéma, réaliste et très détaillé, avec la palette de la première scène : rouge sang du couchant, gris de suie, noir des fumées, brun de boue détrempée, orange des braises et des incendies, vert-de-gris des marais. Une lande frontalière médiévale à la fin d'un automne pluvieux, au crépuscule : la lumière rasante vient de l'ouest, des lambeaux de brume traînent sur les herbes rases et les marais, une bruine voile l'ensemble. Au centre de la carte, sur une butte ronde, le Camp des Veilleurs : une enceinte circulaire de pieux taillés noircis, avec un grand portail de rondins flanqué de deux tours de guet au nord, un escalier de bois montant au chemin de ronde contre la palissade est, une poterne étroite à grille de fer dans la palissade ouest au bout d'une allée de tentes, et à l'intérieur des tentes de cuir rapiécées, des chariots au sud et un grand foyer de pierres rougeoyant au milieu d'une boue piétinée. Juste au nord du camp, au pied de la butte, la lande grise où un chemin creux boueux descend du portail et passe entre deux bornes de pierre moussues. Plus au nord, au-delà de la lande, un vieux pont de pierre à arches enjambe une gorge où coule un torrent sombre, au pied d'une haute falaise grise ; au sommet de la falaise, en retrait du bord supérieur de la carte, l'immense abbaye de Sombreval, abbaye gothique de pierre noire hérissée de flèches brisées et d'arcs-boutants, ses vitraux luisant de rouge, une fumée sombre montant de son clocher effondré. Au nord-est, seul sur une crête pelée de la lande, l'arbre des pendus, chêne mort gigantesque, noir et tordu, ses branches nues chargées de cordes et de cages de fer rouillées. À l'est, au pied de la palissade est, une lisière de roseaux et d'eau noire où une échelle de corde pend contre les pieux, puis les marais qui s'étendent en flaques, îlots de joncs et arbres morts, au milieu desquels la tour du marais, tour de mage ronde et penchée de pierre verdâtre, à demi enfoncée dans la vase, couronnée d'une lueur bleu pâle. À l'ouest, une route boueuse aux ornières profondes part de la poterne, descend la butte et file entre des haies mortes jusqu'au bourg de Valmorne, au pied des collines pelées du couchant : toits de chaume et clocher de bois embrasés, haute colonne de fumée noire et halo orangé. Au sud, la lande s'étend en herbes rases et mares grises. Tous ces lieux sont répartis sur toute la carte, sans toucher ses bords. Aucun texte, aucune lettre, aucun chiffre, aucun pictogramme, ni rose des vents ni légende : seulement le paysage peint.",
+      "places": {
+        "camp-des-veilleurs": {
+          "name": "Le camp des Veilleurs",
+          "where": "au centre de la carte, sur une butte au cœur de la lande",
+          "x": 0.515,
+          "y": 0.596
+        },
+        "chemin-de-ronde": {
+          "name": "Le chemin de ronde",
+          "where": "au centre-est de la carte, sur la palissade est du camp",
+          "x": 0.689,
+          "y": 0.536
+        },
+        "lisiere-des-marais": {
+          "name": "La lisière des marais",
+          "where": "à l'est du camp, au pied de la butte, au bord des marais",
+          "x": 0.733,
+          "y": 0.574
+        },
+        "lande-du-portail": {
+          "name": "La lande du portail",
+          "where": "juste au nord du camp, au pied de la butte",
+          "x": 0.501,
+          "y": 0.427
+        },
+        "vieux-pont": {
+          "name": "Le vieux pont",
+          "where": "au nord, au-delà de la lande, au pied de la falaise de l'abbaye",
+          "x": 0.405,
+          "y": 0.297
+        },
+        "route-de-valmorne": {
+          "name": "La route de Valmorne",
+          "where": "à l'ouest du camp, sur le flanc de la butte, au départ de la route",
+          "x": 0.303,
+          "y": 0.66
+        }
+      }
+    }
+  }
+}
