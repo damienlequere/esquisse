@@ -5,7 +5,8 @@
   "exports": {
     "./art": "./src/art.ts",
     "./masks": "./src/masks.ts",
-    "./animate": "./src/animate.ts"
+    "./animate": "./src/animate.ts",
+    "./greybox": "./src/greybox.ts"
   },
   "scripts": {
     "generate-world": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/generate-world.ts",

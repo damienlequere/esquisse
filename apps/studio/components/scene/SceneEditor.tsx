@@ -34,6 +34,7 @@ import { AskAnimation, CustomEffectForm } from "./CustomAnimation.tsx";
 import { EFFECTS, effectInfo } from "./effects.ts";
 import { useHistory } from "./history.ts";
 import { CharacterForm, EffectForm, ObjectForm, SceneForm } from "./Inspector.tsx";
+import { PlannedView } from "./PlannedView.tsx";
 
 const EMPTY: SceneData = {
   scene: {
@@ -761,6 +762,14 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
             {tab === "scene" && (
               <>
                 <SceneForm doc={doc} onChange={change} />
+                {plan && studio.game.generation?.layout?.views[sceneId] !== undefined && (
+                  <PlannedView
+                    game={studio.id}
+                    scene={sceneId}
+                    painting={studioScene.images.background}
+                    orientation={plan.orientation}
+                  />
+                )}
                 {plan && (
                   <FoldedSection title="In the game's plan (world.json)">
                     <p className="mb-3 text-xs text-zinc-500">

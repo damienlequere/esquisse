@@ -17,8 +17,7 @@ export const GAMES = join(ROOT, "content/worlds");
 export const gameDir = (game: string) => join(GAMES, game);
 export const sceneDir = (game: string, scene: string) => join(GAMES, game, "scenes", scene);
 
-// A game's or a scene's id is a folder, a URL and a name in the lists' imports.
-export const ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
+export { ID } from "./id.ts";
 
 const HEADER = "// Written by packages/generator/src/generate-scene.ts: do not edit by hand.";
 

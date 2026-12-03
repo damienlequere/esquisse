@@ -109,3 +109,18 @@ export type JobRequest = {
   requests?: string[];
   current?: { label: string; what: string; shader: string };
 };
+
+// What a scene was painted over, from its game's layout (see the view route):
+// the layout seen from its viewpoint, as a data URL, none for an inside; what
+// is seen in it, the largest first, and where; and what Claude was told of it.
+export type StudioView = {
+  image?: string;
+  inside?: string;
+  seen: {
+    kind: "landmark" | "building" | "road" | "water";
+    id: string;
+    name: string;
+    where: string;
+  }[];
+  words: string;
+};

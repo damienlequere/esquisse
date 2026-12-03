@@ -13,7 +13,7 @@ import type {
   SkyBody,
   World,
 } from "@esquisse/engine";
-import { ID } from "./registry.ts";
+import { ID } from "./id.ts";
 
 // The height of the player's eyes above the ground.
 export const EYE = 1.7;
