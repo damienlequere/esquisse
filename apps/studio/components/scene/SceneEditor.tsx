@@ -559,7 +559,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
 
   return (
     <div className={cx(PAGE, "flex h-dvh flex-col border-x border-zinc-800")}>
-      <header className="flex items-center gap-3 border-b border-zinc-800 px-4 py-2">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-zinc-800 px-4 py-2">
         <Link href="/" className="text-sm text-zinc-500 hover:text-zinc-200">
           Studio
         </Link>
@@ -618,7 +618,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
           {saving ? "Saving…" : dirty ? "Save" : "Saved"}
         </Button>
       </header>
-      <div className="flex items-center gap-3 border-b border-zinc-800 px-4 py-1.5">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-zinc-800 px-4 py-1.5">
         <div className="flex gap-0.5">
           {toolButton("select", "Select", "V")}
           {toolButton("object", "+ Object", "O")}
@@ -681,15 +681,8 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
         </Button>
       </div>
 
-      <div className="flex min-h-0 flex-1">
-        <Outline
-          doc={doc}
-          selection={selection}
-          onSelect={select}
-          missingLayers={(id) => studioScene.images.characters[id] === undefined}
-          savedMasks={studioScene.images.effects}
-          trying={trying}
-        />
+      {/* The canvas, and its panel: below it on a narrow screen, beside it on a wider one. */}
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <Canvas
           doc={doc}
           images={studioScene.images}
@@ -707,7 +700,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
           onCreateCharacter={createCharacter}
           onCreateZone={createZone}
         />
-        <aside className="flex w-[24rem] shrink-0 flex-col border-l border-zinc-800">
+        <aside className="flex h-[45%] w-full shrink-0 flex-col border-t border-zinc-800 md:h-auto md:w-80 md:border-t-0 md:border-l lg:w-96">
           <nav className="flex border-b border-zinc-800 px-2">
             {(
               [
@@ -732,6 +725,16 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
             ))}
           </nav>
           <div className="min-h-0 flex-1 overflow-y-auto">
+            {tab === "selection" && (
+              <Outline
+                doc={doc}
+                selection={selection}
+                onSelect={select}
+                missingLayers={(id) => studioScene.images.characters[id] === undefined}
+                savedMasks={studioScene.images.effects}
+                trying={trying}
+              />
+            )}
             {tab === "selection" &&
               (selectedObject ? (
                 <ObjectForm
@@ -890,8 +893,8 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
   );
 };
 
-// The scene's objects and characters, listed; those without a box, or without
-// a layer, said so.
+// The scene's objects, characters and animations, listed at the top of the
+// Selection tab; those without a box, or without a layer, said so.
 const Outline = ({
   doc,
   selection,
@@ -935,7 +938,7 @@ const Outline = ({
     );
   };
   return (
-    <aside className="w-52 shrink-0 overflow-y-auto border-r border-zinc-800 py-2">
+    <div className="border-b border-zinc-800 py-2">
       <h3 className="px-3 pb-1 text-[11px] font-semibold tracking-wide text-zinc-500 uppercase">
         Objects ({doc.scene.objects.length})
       </h3>
@@ -991,7 +994,7 @@ const Outline = ({
         <br />
         Arrows nudge (Shift: more), Delete removes, Ctrl+Z undoes.
       </p>
-    </aside>
+    </div>
   );
 };
 
