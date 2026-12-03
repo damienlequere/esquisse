@@ -135,7 +135,7 @@ export const WorldMap = ({
     return (
       <div className="flex flex-col gap-4 md:flex-row md:items-start">
         {layout && (
-          <div className="flex w-full max-w-[32rem] shrink-0 flex-col gap-2">
+          <div className="flex w-full max-w-[min(100%,calc(100dvh-13rem))] shrink-0 flex-col gap-2">
             <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900">
               {layer}
             </div>
@@ -163,7 +163,7 @@ export const WorldMap = ({
   const at = (id: string) => places[id];
   return (
     <div className="flex flex-col gap-4 md:flex-row md:items-start">
-      <div className="flex w-full max-w-[32rem] shrink-0 flex-col gap-2">
+      <div className="flex w-full max-w-[min(100%,calc(100dvh-13rem))] shrink-0 flex-col gap-2">
         <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900">
           {show !== "layout" && (
             <img src={studio.map} alt="" draggable={false} className="size-full object-cover" />
@@ -245,65 +245,90 @@ export const WorldMap = ({
         </div>
         {legend}
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-3">
-        {Object.keys(places).length === 0 ? (
-          <p className="text-sm text-zinc-500">
-            This map has no places: it was not drawn from the first scene.
-          </p>
-        ) : next.length === 0 ? (
-          <p className="text-sm text-zinc-500">
-            {plan.every((s) => studio.scenes[s.id] !== undefined)
-              ? "Every place of the map is painted."
-              : "No place to go next: no painted scene leads to one not painted yet."}
-          </p>
-        ) : (
-          <div className="flex flex-col gap-2">
-            <p className="text-xs text-zinc-500">
-              Where the player can go next, from the scenes painted: each one painted with the
-              world, its place on the map and the scenes next to it.
-            </p>
-            {next.map((s) => {
-              const p = at(s.id);
-              const from = plan
-                .filter(
-                  (o) =>
-                    studio.scenes[o.id] !== undefined && (o.exits ?? []).some((e) => e.to === s.id),
-                )
-                .map((o) => o.id);
-              return (
-                <div
-                  key={s.id}
-                  className="flex items-start gap-3 rounded-lg border border-zinc-800 bg-zinc-900 p-3"
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-zinc-100">{p?.name ?? s.id}</p>
-                    <p className="text-xs text-zinc-500">
-                      {s.id} · {s.orientation}
-                      {p ? ` · ${p.where}` : ""} · from {from.join(", ")}
-                    </p>
-                    <p className="mt-1 line-clamp-3 text-xs text-zinc-400" title={s.brief}>
-                      {s.brief}
-                    </p>
-                  </div>
-                  <Button onClick={() => onPaint(s.id)} disabled={busy}>
-                    Paint
-                  </Button>
-                </div>
-              );
-            })}
-          </div>
-        )}
-        <p className="text-xs text-zinc-600">
-          Once painted, its exits are found in it by Link exits from the plan.
+    </div>
+  );
+};
+
+// Beside the game's page (in its right panel): where the player can go next,
+// from the scenes painted, each to paint from there, and the map to draw again.
+export const NextPlaces = ({
+  studio,
+  busy,
+  onPaint,
+  onDraw,
+}: {
+  studio: StudioGame;
+  // A command runs on the game: nothing else starts.
+  busy: boolean;
+  onPaint(scene: string): void;
+  onDraw(): void;
+}) => {
+  const generation = studio.game.generation;
+  const plan = generation?.scenes ?? [];
+  const places = generation?.map?.places ?? {};
+  const next = nextScenes(studio);
+  const drawable = canDraw(studio);
+  const start = studio.game.start;
+  const at = (id: string) => places[id];
+  return (
+    <div className="flex min-w-0 flex-1 flex-col gap-3">
+      {Object.keys(places).length === 0 ? (
+        <p className="text-sm text-zinc-500">
+          This map has no places: it was not drawn from the first scene.
         </p>
-        {drawable && (
-          <div>
-            <Button variant="ghost" onClick={onDraw} disabled={busy} className="text-xs">
-              Draw the map again from {start}
-            </Button>
-          </div>
-        )}
-      </div>
+      ) : next.length === 0 ? (
+        <p className="text-sm text-zinc-500">
+          {plan.every((s) => studio.scenes[s.id] !== undefined)
+            ? "Every place of the map is painted."
+            : "No place to go next: no painted scene leads to one not painted yet."}
+        </p>
+      ) : (
+        <div className="flex flex-col gap-2">
+          <p className="text-xs text-zinc-500">
+            Where the player can go next, from the scenes painted: each one painted with the world,
+            its place on the map and the scenes next to it.
+          </p>
+          {next.map((s) => {
+            const p = at(s.id);
+            const from = plan
+              .filter(
+                (o) =>
+                  studio.scenes[o.id] !== undefined && (o.exits ?? []).some((e) => e.to === s.id),
+              )
+              .map((o) => o.id);
+            return (
+              <div
+                key={s.id}
+                className="flex items-start gap-3 rounded-lg border border-zinc-800 bg-zinc-900 p-3"
+              >
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium text-zinc-100">{p?.name ?? s.id}</p>
+                  <p className="text-xs text-zinc-500">
+                    {s.id} · {s.orientation}
+                    {p ? ` · ${p.where}` : ""} · from {from.join(", ")}
+                  </p>
+                  <p className="mt-1 line-clamp-3 text-xs text-zinc-400" title={s.brief}>
+                    {s.brief}
+                  </p>
+                </div>
+                <Button onClick={() => onPaint(s.id)} disabled={busy}>
+                  Paint
+                </Button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <p className="text-xs text-zinc-600">
+        Once a scene is painted, its exits are found in it by Link exits, proposed here.
+      </p>
+      {drawable && (
+        <div>
+          <Button variant="ghost" onClick={onDraw} disabled={busy} className="text-xs">
+            Draw the map again from {start}
+          </Button>
+        </div>
+      )}
     </div>
   );
 };

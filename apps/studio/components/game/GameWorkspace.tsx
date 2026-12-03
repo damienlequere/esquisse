@@ -16,6 +16,7 @@ import { draftGame, usePlayWindow } from "../Preview.tsx";
 import { Button, cx, Dialog, Field, PAGE, TextArea } from "../ui.tsx";
 import { CheckReport, useCheck } from "./CheckReport.tsx";
 import { GameGeneration } from "./Generation.tsx";
+import { NextSteps } from "./NextSteps.tsx";
 import { SceneCards } from "./SceneCards.tsx";
 import { nextScenes, WorldMap } from "./WorldMap.tsx";
 
@@ -100,9 +101,6 @@ export const GameWorkspace = ({ id }: { id: string }) => {
     return <p className="p-6 text-sm text-zinc-500">Loading…</p>;
 
   const painted = Object.keys(studio.scenes);
-  const canLink =
-    studio.game.generation?.world !== undefined &&
-    studio.game.generation.scenes.some((s) => s.exits !== undefined);
   const start = async (request: Parameters<typeof jobs.start>[0]) => {
     try {
       await jobs.start(request);
@@ -169,24 +167,6 @@ export const GameWorkspace = ({ id }: { id: string }) => {
           <Button onClick={() => setDialog("scene")} disabled={running !== undefined}>
             + New scene
           </Button>
-          <Button
-            onClick={() => start({ command: "link-world", game: id })}
-            disabled={running !== undefined || !canLink || dirty}
-            title={
-              canLink
-                ? "Finds each planned exit in its scene, makes it an object, and writes the links"
-                : "Only a game made by Generate a world has a plan with exits"
-            }
-          >
-            Link exits from the plan
-          </Button>
-          <Button
-            onClick={() => start({ command: "generate-night", game: id })}
-            disabled={running !== undefined || painted.length === 0}
-            title="Paints the night of every scene without one"
-          >
-            Paint missing nights
-          </Button>
           <span className="flex-1" />
           <Button
             onClick={() =>
@@ -236,8 +216,18 @@ export const GameWorkspace = ({ id }: { id: string }) => {
             />
           </section>
         </div>
-        {/* On the right, kept in view below the bars: the check, then the game's prompts. */}
+        {/* On the right, kept in view below the bars: what to do next, the check, then the game's prompts. */}
         <aside className="flex shrink-0 flex-col gap-6 lg:sticky lg:top-[6.75rem] lg:max-h-[calc(100dvh-8.25rem)] lg:w-[26rem] lg:overflow-y-auto lg:border-l lg:border-zinc-800 lg:pl-6">
+          <section className="flex flex-col gap-2">
+            <Heading>Next steps</Heading>
+            <NextSteps
+              studio={studio}
+              busy={running !== undefined}
+              dirty={dirty}
+              onRun={(command) => start({ command, game: id })}
+              onPaint={paintPlanned}
+            />
+          </section>
           <section className="flex flex-col gap-2">
             <Heading>Check{dirty ? " (unsaved)" : ""}</Heading>
             <CheckReport report={report} />
