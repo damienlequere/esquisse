@@ -142,8 +142,8 @@ export const Section = ({
   </section>
 );
 
-// A studio page's width on a large screen: centered, as wide as is useful.
-export const PAGE = "mx-auto w-full max-w-[1600px]";
+// A studio page's width: the whole window, up to 1400 px, centered.
+export const PAGE = "mx-auto w-full max-w-[1400px]";
 
 // A section folded at first, opened by a click on its title.
 export const FoldedSection = ({
