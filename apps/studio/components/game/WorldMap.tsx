@@ -9,8 +9,19 @@
 // has its map drawn here (generate-map).
 
 import type { GeneratedScene } from "@esquisse/engine";
+import { useState } from "react";
 import type { StudioGame } from "../../lib/types.ts";
 import { Button, cx } from "../ui.tsx";
+import { type LayoutHover, LayoutLayer, outsideSquare } from "./LayoutLayer.tsx";
+
+// What the map's frame shows: the painted map, the layout it was painted over
+// on it, or the layout alone.
+type Show = "map" | "both" | "layout";
+const SHOWN: { show: Show; label: string }[] = [
+  { show: "map", label: "Map" },
+  { show: "both", label: "Map + layout" },
+  { show: "layout", label: "Layout" },
+];
 
 // The scenes of the plan not painted yet that a painted scene leads to: where
 // the player can go next.
@@ -67,23 +78,84 @@ export const WorldMap = ({
   const nextIds = new Set(next.map((s) => s.id));
   const drawable = canDraw(studio);
   const start = studio.game.start;
+  const layout = generation?.layout;
+  const [chosen, setShow] = useState<Show>("map");
+  const [hovered, setHovered] = useState<LayoutHover>();
+  // Without a map, only the layout; without a layout, only the map.
+  const show: Show = layout === undefined ? "map" : studio.map === undefined ? "layout" : chosen;
+
+  // Under the frame: what is shown, and what the pointer is on in the layout.
+  const legend = layout && (
+    <div className="flex flex-col gap-1.5">
+      {studio.map !== undefined && (
+        <div className="flex gap-1">
+          {SHOWN.map(({ show: s, label }) => (
+            <Button
+              key={s}
+              variant={show === s ? "primary" : "ghost"}
+              onClick={() => setShow(s)}
+              className="text-xs"
+            >
+              {label}
+            </Button>
+          ))}
+        </div>
+      )}
+      {show !== "map" && (
+        <p className="min-h-8 text-xs text-zinc-400">
+          {hovered ? (
+            <>
+              <span className="text-zinc-100">{hovered.name}</span> — {hovered.what}
+            </>
+          ) : (
+            <>
+              The layout, {Math.round(layout.side)} m a side, north up: buildings and landmarks from
+              above, the taller the lighter, roads, water, slopes uphill, and what each scene sees.
+              Point at one to name it.
+              {outsideSquare(layout).length > 0 &&
+                ` Off the square: ${outsideSquare(layout).join(", ")}.`}
+            </>
+          )}
+        </p>
+      )}
+    </div>
+  );
+  const layer = layout && show !== "map" && (
+    <LayoutLayer
+      layout={layout}
+      plan={plan}
+      over={show === "both"}
+      selected={selected}
+      onHover={setHovered}
+    />
+  );
 
   if (studio.map === undefined) {
     if (generation?.world === undefined) return null;
     return (
-      <div className="flex flex-col items-start gap-2 rounded-lg border border-dashed border-zinc-700 p-4">
-        <p className="text-sm text-zinc-400">
-          {drawable
-            ? `No map yet. Claude draws it from « ${start} », as painted: the map, and the game's other scenes as places on it, to paint one by one from there.`
-            : studio.scenes[start] === undefined
-              ? `No map yet: it is drawn from the first scene, « ${start} », once painted.`
-              : "No map: it is drawn from the first scene alone, before any other is painted."}
-        </p>
-        {drawable && (
-          <Button variant="primary" onClick={onDraw} disabled={busy}>
-            Draw the map from {start}
-          </Button>
+      <div className="flex flex-col gap-4 md:flex-row md:items-start">
+        {layout && (
+          <div className="flex w-full max-w-[32rem] shrink-0 flex-col gap-2">
+            <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900">
+              {layer}
+            </div>
+            {legend}
+          </div>
         )}
+        <div className="flex flex-1 flex-col items-start gap-2 rounded-lg border border-dashed border-zinc-700 p-4">
+          <p className="text-sm text-zinc-400">
+            {drawable
+              ? `No map yet. Claude draws it from « ${start} », as painted: the map, and the game's other scenes as places on it, to paint one by one from there.`
+              : studio.scenes[start] === undefined
+                ? `No map yet: it is drawn from the first scene, « ${start} », once painted.`
+                : "No map: it is drawn from the first scene alone, before any other is painted."}
+          </p>
+          {drawable && (
+            <Button variant="primary" onClick={onDraw} disabled={busy}>
+              Draw the map from {start}
+            </Button>
+          )}
+        </div>
       </div>
     );
   }
@@ -91,81 +163,87 @@ export const WorldMap = ({
   const at = (id: string) => places[id];
   return (
     <div className="flex flex-col gap-4 md:flex-row md:items-start">
-      <div className="relative aspect-square w-full max-w-[32rem] shrink-0 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900">
-        <img src={studio.map} alt="" draggable={false} className="size-full object-cover" />
-        <svg
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 size-full"
-          aria-hidden
-        >
-          {paths(plan).map(([a, b]) => {
-            const p = at(a);
-            const q = at(b);
-            if (p === undefined || q === undefined) return null;
-            const walked = studio.scenes[a] !== undefined && studio.scenes[b] !== undefined;
+      <div className="flex w-full max-w-[32rem] shrink-0 flex-col gap-2">
+        <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900">
+          {show !== "layout" && (
+            <img src={studio.map} alt="" draggable={false} className="size-full object-cover" />
+          )}
+          {layer}
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 size-full"
+            aria-hidden
+          >
+            {paths(plan).map(([a, b]) => {
+              const p = at(a);
+              const q = at(b);
+              if (p === undefined || q === undefined) return null;
+              const walked = studio.scenes[a] !== undefined && studio.scenes[b] !== undefined;
+              return (
+                <line
+                  key={`${a} ${b}`}
+                  x1={p.x * 100}
+                  y1={p.y * 100}
+                  x2={q.x * 100}
+                  y2={q.y * 100}
+                  stroke="white"
+                  strokeOpacity={walked ? 0.8 : 0.45}
+                  strokeWidth={walked ? 2 : 1.5}
+                  strokeDasharray={walked ? undefined : "4 4"}
+                  vectorEffect="non-scaling-stroke"
+                />
+              );
+            })}
+          </svg>
+          {plan.map((s) => {
+            const p = at(s.id);
+            if (p === undefined) return null;
+            const painted = studio.scenes[s.id] !== undefined;
+            const isNext = nextIds.has(s.id);
+            const label = studio.scenes[s.id]?.data.scene.title ?? p.name;
             return (
-              <line
-                key={`${a} ${b}`}
-                x1={p.x * 100}
-                y1={p.y * 100}
-                x2={q.x * 100}
-                y2={q.y * 100}
-                stroke="white"
-                strokeOpacity={walked ? 0.8 : 0.45}
-                strokeWidth={walked ? 2 : 1.5}
-                strokeDasharray={walked ? undefined : "4 4"}
-                vectorEffect="non-scaling-stroke"
-              />
+              <button
+                key={s.id}
+                type="button"
+                disabled={!painted && (!isNext || busy)}
+                onClick={() =>
+                  painted ? onSelect(selected === s.id ? undefined : s.id) : onPaint(s.id)
+                }
+                title={
+                  painted
+                    ? `${label}: click to select it`
+                    : isNext
+                      ? `${p.name}, ${p.where}: click to paint it`
+                      : `${p.name}, ${p.where}: not reachable yet, paint a scene next to it first`
+                }
+                style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}
+                className="group absolute flex -translate-x-1/2 -translate-y-1/2 items-center"
+              >
+                <span
+                  className={cx(
+                    "block rounded-full shadow-[0_0_0_2px_rgba(0,0,0,0.6)]",
+                    painted && "size-3.5 bg-white",
+                    painted && selected === s.id && "outline-2 outline-offset-2 outline-white",
+                    isNext && "size-4 animate-pulse border-[3px] border-emerald-300 bg-black/30",
+                    !painted && !isNext && "size-2.5 bg-zinc-400/60",
+                  )}
+                />
+                <span
+                  className={cx(
+                    "pointer-events-none absolute left-5 rounded bg-black/75 px-1.5 py-0.5 text-[11px] whitespace-nowrap",
+                    painted ? "text-white" : isNext ? "text-emerald-200" : "text-zinc-400",
+                    !painted && !isNext && "hidden group-hover:block",
+                  )}
+                >
+                  {s.id === start ? "▸ " : ""}
+                  {label}
+                </span>
+              </button>
             );
           })}
-        </svg>
-        {plan.map((s) => {
-          const p = at(s.id);
-          if (p === undefined) return null;
-          const painted = studio.scenes[s.id] !== undefined;
-          const isNext = nextIds.has(s.id);
-          const label = studio.scenes[s.id]?.data.scene.title ?? p.name;
-          return (
-            <button
-              key={s.id}
-              type="button"
-              disabled={!painted && (!isNext || busy)}
-              onClick={() =>
-                painted ? onSelect(selected === s.id ? undefined : s.id) : onPaint(s.id)
-              }
-              title={
-                painted
-                  ? `${label}: click to select it`
-                  : isNext
-                    ? `${p.name}, ${p.where}: click to paint it`
-                    : `${p.name}, ${p.where}: not reachable yet, paint a scene next to it first`
-              }
-              style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}
-              className="group absolute flex -translate-x-1/2 -translate-y-1/2 items-center"
-            >
-              <span
-                className={cx(
-                  "block rounded-full shadow-[0_0_0_2px_rgba(0,0,0,0.6)]",
-                  painted && "size-3.5 bg-white",
-                  painted && selected === s.id && "outline-2 outline-offset-2 outline-white",
-                  isNext && "size-4 animate-pulse border-[3px] border-emerald-300 bg-black/30",
-                  !painted && !isNext && "size-2.5 bg-zinc-400/60",
-                )}
-              />
-              <span
-                className={cx(
-                  "pointer-events-none absolute left-5 rounded bg-black/75 px-1.5 py-0.5 text-[11px] whitespace-nowrap",
-                  painted ? "text-white" : isNext ? "text-emerald-200" : "text-zinc-400",
-                  !painted && !isNext && "hidden group-hover:block",
-                )}
-              >
-                {s.id === start ? "▸ " : ""}
-                {label}
-              </span>
-            </button>
-          );
-        })}
+        </div>
+        {legend}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         {Object.keys(places).length === 0 ? (
