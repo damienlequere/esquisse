@@ -10,6 +10,7 @@
 // generator's layout.ts, which reads the disk.
 
 import type { GeneratedScene, Layout, LayoutBox, LayoutPoint, SkyBody } from "@esquisse/engine";
+import { useState } from "react";
 
 // What the pointer is on, in words: its name, then what it is.
 export type LayoutHover = { name: string; what: string };
@@ -36,6 +37,8 @@ const COLORS = {
   landmark: "#f4f1ea",
   outline: "#18181b",
   view: "#ffffff",
+  // What the pointer is on, as the scene editor's selection.
+  hot: "#38bdf8",
 };
 
 const sky = (name: string, body: SkyBody) =>
@@ -67,9 +70,17 @@ export const LayoutLayer = ({
       .map(P)
       .map((p) => `${p.x},${p.y}`)
       .join(" ");
-  const hover = (name: string, what: string) => ({
-    onPointerEnter: () => onHover({ name, what }),
-    onPointerLeave: () => onHover(undefined),
+  // What the pointer is on, highlighted: all the shapes of a landmark at once.
+  const [hot, setHot] = useState<string>();
+  const hover = (key: string, name: string, what: string) => ({
+    onPointerEnter: () => {
+      setHot(key);
+      onHover({ name, what });
+    },
+    onPointerLeave: () => {
+      setHot(undefined);
+      onHover(undefined);
+    },
     style: { pointerEvents: "auto" as const },
   });
   const box = (b: LayoutBox) => {
@@ -92,7 +103,7 @@ export const LayoutLayer = ({
     const r = S * 0.022;
     const below = b.elevation < 0;
     return (
-      <g key={name} opacity={below ? 0.45 : 1} {...hover(name, sky(name, b))}>
+      <g key={name} opacity={below ? 0.45 : 1} {...hover(name, name, sky(name, b))}>
         <line
           x1={S / 2 + d.x * S * 0.36}
           y1={S / 2 + d.y * S * 0.36}
@@ -108,8 +119,8 @@ export const LayoutLayer = ({
           cy={c.y}
           r={r}
           fill={filled ? COLORS.view : COLORS.outline}
-          stroke={COLORS.view}
-          strokeWidth={1.5}
+          stroke={hot === name ? COLORS.hot : COLORS.view}
+          strokeWidth={hot === name ? 3 : 1.5}
           {...thin}
         />
         <text
@@ -164,15 +175,19 @@ export const LayoutLayer = ({
             // Ground shapes have no id, and keep their order.
             <g
               key={`ground-${i}`}
-              {...hover(`slope ${rise}`, `the ground rises by ${m(g.height)} from here to there`)}
+              {...hover(
+                `ground-${i}`,
+                `slope ${rise}`,
+                `the ground rises by ${m(g.height)} from here to there`,
+              )}
             >
               <line
                 x1={a.x}
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                stroke={COLORS.ground}
-                strokeWidth={2}
+                stroke={hot === `ground-${i}` ? COLORS.hot : COLORS.ground}
+                strokeWidth={hot === `ground-${i}` ? 3 : 2}
                 strokeDasharray="5 3"
                 markerEnd="url(#layout-up)"
                 {...thin}
@@ -185,6 +200,7 @@ export const LayoutLayer = ({
           <g
             key={`ground-${i}`}
             {...hover(
+              `ground-${i}`,
               `${g.height < 0 ? "hollow" : g.kind} ${rise}`,
               `${m(g.radius)} across its radius`,
             )}
@@ -194,9 +210,9 @@ export const LayoutLayer = ({
               cy={c.y}
               r={g.radius}
               fill={COLORS.ground}
-              fillOpacity={over ? 0.08 : 0.15}
-              stroke={COLORS.ground}
-              strokeWidth={1.5}
+              fillOpacity={hot === `ground-${i}` ? 0.3 : over ? 0.08 : 0.15}
+              stroke={hot === `ground-${i}` ? COLORS.hot : COLORS.ground}
+              strokeWidth={hot === `ground-${i}` ? 3 : 1.5}
               strokeDasharray={g.kind === "plateau" ? undefined : "5 3"}
               {...thin}
             />
@@ -213,12 +229,12 @@ export const LayoutLayer = ({
           key={`${what}-${p.id}`}
           points={line(p.points)}
           fill="none"
-          stroke={color}
-          strokeOpacity={over ? 0.55 : 1}
+          stroke={hot === `${what}-${p.id}` ? COLORS.hot : color}
+          strokeOpacity={hot === `${what}-${p.id}` ? 0.85 : over ? 0.55 : 1}
           strokeWidth={p.width}
           strokeLinecap="round"
           strokeLinejoin="round"
-          {...hover(p.name, `${what}, ${m(p.width)} wide`)}
+          {...hover(`${what}-${p.id}`, p.name, `${what}, ${m(p.width)} wide`)}
         />
       ))}
 
@@ -228,11 +244,17 @@ export const LayoutLayer = ({
           key={`building-${b.id}`}
           {...box(b)}
           fill={COLORS.building}
-          fillOpacity={over ? 0.45 : 0.55 + Math.min(0.45, b.height / 40)}
-          stroke={over ? COLORS.view : COLORS.outline}
-          strokeWidth={1}
+          fillOpacity={
+            hot === `building-${b.id}` ? 0.85 : over ? 0.45 : 0.55 + Math.min(0.45, b.height / 40)
+          }
+          stroke={hot === `building-${b.id}` ? COLORS.hot : over ? COLORS.view : COLORS.outline}
+          strokeWidth={hot === `building-${b.id}` ? 3 : 1}
           {...thin}
-          {...hover(b.name, `building, ${m(b.width)} × ${m(b.depth)}, ${m(b.height)} high`)}
+          {...hover(
+            `building-${b.id}`,
+            b.name,
+            `building, ${m(b.width)} × ${m(b.depth)}, ${m(b.height)} high`,
+          )}
         />
       ))}
       {layout.landmarks.map((l, i) => {
@@ -242,10 +264,10 @@ export const LayoutLayer = ({
         const common = {
           fill: COLORS.landmark,
           fillOpacity: over ? 0.6 : 1,
-          stroke: COLORS.outline,
-          strokeWidth: 1.5,
+          stroke: hot === `landmark-${l.id}` ? COLORS.hot : COLORS.outline,
+          strokeWidth: hot === `landmark-${l.id}` ? 3 : 1.5,
           ...thin,
-          ...hover(l.id, what),
+          ...hover(`landmark-${l.id}`, l.id, what),
         };
         const c = P(l.at);
         // A landmark may be several shapes, one on another.
@@ -278,12 +300,13 @@ export const LayoutLayer = ({
             key={`view-${scene}`}
             d={`M${c.x},${c.y} L${c.x + a.x * reach},${c.y + a.y * reach} A${reach},${reach} 0 0 1 ${c.x + b.x * reach},${c.y + b.y * reach} Z`}
             fill={COLORS.view}
-            fillOpacity={isSelected ? 0.4 : 0.18}
-            stroke={COLORS.view}
-            strokeOpacity={isSelected ? 1 : 0.7}
-            strokeWidth={isSelected ? 2 : 1}
+            fillOpacity={hot === `view-${scene}` || isSelected ? 0.4 : 0.18}
+            stroke={hot === `view-${scene}` ? COLORS.hot : COLORS.view}
+            strokeOpacity={hot === `view-${scene}` || isSelected ? 1 : 0.7}
+            strokeWidth={hot === `view-${scene}` ? 3 : isSelected ? 2 : 1}
             {...thin}
             {...hover(
+              `view-${scene}`,
               scene,
               `seen from here, looking ${Math.round(v.heading)}° from the north${v.inside ? `, inside ${v.inside}` : ""}${
                 v.up ? `, ${m(v.up)} up` : ""
