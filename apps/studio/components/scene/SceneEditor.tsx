@@ -14,7 +14,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, send } from "../../lib/client/api.ts";
 import { useGame } from "../../lib/client/useGame.ts";
 import type { JobEvent, JobSummary, StudioGame } from "../../lib/types.ts";
-import { CheckReport, useCheck } from "../game/CheckReport.tsx";
+import { checkLabel, SceneCheckReport, splitReport, useCheck } from "../game/CheckReport.tsx";
 import { PlannedScene } from "../game/Generation.tsx";
 import { useJobs } from "../jobs/Jobs.tsx";
 import { draftGame, usePlayWindow } from "../Preview.tsx";
@@ -450,7 +450,9 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
         : undefined,
     [studio, sceneId, doc.scene],
   );
-  const report = useCheck(studio, studio?.game, sceneTexts);
+  // The game checked with this scene as edited: this scene's part here, the
+  // rest on the game's page.
+  const report = splitReport(useCheck(studio, studio?.game, sceneTexts), sceneId);
   const flags = useMemo(
     () =>
       [
@@ -706,7 +708,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
               [
                 ["selection", "Selection"],
                 ["scene", "Scene"],
-                ["check", `Check${report.errors.length ? ` (${report.errors.length} ✗)` : ""}`],
+                ["check", `Check ${checkLabel(report.scene)}`],
               ] as const
             ).map(([t, label]) => (
               <button
@@ -815,8 +817,8 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
               </>
             )}
             {tab === "check" && (
-              <Section title={`The game${dirty ? ", with this scene unsaved" : ""}`}>
-                <CheckReport report={report} />
+              <Section title={`This scene${dirty ? ", unsaved" : ""}`}>
+                <SceneCheckReport report={report} game={gameId} />
               </Section>
             )}
           </div>
