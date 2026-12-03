@@ -5,7 +5,8 @@
 // asked to the plan, the world, its layout, its map, and each scene's plan,
 // then what was painted).
 // Shown as it was written, once: the scenes' scene.json is what changes after.
-// The game's page shows the game's own (GameGeneration); each scene's plan
+// The game's page shows the game's own (GameGeneration), its brief and its
+// world open, the rest folded; each scene's plan
 // (PlannedScene) is shown with the scene selected, and on the scene's page.
 
 import type { Game, GeneratedScene, World } from "@esquisse/engine";
@@ -14,16 +15,46 @@ import type { ReactNode } from "react";
 const X: Record<string, string> = { left: "left", center: "center", right: "right" };
 const Y: Record<string, string> = { middle: "middle", bottom: "bottom" };
 
-const Block = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="flex flex-col gap-1">
-    <p className="text-[11px] font-semibold tracking-wide text-zinc-500 uppercase">{label}</p>
+// A prompt, under its label; folded, only its label until opened.
+const Block = ({
+  label,
+  folded,
+  children,
+}: {
+  label: string;
+  folded?: boolean;
+  children: ReactNode;
+}) => {
+  const body = (
     <div className="text-xs leading-relaxed whitespace-pre-wrap text-zinc-300">{children}</div>
-  </div>
-);
+  );
+  const title = "text-[11px] font-semibold tracking-wide text-zinc-500 uppercase";
+  return folded ? (
+    <details className="flex flex-col gap-1">
+      <summary className={`${title} cursor-pointer select-none hover:text-zinc-300`}>
+        {label}
+      </summary>
+      <div className="mt-1">{body}</div>
+    </details>
+  ) : (
+    <div className="flex flex-col gap-1">
+      <p className={title}>{label}</p>
+      {body}
+    </div>
+  );
+};
 
-const Changes = ({ changes, label }: { changes?: string[]; label: string }) =>
+const Changes = ({
+  changes,
+  label,
+  folded,
+}: {
+  changes?: string[];
+  label: string;
+  folded?: boolean;
+}) =>
   changes && changes.length > 0 ? (
-    <Block label={label}>
+    <Block label={label} folded={folded}>
       <ol className="flex list-decimal flex-col gap-1 pl-4">
         {changes.map((c, i) => (
           // Changes are kept in order, and may repeat.
@@ -110,16 +141,16 @@ export const GameGeneration = ({ game }: { game: Game }) => {
       </p>
       {game.brief && <Block label="The game's brief">{game.brief}</Block>}
       {game.artDirection && (
-        <Block label={`Art direction: ${game.artDirection.label ?? "the author's own"}`}>
+        <Block folded label={`Art direction: ${game.artDirection.label ?? "the author's own"}`}>
           {game.artDirection.direction}
         </Block>
       )}
-      <Changes changes={g?.changes} label="Changes asked to the plan" />
+      <Changes folded changes={g?.changes} label="Changes asked to the plan" />
       {g?.world && (
         <>
           <Block label="World">{g.world.setting}</Block>
           {g.world.landmarks.length > 0 && (
-            <Block label="Landmarks">
+            <Block folded label="Landmarks">
               <ul className="flex flex-col gap-1.5">
                 {g.world.landmarks.map((l) => (
                   <li key={l.id}>
@@ -134,7 +165,7 @@ export const GameGeneration = ({ game }: { game: Game }) => {
       )}
       {g?.layout && (
         <>
-          <Block label="Layout (what the map and the scenes are painted from)">
+          <Block folded label="Layout (what the map and the scenes are painted from)">
             A square of {Math.round(g.layout.side)} m: {g.layout.ground.length} ground shapes,{" "}
             {g.layout.buildings.length} buildings, {g.layout.roads.length} roads,{" "}
             {g.layout.water.length} waters, {new Set(g.layout.landmarks.map((l) => l.id)).size}{" "}
@@ -144,13 +175,15 @@ export const GameGeneration = ({ game }: { game: Game }) => {
             {Math.round(g.layout.sun.elevation)}° up; moon at {Math.round(g.layout.moon.azimuth)}°,{" "}
             {Math.round(g.layout.moon.elevation)}° up.
           </Block>
-          <Changes changes={g.layout.changes} label="Changes asked to the layout" />
+          <Changes folded changes={g.layout.changes} label="Changes asked to the layout" />
         </>
       )}
       {g?.map && (
         <>
-          <Block label="Map (Gemini's prompt)">{g.map.prompt}</Block>
-          <Changes changes={g.map.changes} label="Changes asked to the map" />
+          <Block folded label="Map (Gemini's prompt)">
+            {g.map.prompt}
+          </Block>
+          <Changes folded changes={g.map.changes} label="Changes asked to the map" />
         </>
       )}
     </div>
