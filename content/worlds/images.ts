@@ -1,6 +1,7 @@
 // Written by packages/generator/src/generate-scene.ts: do not edit by hand.
 
 import newWorld2Map from "./new-world2/carte.webp";
+import newWorld2SceneAtelierDesYeuxFond from "./new-world2/scenes/atelier-des-yeux/fond.webp";
 import newWorld2SceneMarcheDesRuellesFond from "./new-world2/scenes/marche-des-ruelles/fond.webp";
 import newWorld2SceneMarcheDesRuellesNuit from "./new-world2/scenes/marche-des-ruelles/nuit.webp";
 import newWorld2SceneRuelleRougeFond from "./new-world2/scenes/ruelle-rouge/fond.webp";
@@ -35,6 +36,11 @@ export const gameImages = {
   "new-world2": {
     map: newWorld2Map,
     scenes: {
+      "atelier-des-yeux": {
+        background: newWorld2SceneAtelierDesYeuxFond,
+        characters: {},
+        effects: {},
+      },
       "marche-des-ruelles": {
         background: newWorld2SceneMarcheDesRuellesFond,
         night: newWorld2SceneMarcheDesRuellesNuit,

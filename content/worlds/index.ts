@@ -1,6 +1,9 @@
 // Written by packages/generator/src/generate-scene.ts: do not edit by hand.
 
 import type { GameData } from "@esquisse/engine";
+import newWorld2SceneAtelierDesYeuxAspects from "./new-world2/scenes/atelier-des-yeux/characters.json";
+import newWorld2SceneAtelierDesYeuxObjects from "./new-world2/scenes/atelier-des-yeux/objects.json";
+import newWorld2SceneAtelierDesYeuxScene from "./new-world2/scenes/atelier-des-yeux/scene.json";
 import newWorld2SceneMarcheDesRuellesAspects from "./new-world2/scenes/marche-des-ruelles/characters.json";
 import newWorld2SceneMarcheDesRuellesObjects from "./new-world2/scenes/marche-des-ruelles/objects.json";
 import newWorld2SceneMarcheDesRuellesScene from "./new-world2/scenes/marche-des-ruelles/scene.json";
@@ -25,6 +28,11 @@ export const games = {
   "new-world2": {
     game: newWorld2Game,
     scenes: {
+      "atelier-des-yeux": {
+        scene: newWorld2SceneAtelierDesYeuxScene,
+        objects: newWorld2SceneAtelierDesYeuxObjects,
+        aspects: newWorld2SceneAtelierDesYeuxAspects,
+      },
       "marche-des-ruelles": {
         scene: newWorld2SceneMarcheDesRuellesScene,
         objects: newWorld2SceneMarcheDesRuellesObjects,

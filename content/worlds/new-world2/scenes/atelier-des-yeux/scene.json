@@ -1,0 +1,41 @@
+{
+  "brief": "L'atelier clandestin d'un fabricant d'yeux artificiels dans la Basse-Ville, en 2047, la nuit : une pièce basse et glaciale aux murs de béton givrés, établis d'inox encombrés de microscopes, de pinces et de bocaux où flottent des yeux dans un liquide trouble, chambres froides exhalant de la buée, lumière bleue et blanche crue de lampes articulées, la pluie ruisselant sur une lucarne de verre sale ; personne n'y travaille.",
+  "title": "L'atelier de l'oculiste",
+  "intro": "La porte blindée grince dans ton dos et un froid de morgue te saisit : sous la lucarne battue par la pluie, l'atelier désert bourdonne de compresseurs, baigné d'une lumière bleue et blanche si crue qu'elle semble geler l'air. Quelque part, dans la buée, des yeux attendent qu'on les regarde.",
+  "imageRatio": "16:9",
+  "opening": false,
+  "safe": {
+    "x0": 0.14,
+    "y0": 0.14,
+    "x1": 0.86,
+    "y1": 0.86
+  },
+  "style": "Matte painting numérique de cinéma, réaliste et très détaillé, dans l'esprit des grands décors de science-fiction néo-noir : mégapole verticale noyée sous une pluie perpétuelle, perspectives justes et vertigineuses, proportions et anatomie exactes, visages naturels. Les matières sont palpables et usées : béton suintant et taché de coulures, acier rouillé et riveté, tôle ondulée, câbles gainés pendant en grappes, vitres embuées et fendues, plastique jauni, asphalte détrempé qui reflète chaque lumière, tissus synthétiques luisants de pluie. Palette nocturne froide de bleu pétrole, d'ardoise et de noir profond, déchirée par les néons cyan, magenta, ambre et rouge sang, et par les lueurs orangées des flammes industrielles. Lumière crédible et motivée : enseignes au néon, projecteurs balayant la pluie, hologrammes, lampes à vapeur, feux de torchères, avec des ombres nettes, des contre-jours et un clair-obscur dense. Atmosphère lourde et mélancolique : vapeur montant des bouches d'aération, brume chargée de pollution, halos diffus, gouttes en suspension, flaques irisées. Les enseignes et écrans ne montrent que des formes lumineuses abstraites, des pictogrammes, des visages ou des motifs, jamais d'écriture. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+  "light": "Nuit sous la pluie, intérieur : lumière bleue et blanche crue, clinique, des lampes articulées et de tubes fluorescents nus au plafond, tombant d'en haut avec des ombres nettes et dures ; trait de lueur rouge sang filtrant par la porte entrouverte derrière le spectateur (sud, côté ruelle), rasant le sol au premier plan ; faible lueur brun orangé terne et reflets bleutés diffus tombant de la lucarne mouillée au plafond ; buée froide qui diffuse les halos, reflets glacés sur l'inox et le carrelage humide, clair-obscur dense.",
+  "background": {
+    "prompt": "Intérieur d'un atelier clandestin de la Basse-Ville, la nuit, vu de face à hauteur d'homme depuis le seuil de la porte d'entrée, en perspective centrale vers le mur du fond. Une pièce basse, trapue et glaciale, au plafond de béton bas et lourd, aux murs de béton brut fissurés, tachés de coulures noires et de rouille, couverts par plaques d'un givre blanc cristallin qui étoile les angles et ourle les fissures, perlés de condensation qui ruisselle en filets gelés. La moitié inférieure de l'image est occupée par le sol dégagé et vide : un carrelage blanc ancien, fendu et ébréché, aux joints noircis, terni et humide, où se reflètent en traînées froides les lumières bleues et blanches, parcouru d'une fine pellicule de givre près des murs, d'une rigole d'évacuation à grille d'inox piquée de rouille et de quelques flaques de condensation. En bas, au centre, au premier plan, le seuil de la sortie derrière le spectateur : la porte d'acier blindée cabossée et rivetée, perlée de pluie, aux renforts rouillés, restée entrouverte dans le dos du spectateur, laisse filtrer une longue lame de lueur rouge sang venue de la ruelle, qui s'étire en un trait net et lumineux sur le carrelage mouillé du premier plan, avec l'ombre découpée du chambranle d'acier et l'arête rivetée du battant visible en bord de vision ; quelques gouttes de pluie et un souffle de vapeur rougie entrent au ras du sol ; seuil bien lisible et sans personne. Au plafond, au centre et légèrement en retrait, une lucarne rectangulaire de verre armé sale et fendu, encastrée dans un cadre d'acier rouillé, sur laquelle la pluie ruisselle en rigoles tremblantes ; à travers le verre brouillé ne se devinent qu'un ciel bas, brun et plombé, sans aucune étoile, teinté d'un orangé terne, et des halos de néons flous ; des gouttes suintent du cadre et tombent en fils luisants. Le long du plafond et des murs courent des conduits frigorifiques en acier gainés de givre, des tuyaux de cuivre verdis, des faisceaux de câbles gainés pendant en grappes, des bouches d'aération grillagées exhalant une buée blanche qui stagne sous le plafond ; quelques tubes fluorescents nus, dont un qui grésille, diffusent une lumière blanc bleuté crue. Aux murs, détails secondaires : des étagères métalliques rivetées vides et givrées, des planches anatomiques de l'œil jaunies et cornées réduites à des schémas et des coupes sans aucune écriture, un vieil écran fendu affichant le motif lumineux abstrait d'un iris en coupe, des compteurs électriques bricolés aux câbles dénudés et raccordés à la sauvette, des bâches de plastique jauni tendues pour isoler un coin, des traces de rouille et de moisissure noire là où le givre fond. Au fond, le mur de béton s'enfonce dans une pénombre bleu pétrole voilée de buée froide. Aucun repère lointain visible ; aucune personne, aucun animal ; l'atelier est désert, seuls le froid, la buée et la lumière crue l'habitent."
+  },
+  "objects": [
+    {
+      "id": "ruelle-rouge",
+      "zone": {
+        "x0": 0.026,
+        "y0": 0.903,
+        "x1": 0.976,
+        "y1": 1
+      },
+      "paint": "la porte d'acier blindée cabossée et rivetée, entrouverte derrière toi, dont la lueur rouge de la ruelle filtre en un trait sur le sol carrelé au premier plan",
+      "detect": "the riveted steel door threshold along the bottom edge of the image, where the red alley light spills onto the tiled floor",
+      "label": "La porte blindée",
+      "actions": [
+        {
+          "label": "Sortir",
+          "exit": "ruelle-rouge",
+          "text": "Derrière toi, la porte d'acier cabossée reste entrouverte sur la ruelle, et sa lueur rouge rampe en un trait sur le carrelage givré. Au-delà, tu entends la pluie battre le pavé, plus chaude que l'air glacé de l'atelier."
+        }
+      ]
+    }
+  ],
+  "characters": [],
+  "back": "ruelle-rouge"
+}
