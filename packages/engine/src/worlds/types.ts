@@ -51,12 +51,85 @@ export type Generation = {
   // The game's map, painted from its first scene once validated (see
   // packages/generator/src/map.ts): the scenes after it are planned on it.
   map?: GameMap;
+  // The world as simple shapes, written once the plan is validated (see
+  // Layout): what the map and the scenes after it are painted from.
+  layout?: Layout;
   scenes: GeneratedScene[];
 };
 
+// A game's world as a simple 3D layout, not a finished world: its ground and
+// its slopes, its buildings as boxes, its landmarks, its roads and its water,
+// where the sun and the moon are, and where each scene of the plan is seen
+// from. Written by Claude once the plan is validated and validated on its
+// grey-box views (packages/generator/src/layout.ts, greybox.ts), it is the one
+// description every generation after it is made from: the map is painted over
+// its view from above, each scene over its view from its viewpoint, and the
+// places on the map, the landmarks seen from a scene and the side its light
+// comes from are computed from it.
+//
+// In metres: x to the east, y to the north, from the south-west corner of a
+// square of `side`, the one the map shows, which holds every scene; a far
+// landmark may stand outside it. Heights above the flat ground. Angles in degrees, from the
+// north, clockwise (90 is east).
+export type Layout = {
+  side: number;
+  // Added to a flat ground at 0.
+  ground: GroundShape[];
+  buildings: LayoutBuilding[];
+  // The world's landmarks, by their id there: one may be several shapes.
+  landmarks: LayoutLandmark[];
+  roads: LayoutPath[];
+  water: LayoutPath[];
+  // Where the sun is at the game's hour (under the horizon by night: a
+  // negative elevation), and the moon at night.
+  sun: SkyBody;
+  moon: SkyBody;
+  // Where each scene of the plan is seen from, by scene.
+  views: Record<string, LayoutView>;
+  // The changes asked to it, in order.
+  changes?: string[];
+};
+
+export type LayoutPoint = { x: number; y: number };
+
+// A hill (a hollow with a negative height) or a plateau, round, or a slope:
+// the ground rises by `height` from one point to the other, flat before and
+// after; a cliff is a short one.
+export type GroundShape =
+  | { kind: "hill" | "plateau"; at: LayoutPoint; radius: number; height: number }
+  | { kind: "slope"; from: LayoutPoint; to: LayoutPoint; height: number };
+
+// A box standing on the ground: its centre, its width (along the east when not
+// turned), its depth, its height, and how much it is turned, clockwise.
+export type LayoutBox = {
+  at: LayoutPoint;
+  width: number;
+  depth: number;
+  height: number;
+  turn: number;
+};
+
+export type LayoutBuilding = LayoutBox & { id: string; name: string };
+
+// A shape of a landmark: a box, a cylinder or a cone in its box, its base on
+// the ground or `base` metres above it (a spire on a nave).
+export type LayoutLandmark = LayoutBox & { id: string; shape: string; base: number };
+
+// A road, or a river: a line of points and its width. A lake is a short, wide
+// one.
+export type LayoutPath = { id: string; name: string; width: number; points: LayoutPoint[] };
+
+export type SkyBody = { azimuth: number; elevation: number };
+
+// Where the player stands and where they look; `up`, how high their feet are
+// above the ground, on a wall or a bridge; `inside`, the building or the
+// landmark the scene is the inside of.
+export type LayoutView = { at: LayoutPoint; heading: number; up?: number; inside?: string };
+
 // The map of a game seen from above, north up: what Gemini got (its prompt,
-// with the first scene's image as reference), the changes asked to it, and
-// where each scene of the plan is on it, found in the painted map, as
+// with the first scene's image as reference, and the layout seen from above),
+// the changes asked to it, and where each scene of the plan is on it, from the
+// layout (found in the painted map by Claude for a game without one), as
 // fractions of the image (x from the left, y from the top), with its name and
 // its place in words.
 export type GameMap = {

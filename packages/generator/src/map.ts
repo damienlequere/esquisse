@@ -6,18 +6,29 @@
 // included, each with its viewpoint, its brief, its landmarks and its exits
 // (see mapWriter in write-game.ts). The plan is checked as generate-world's was
 // (see planErrors) and sent back until it is; the author validates it or asks
-// for a change. Gemini then paints the map, seen from above, north up, with the
-// first scene's image as its reference for the technique and the palette; Claude
-// finds each place on it, and the render shows them. The author validates it,
-// has it painted again, asks for a change (to the plan, written again), or
-// quits.
+// for a change.
+//
+// The plan validated, Claude writes the game's layout (see layoutWriter, and
+// layout.ts): the world as simple shapes, its ground, its buildings as boxes,
+// its landmarks, its roads, its sun and its moon, and where each scene is seen
+// from. It is checked (see layoutProblems), and shown as it is, grey volumes:
+// from above with its names, and from each scene's viewpoint (see greybox.ts).
+// The author validates it or asks for a change. From then on it is what
+// everything is generated from.
+//
+// Gemini then paints the map over the layout seen from above, north up, with
+// the first scene's image as its reference for the technique and the palette;
+// each place is where the layout has it, and the render shows them. The author
+// validates it, has it painted again, asks for a change (to the plan, written
+// again, which the layout then follows), or quits.
 //
 // What is validated is saved at once: carte.webp in the game's folder (the map
 // of the ring menu, listed for both apps), its original in sources/carte.jpg,
-// and in world.json's generation the map (its prompt, its changes, its places)
-// and the scenes of the plan, the first one's exits included. The next scenes
-// are painted from it, one by one, each from the places next to those painted
-// (pnpm generate-scene, or the map in the studio).
+// and in world.json's generation the layout, the map (its prompt, its changes,
+// its places) and the scenes of the plan, the first one's exits included, the
+// others with the landmarks seen from them in the layout. The next scenes are
+// painted from it, one by one, each from the places next to those painted (pnpm
+// generate-scene, or the map in the studio).
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -26,17 +37,26 @@ import type {
   Game,
   GameMap,
   GeneratedScene,
+  Layout,
   MapPlace,
   Scene,
 } from "@esquisse/engine";
 import sharp from "sharp";
-import { z } from "zod";
 import { generateImage } from "./gemini.ts";
+import {
+  allSeen,
+  groundPlan,
+  layoutSheet,
+  placeOnMap,
+  type Seen,
+  seenLandmarks,
+} from "./greybox.ts";
+import { compass, dayLight, layoutProblems, lightWords } from "./layout.ts";
 import { IMAGE_MODEL, show } from "./paint.ts";
 import { format, gameDir, sceneDir, writeRegistries } from "./registry.ts";
 import { json, type Session } from "./session.ts";
-import { type MapPlan, mapWriter, planErrors } from "./write-game.ts";
-import { conversation, TEXT_MODEL, zoneWords } from "./write-scene.ts";
+import { layoutWriter, type MapPlan, mapWriter, planErrors } from "./write-game.ts";
+import { TEXT_MODEL, zoneWords } from "./write-scene.ts";
 
 // An image as Claude sees it: at most 1568 pixels on its longest side, its
 // size known, for what it finds to be read back as fractions of the image.
@@ -70,55 +90,105 @@ export const showMapPlan = (plan: MapPlan) => {
   console.log();
 };
 
-// The map, painted square, after the first scene.
-const paintMap = (key: string, style: string, prompt: string, reference: Buffer) =>
+// The map, painted square, after the first scene, over the layout seen from
+// above.
+const paintMap = (key: string, style: string, prompt: string, reference: Buffer, plan: Buffer) =>
   generateImage(key, {
     model: IMAGE_MODEL,
     prompt: [
-      "Une carte illustrée vue de dessus, le nord en haut, peinte comme les décors du jeu dont l'image jointe est une scène : la même technique, la même palette, la même lumière, mais vue d'en haut, comme une carte. Aucun texte, aucune lettre, aucun chiffre, aucun pictogramme, ni rose des vents, ni légende, ni cadre.",
+      "Une carte illustrée vue de dessus, le nord en haut, peinte comme les décors du jeu dont la première image jointe est une scène : la même technique, la même palette, la même lumière, mais vue d'en haut, comme une carte. Aucun texte, aucune lettre, aucun chiffre, aucun pictogramme, ni rose des vents, ni légende, ni cadre.",
+      "La seconde image jointe est le plan du monde en volumes gris, vu de dessus, le nord en haut, au même cadrage que la carte. La carte le suit exactement : le relief et ses pentes, chaque route, chaque étendue d'eau, chaque bâtiment et chaque repère sont à la même place, à la même taille et tournés de même. Elle n'en garde ni les aplats gris ni les contours : tout est peint, avec ses matières.",
       style,
       prompt,
       "Format carré.",
     ].join("\n"),
-    references: [{ mimeType: "image/jpeg", data: reference }],
+    references: [
+      { mimeType: "image/jpeg", data: reference },
+      { mimeType: "image/jpeg", data: plan },
+    ],
     aspectRatio: "1:1",
     imageSize: "2K",
   });
 
-// ── The places, found on the painted map ─────────────────────────────────────
+// ── The layout, written from the plan ────────────────────────────────────────
 
-const found = z.object({
-  places: z.array(z.object({ id: z.string(), found: z.boolean(), x: z.number(), y: z.number() })),
-});
+// A layout and what each scene sees of it.
+type Drawn = { layout: Layout; seen: Record<string, Seen[] | undefined> };
 
-const locateSystem = `Tu repères, sur la carte peinte d'un jeu d'exploration, vue de dessus, le nord en haut, les lieux de ses scènes. Pour chaque lieu demandé, tu renvoies son id, found (true s'il est sur la carte, false sinon) et x, y : le point de la carte où se tient le joueur dans cette scène, en pixels de l'image jointe, x de gauche à droite, y de haut en bas.`;
-
-const round = (v: number) => Math.round(Math.min(1, Math.max(0, v)) * 1000) / 1000;
-
-const locate = async (anthropicKey: string, model: string, map: Buffer, plan: MapPlan) => {
-  const image = await forClaude(map);
-  const ask = conversation(found, anthropicKey, locateSystem, model);
-  const answer = await ask([
-    { type: "image", source: { type: "base64", media_type: "image/jpeg", data: image.data } },
-    {
-      type: "text",
-      text: `L'image fait ${image.width} × ${image.height} pixels. La carte a été peinte ainsi : ${plan.prompt}\n\nLes lieux à trouver :\n${plan.scenes
-        .map((s) => `- ${s.id} : ${s.name}, ${s.where}. ${s.viewpoint}`)
-        .join("\n")}`,
-    },
-  ]);
-  const places: Record<string, MapPlace> = {};
-  for (const s of plan.scenes) {
-    const p = answer.places.find((a) => a.id === s.id);
-    if (p === undefined || !p.found) continue;
-    places[s.id] = {
-      name: s.name,
-      where: s.where,
-      x: round(p.x / image.width),
-      y: round(p.y / image.height),
-    };
+// The layout checked, and sent back to Claude while something is wrong with
+// it; what is only odd after two tries is left to its author.
+const checked = async (
+  writer: ReturnType<typeof layoutWriter>,
+  written: Layout,
+  plan: MapPlan,
+  world: Parameters<typeof layoutProblems>[1]["world"],
+): Promise<Drawn> => {
+  let layout = written;
+  for (let attempt = 0; ; attempt++) {
+    const { errors, warnings } = layoutProblems(layout, { world, scenes: plan.scenes });
+    const seen = errors.length === 0 ? await allSeen(layout, plan.scenes) : {};
+    // The first scene is painted: its view shows the landmarks its image does.
+    const first = plan.scenes[0];
+    if (errors.length === 0 && first !== undefined && layout.views[first.id]?.inside === undefined)
+      for (const l of first.landmarks)
+        if (!seen[first.id]?.some((s) => s.kind === "landmark" && s.id === l.id))
+          warnings.push(
+            `« ${first.id} », déjà peinte, montre le repère « ${l.id} » (${l.where}), que sa vue du plan en volumes ne montre pas`,
+          );
+    // A view is not a wall a metre away.
+    for (const s of plan.scenes) {
+      const wall = seen[s.id]?.find((i) => i.kind !== "road" && i.share > 0.5 && i.far < 4);
+      if (wall !== undefined)
+        warnings.push(
+          `la vue de « ${s.id} » est bouchée par « ${wall.id} », à ${wall.far.toFixed(1)} m, sur ${Math.round(wall.share * 100)} % de l'image`,
+        );
+    }
+    if (errors.length === 0 && (warnings.length === 0 || attempt >= 2)) {
+      for (const w of warnings) console.log(`  ⚠ ${w}`);
+      return { layout, seen };
+    }
+    const problems = [...errors, ...warnings];
+    if (attempt === 3) throw new Error(`The layout is still not valid: ${errors.join(" ; ")}`);
+    console.log(`The layout is not right (${problems.join(" ; ")}): asking again.`);
+    layout = await writer.revise(`Corrige le plan en volumes : ${problems.join(" ; ")}.`);
   }
-  return places;
+};
+
+const showLayout = ({ layout, seen }: Drawn, plan: MapPlan) => {
+  const at = (p: { x: number; y: number }) => `(${Math.round(p.x)} ; ${Math.round(p.y)})`;
+  console.log(
+    `\nLe plan en volumes : un carré de ${Math.round(layout.side)} m, ${layout.ground.length} formes de relief, ${layout.buildings.length} bâtiments, ${layout.roads.length} routes, ${layout.water.length} eaux`,
+  );
+  for (const [name, body] of [
+    ["Soleil", layout.sun],
+    ["Lune", layout.moon],
+  ] as const)
+    console.log(
+      `  ${name} : vers ${compass(body.azimuth)}, à ${Math.round(body.elevation)}° au-dessus de l'horizon`,
+    );
+  for (const id of new Set(layout.landmarks.map((l) => l.id))) {
+    const shapes = layout.landmarks.filter((l) => l.id === id);
+    const top = Math.max(...shapes.map((l) => l.base + l.height));
+    const [first] = shapes;
+    if (first !== undefined)
+      console.log(`  ◆ ${id} : ${at(first.at)}, ${Math.round(top)} m de haut`);
+  }
+  const { body, name } = dayLight(layout);
+  for (const [i, s] of plan.scenes.entries()) {
+    const view = layout.views[s.id];
+    if (view === undefined) continue;
+    const inside = view.inside !== undefined ? `, dans ${view.inside}` : "";
+    console.log(
+      `${i + 1}. ${s.id} — ${at(view.at)}, le regard vers ${compass(view.heading)} (${Math.round(view.heading)}°)${inside}`,
+    );
+    const marks = seenLandmarks(seen[s.id] ?? []);
+    if (view.inside === undefined)
+      console.log(
+        `   Repères vus : ${marks.length === 0 ? "aucun" : marks.map((l) => `${l.id} (${l.where})`).join(" ; ")}`,
+      );
+    console.log(`   ${lightWords(view, body, name)}`);
+  }
+  console.log();
 };
 
 // The map with its places: a dot each, the first one filled, with its id.
@@ -200,6 +270,8 @@ export const makeMap = async ({
   const style = planned?.style ?? scene.style;
 
   const writer = mapWriter(anthropicKey, model, art);
+  const layouts = layoutWriter(anthropicKey, model);
+  const seenByClaude = (await forClaude(background)).data;
   const first = {
     id: start,
     orientation: planned?.orientation ?? (scene.imageRatio === "16:9" ? "landscape" : "portrait"),
@@ -217,9 +289,11 @@ export const makeMap = async ({
     title: gameJson.title,
     world,
     first,
-    image: (await forClaude(background)).data,
+    image: seenByClaude,
   });
   const changes: string[] = [];
+  let drawn: Drawn | undefined;
+  const layoutChanges: string[] = [];
 
   for (;;) {
     // The plan, checked, then validated.
@@ -246,14 +320,50 @@ export const makeMap = async ({
       continue;
     }
 
+    // The layout, written from the plan, or brought up to a plan changed since,
+    // then validated.
+    console.log("Writing the layout from the plan…");
+    drawn = await checked(
+      layouts,
+      drawn === undefined
+        ? await layouts.write({
+            brief: gameJson.brief ?? "",
+            title: gameJson.title,
+            world,
+            plan,
+            image: seenByClaude,
+          })
+        : await layouts.follow(plan),
+      plan,
+      world,
+    );
+    for (;;) {
+      showLayout(drawn, plan);
+      show(`${game}-plan`, await layoutSheet(drawn.layout, plan.scenes));
+      const verdict = await session.choose("Le plan en volumes :", {
+        v: "valider",
+        m: "modifier",
+        q: "quitter",
+      });
+      if (verdict === "q") return false;
+      if (verdict === "v") break;
+      const change = await session.ask("Que changer ?\n> ");
+      layoutChanges.push(change);
+      drawn = await checked(layouts, await layouts.revise(change), plan, world);
+    }
+    const { layout, seen } = drawn;
+    const above = await groundPlan(layout);
+    // Each place is where the layout has its scene seen from.
+    const places: Record<string, MapPlace> = {};
+    for (const s of plan.scenes) {
+      const p = placeOnMap(layout, s.id);
+      if (p !== undefined) places[s.id] = { name: s.name, where: s.where, ...p };
+    }
+
     // The map, painted until validated.
     for (;;) {
-      console.log("Painting the map…");
-      const image = await paintMap(geminiKey, style, plan.prompt, reference);
-      console.log("Finding the places on it…");
-      const places = await locate(anthropicKey, model, image, plan);
-      const lost = plan.scenes.filter((s) => places[s.id] === undefined).map((s) => s.id);
-      if (lost.length > 0) console.log(`  ⚠ not found on the map: ${lost.join(", ")}`);
+      console.log("Painting the map over the layout…");
+      const image = await paintMap(geminiKey, style, plan.prompt, reference, above);
       show(`${game}-carte`, await renderMap(image, places, start));
       const verdict = await session.choose("La carte :", {
         v: "valider",
@@ -269,7 +379,8 @@ export const makeMap = async ({
         plan = await writer.revise(change);
         break;
       }
-      save(game, gameJson, plan, places, changes, image);
+      const kept = { ...layout, ...(layoutChanges.length > 0 ? { changes: layoutChanges } : {}) };
+      save(game, gameJson, plan, places, changes, image, kept, seen);
       await sharp(image)
         .resize(2048, 2048, { fit: "inside", withoutEnlargement: true })
         .webp({ quality: 88 })
@@ -288,6 +399,8 @@ const save = (
   places: Record<string, MapPlace>,
   changes: string[],
   image: Buffer,
+  layout: Layout,
+  seen: Record<string, Seen[] | undefined>,
 ) => {
   const sources = join(gameDir(game), "sources");
   mkdirSync(sources, { recursive: true });
@@ -302,7 +415,16 @@ const save = (
     ({ id, orientation, opening, viewpoint, brief, landmarks, exits, back }) => {
       // The first scene keeps what was painted, with its exits from the map.
       const before = generation.scenes.find((s) => s.id === id && id === gameJson.start);
-      const fresh: GeneratedScene = { id, orientation, opening, brief, viewpoint, landmarks };
+      // The others see the landmarks the layout shows from them.
+      const marks = seen[id];
+      const fresh: GeneratedScene = {
+        id,
+        orientation,
+        opening,
+        brief,
+        viewpoint,
+        landmarks: marks === undefined ? landmarks : seenLandmarks(marks),
+      };
       const { exits: _, back: __, ...kept } = before ?? fresh;
       return {
         ...kept,
@@ -312,6 +434,6 @@ const save = (
     },
   );
   const file = join(gameDir(game), "world.json");
-  writeFileSync(file, json({ ...gameJson, generation: { ...generation, map, scenes } }));
+  writeFileSync(file, json({ ...gameJson, generation: { ...generation, map, layout, scenes } }));
   format([file]);
 };

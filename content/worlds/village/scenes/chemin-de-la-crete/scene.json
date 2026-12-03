@@ -1,0 +1,41 @@
+{
+  "brief": "Un sentier herbeux qui monte hors les murs de Brumeval vers une crête, au XIIIe siècle, à l'aube d'un matin de printemps, désert : pré humide de rosée, murets de pierre sèche, touffes de genêts, brume basse dans les creux, la pente dorée par le soleil levant dans le dos du spectateur et les ombres qui s'allongent vers l'ouest, sous un ciel encore bleu pâle et froid. Au sommet, au centre, la haute croix de pierre penchée à côté de son vieux chêne tordu ; en bas, la poterne de l'enceinte d'où l'on vient.",
+  "title": "Le sentier de la crête",
+  "intro": "Tu passes la poterne et l'herbe trempée de rosée s'ouvre devant toi, montant doucement vers la crête où la vieille croix penchée et son chêne tordu s'embrasent sous le premier soleil. Derrière toi, le village dort encore ; ici, il n'y a que le froid, la brume dans les creux et le silence.",
+  "imageRatio": "16:9",
+  "opening": false,
+  "safe": {
+    "x0": 0.14,
+    "y0": 0.14,
+    "x1": 0.86,
+    "y1": 0.86
+  },
+  "style": "Matte painting numérique de cinéma, réaliste et très détaillé, comme un décor peint pour un film historique. Les proportions, l'anatomie et la perspective sont justes, les visages naturels et sobres. Les matières sont rendues avec précision et usure : pierre calcaire érodée et couverte de lichens, colombages de chêne gris et fendus, torchis écaillé, toits de lauzes et de tuiles moussues, pavés luisants d'humidité, fer forgé rouillé, bois patiné par les mains et les années. Palette du petit matin : bleus froids et gris perle dans les ombres, ors pâles, roses et ambres là où touche la lumière rasante du soleil levant. Lumière crédible venue de sources précises, ombres longues qui en découlent, clair-obscur doux, brume basse et fumées de cheminées qui accrochent les rayons. Atmosphère calme, fraîche et silencieuse, sérieuse, chargée d'histoire, riche en détails secondaires discrets qui ne prennent jamais le pas sur l'essentiel. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+  "light": "Aube de printemps : soleil levant très bas à l'est, dans le dos du spectateur, lumière rasante or pâle et ambre rosé venant de face par-dessus l'épaule ; la pente, la croix et le chêne dorés de face, longues ombres bleutées des genêts, des murets et des pierres qui partent vers le fond (l'ouest, vers la crête) ; ciel clair bleu pâle et froid à l'ouest, devant ; brume basse bleu-gris dans les creux qui diffuse et accroche les rayons.",
+  "background": {
+    "prompt": "Vue de face, à hauteur d'homme, regard tourné vers l'ouest, depuis le pied extérieur de l'enceinte d'un village fortifié de la France du XIIIe siècle, juste après sa poterne ouest, à l'aube d'un matin de printemps, entièrement vide de toute personne et de tout animal. Devant le spectateur, une large crête herbeuse en dôme doux monte régulièrement vers le fond et occupe toute la moitié inférieure de l'image et au-delà : un pré d'herbe drue et de jeunes pousses d'un vert tendre, trempé de rosée qui scintille en milliers de points d'or pâle sous la lumière rasante, piqué de pâquerettes et de primevères encore fermées ; le sol reste vide et dégagé. Au centre, un étroit sentier de terre claire et d'herbe foulée part du premier plan, large en bas de l'image, et monte en se resserrant tout droit jusqu'au sommet de la crête, creusé de deux ornières légères, de traces de pas séchées et de petites pierres affleurantes, ses bords envahis d'herbes couchées par la rosée. Au premier plan, au centre en bas, la dalle de seuil de la poterne qu'on vient de franchir : une large pierre calcaire noircie, creusée en cuvette par des siècles de passages, prolongée de deux pierres de taille plus claires et usées qui marquent la base des piédroits ; et, projetée devant elle sur l'herbe et le début du sentier par le soleil levant dans le dos du spectateur, l'ombre longue, bleutée et nette de l'arc brisé de l'étroite poterne et de sa porte de planches grises entrouverte, découpée dans la bande d'ombre plus large et rectiligne du mur bas de l'enceinte, coiffé de son chaperon de pierres plates aux touffes d'herbe, bien lisible et reconnaissable, au centre de l'image, sans rien ni personne dessus. De part et d'autre du sentier, à mi-distance, des murets de pierre sèche bas et irréguliers, aux pierres calcaires blondes disjointes couvertes de lichens gris et jaunes et de mousse, suivent la pente en lignes brisées et s'interrompent par endroits en éboulis ; leurs faces tournées vers le spectateur sont dorées, leurs ombres s'allongent vers le haut de la pente. Des touffes de genêts aux premières fleurs jaunes et quelques ronciers parsèment les côtés de la pente, loin du sentier, chacun projetant une longue ombre bleue vers le fond. Une brume basse, blanche et bleutée, s'étire en écharpes dans les creux de la pente à gauche et à droite et s'accroche au pied des murets, traversée de rayons dorés. Au sommet de la crête, au centre, en haut de l'image, à mi-distance, se dresse seule la haute croix de pierre ancienne, fine et élancée, penchée de travers, son fût calcaire rongé de lichens gris et orangés, ses bras érodés, son socle de pierre fendu à demi enfoui dans l'herbe ; elle est dorée de face par le soleil levant contre le ciel. Juste à sa droite, un peu plus haut qu'elle, le vieux chêne tordu : un tronc noueux et creusé, à l'écorce grise et profondément crevassée, couvert de mousse au pied, qui porte une large couronne arrondie de branches torses chargées de premières feuilles tendres d'un vert-jaune lumineux, illuminée d'or par la lumière rasante. Détails secondaires discrets : des toiles d'araignée perlées de rosée tendues entre les tiges de genêt, une vieille borne de pierre usée au bord du sentier à mi-pente, quelques pierres tombées des murets dans l'herbe, des traces sombres là où la rosée a été balayée, des chardons secs de l'an passé, une échalier de bois gris appuyé dans une brèche de muret. Ciel clair et immense au-dessus de la crête, bleu pâle et froid à l'horizon ouest, à peine plus chaud et légèrement rosé vers le haut, sans nuage, avec quelques filets de brume légère au ras de la ligne de crête."
+  },
+  "objects": [
+    {
+      "id": "cour-des-granges",
+      "zone": {
+        "x0": 0.295,
+        "y0": 0.897,
+        "x1": 0.671,
+        "y1": 1
+      },
+      "paint": "l'étroite poterne en arc brisé percée dans l'enceinte de pierre basse, avec sa porte de planches grises entrouverte sur la cour des granges",
+      "detect": "the flat grey stone sill slabs at the very bottom center of the image, at the foot of the twin-rut path",
+      "label": "Le seuil de la poterne",
+      "actions": [
+        {
+          "label": "Rentrer",
+          "exit": "cour-des-granges",
+          "text": "Sous tes pieds, la dalle usée de la poterne garde encore le froid de la nuit. Derrière toi, la porte de planches grises entrouverte laisse deviner la cour des granges, où rien ne bouge encore."
+        }
+      ]
+    }
+  ],
+  "characters": [],
+  "back": "cour-des-granges"
+}

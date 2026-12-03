@@ -1,0 +1,60 @@
+{
+  "brief": "La cour de terre battue des granges et des étables de Brumeval, au XIIIe siècle, à l'aube d'un matin de printemps, sans personne ni bête : granges de pierre blonde et de colombages aux grandes portes de bois fermées, toits de chaume et de tuiles moussues, meules de foin, charrette dételée, enclos de planches, flaques et rosée, leurs façades tournées vers l'est dorées par le soleil levant derrière le spectateur et les ombres étirées vers l'ouest. Au fond, l'enceinte de pierre basse percée d'une étroite poterne, et au-delà une crête herbeuse sous un ciel encore bleu pâle.",
+  "title": "La cour des granges",
+  "intro": "Tu sors de l'ombre du passage voûté et débouches dans la vaste cour de terre battue des granges, encore humide de rosée, où règne un silence de foin et de pierre froide. Le soleil levant, dans ton dos, dore les façades et étire ton ombre jusqu'à la poterne, au fond, ouverte sur la crête.",
+  "imageRatio": "16:9",
+  "opening": false,
+  "safe": {
+    "x0": 0.14,
+    "y0": 0.14,
+    "x1": 0.86,
+    "y1": 0.86
+  },
+  "style": "Matte painting numérique de cinéma, réaliste et très détaillé, comme un décor peint pour un film historique. Les proportions, l'anatomie et la perspective sont justes, les visages naturels et sobres. Les matières sont rendues avec précision et usure : pierre calcaire érodée et couverte de lichens, colombages de chêne gris et fendus, torchis écaillé, toits de lauzes et de tuiles moussues, pavés luisants d'humidité, fer forgé rouillé, bois patiné par les mains et les années. Palette du petit matin : bleus froids et gris perle dans les ombres, ors pâles, roses et ambres là où touche la lumière rasante du soleil levant. Lumière crédible venue de sources précises, ombres longues qui en découlent, clair-obscur doux, brume basse et fumées de cheminées qui accrochent les rayons. Atmosphère calme, fraîche et silencieuse, sérieuse, chargée d'histoire, riche en détails secondaires discrets qui ne prennent jamais le pas sur l'essentiel. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+  "light": "Aube de printemps : soleil levant très bas à l'est, dans le dos du spectateur, lumière rasante or pâle et ambre rosé venant de face par-dessus l'épaule ; façades tournées vers l'est dorées, longues ombres bleutées qui partent vers le fond (l'ouest) ; flanc sud de la grange de droite dans une ombre froide bleu-gris, flanc nord de la grange de gauche effleuré de lumière rasante ; ciel clair bleu pâle et froid à l'ouest, devant ; brume basse qui diffuse et accroche les rayons.",
+  "background": {
+    "prompt": "Vue de face, à hauteur d'homme, regard tourné vers l'ouest, depuis le débouché d'un passage voûté sur la cour des granges d'un village fortifié de la France du XIIIe siècle, à l'aube d'un matin de printemps, entièrement vide de toute personne et de tout animal. La moitié inférieure de l'image est occupée par la cour elle-même : une large étendue dégagée de terre battue brune et tassée, creusée d'ornières anciennes et de traces de sabots séchées, parsemée de brins de paille, avec quelques flaques peu profondes qui reflètent le ciel pâle et des herbes basses chargées de rosée scintillante sur ses bords à gauche et à droite ; une bande de terre plus sombre et plus foulée file du premier plan jusqu'au fond, au centre ; le sol reste vide et dégagé. Au premier plan, au centre en bas, la grande dalle de seuil en pierre calcaire noircie et creusée par l'usure du passage voûté en plein cintre qui traverse le rez-de-chaussée d'une maison à colombages derrière le spectateur, et l'ombre longue, sombre et nette de son arc en plein cintre projetée devant elle sur la terre battue par le soleil levant, bien lisible. Sur la gauche, occupant le bord gauche jusqu'au tiers de l'image, la grange sud, longue et haute, en pierre calcaire blonde aux assises irrégulières tachées de lichens, à l'étage de colombages de chêne gris fendus et de torchis écaillé, sous un toit de tuiles moussues ; dans son long flanc tourné vers la cour, une grande porte charretière à deux vantaux de planches de chêne délavé, fermée, aux pentures de fer forgé rouillé ; ce flanc est effleuré d'une lumière rasante dorée qui fait saillir chaque pierre. Sur la droite, plus proche et plus haute, occupant le bord droit jusqu'aux deux tiers de l'image, la grange nord, massive, en pierre calcaire blonde et colombages, coiffée d'un épais toit de chaume gris et moussu ; son long flanc tourné vers la cour reste dans une ombre bleutée et froide, percé d'une grande porte de bois fermée barrée d'une poutre ; son pignon tourné vers l'est, au bord droit de l'image, est doré par le soleil levant. Au milieu de la cour, à mi-distance à gauche, entre la grange sud et l'enceinte, l'étable ouest, basse, en pierre blonde et torchis, toit de lauzes moussues, sa façade tournée vers l'est dorée, une porte basse de planches et une lucarne à foin fermées. À mi-distance à droite, l'étable nord, plus étroite, aux mêmes matières, sa façade dorée, une demi-porte de bois close. Au fond, au centre, barrant la cour de part en part, l'enceinte ouest du village : un mur de pierre calcaire basse, épais, aux pierres disjointes couvertes de lichens et de mousses, coiffé d'un chaperon de pierres plates où poussent des touffes d'herbe, sa face dorée par la lumière rasante ; au centre exact du mur, légèrement surélevée, l'étroite poterne en arc brisé, encadrée de pierres de taille plus claires et usées, avec sa porte de planches grises entrouverte qui laisse voir une bande d'herbe verte et lumineuse au-delà, bien visible, dégagée et sans personne devant. Au-delà du mur, une crête herbeuse en dôme doux, d'un vert tendre perlé de rosée, où monte en ligne droite un étroit sentier de terre clair qui part de la poterne ; au sommet de la crête, au centre, une haute croix de pierre ancienne, penchée et rongée de lichens, seule à côté d'un vieux chêne tordu aux premières feuilles tendres, tous deux dorés par le soleil levant contre le ciel. Une brume basse s'étire en écharpes au pied de la crête et le long du mur. Détails secondaires discrets : anneaux d'attache rouillés scellés aux murs des granges, une fourche et un râteau de bois appuyés contre une encoignure, des brins de foin pris dans les joints des portes, un pigeonnier creusé dans le pignon de la grange nord, des nids de boue d'hirondelles sous les avant-toits, des giroflées sauvages et des pariétaires dans les joints de l'enceinte, des gouttes de rosée suspendues au bord du chaume, une fine fumée de cheminée qui monte droit derrière les toits de gauche. Ciel clair, bleu pâle et froid au-dessus de la crête, se réchauffant vers le haut en une teinte légèrement rosée."
+  },
+  "objects": [
+    {
+      "id": "place-du-village",
+      "zone": {
+        "x0": 0.185,
+        "y0": 0.894,
+        "x1": 0.797,
+        "y1": 1
+      },
+      "paint": "le passage voûté en plein cintre de pierre calcaire noircie, sombre et profond, qui traverse le rez-de-chaussée d'une maison à colombages vers la place",
+      "detect": "the worn dark flagstones of the vaulted passage threshold at the bottom center of the image, in the foreground shadow",
+      "label": "Le passage voûté",
+      "actions": [
+        {
+          "label": "Repasser",
+          "exit": "place-du-village",
+          "text": "Sous tes pieds, les dalles noircies du passage voûté gardent le froid de la nuit ; dans ton dos, l'ombre de la voûte s'ouvre vers la place encore endormie, d'où ne monte qu'un écho de pas lointains."
+        }
+      ]
+    },
+    {
+      "id": "chemin-de-la-crete",
+      "zone": {
+        "x0": 0.462,
+        "y0": 0.423,
+        "x1": 0.531,
+        "y1": 0.539
+      },
+      "paint": "l'étroite poterne en arc brisé percée dans l'enceinte de pierre basse, au fond de la cour, avec sa porte de planches grises entrouverte sur l'herbe",
+      "detect": "the small pointed-arch stone gateway in the low wall at the back center of the yard, with a grey plank door ajar onto green grass",
+      "label": "La poterne",
+      "actions": [
+        {
+          "label": "Sortir",
+          "exit": "chemin-de-la-crete",
+          "text": "Au fond de la cour, la poterne découpe son arc de pierre blonde dans l'enceinte basse ; par la porte de planches entrouverte, tu aperçois l'herbe mouillée et le sentier qui grimpe vers la croix et le vieil arbre de la crête."
+        }
+      ]
+    }
+  ],
+  "characters": [],
+  "back": "place-du-village"
+}

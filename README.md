@@ -371,7 +371,8 @@ $ pnpm check-world
 ```
 | `packages/generator/src/generate-scene.ts` | The background, written, painted, validated, saved and listed for both apps |
 | `packages/generator/src/generate-world.ts` | A new game, step by step: its world and first scene, painted as generate-scene paints one, then its map, kept in its `world.json` |
-| `packages/generator/src/map.ts`, `generate-map.ts` | A game's map from its first scene: its plan, painted, its places found on it, saved |
+| `packages/generator/src/map.ts`, `generate-map.ts` | A game's map from its first scene: its plan, its layout, the map painted over it, saved |
+| `packages/generator/src/layout.ts`, `greybox.ts` | A game's layout, the world as simple shapes: what is computed from it and its checks; drawn as grey volumes from above and from each scene's viewpoint |
 | `packages/generator/src/link-world.ts` | A game linked from its plan: each exit's threshold found in its scene, made an object, and the game's links |
 | `packages/generator/src/generate-night.ts` | Each scene's night, its background painted again, listed for both apps |
 | `packages/generator/src/masks.ts` | The masks of a scene's animations, made from the zones drawn in the studio |
@@ -429,9 +430,10 @@ pnpm generate-night tristram6           # 6. each scene's night, for the ring me
 
 3. **The map** (see A game's map): asked once the first scene is validated
    (`o`). Claude draws it from that painting, with the game's other scenes as
-   places on it and its exits; validate the plan, then the map painted, its
-   places marked on it. Declined (`n`), `pnpm generate-map tristram6` draws it
-   later.
+   places on it and its exits; validate the plan, then the **layout**, the
+   world as grey volumes (see A game's layout), then the map painted over it,
+   its places marked on it. Declined (`n`), `pnpm generate-map tristram6` draws
+   it later.
 
 4. **The next scenes**, from the map: each one once the player can go there,
    an exit of a painted scene leading to it. In the studio, the game's page
@@ -440,7 +442,7 @@ pnpm generate-night tristram6           # 6. each scene's night, for the ring me
    with the plan's id, orientation and brief (`world.json`'s
    `generation.scenes`). Each one is written as a place of the world: its
    viewpoint, its landmarks, its exits' thresholds, where it is on the map, and
-   its neighbours already painted.
+   its neighbours already painted; and painted over its view of the layout.
 
 5. **The exits** (`pnpm link-world`, see Linking a game). Each exit's threshold
    is found in its scene and its box drawn on the render, with the share of it
@@ -543,7 +545,7 @@ Writing the map from the first scene…
 
 The game's `world.json` keeps how it was generated in `"generation"`: the
 command, the date, the models, the changes asked to the world, the world, the
-map (see A game's map), and for each scene its plan (its viewpoint, its
+layout (see A game's layout), the map (see A game's map), and for each scene its plan (its viewpoint, its
 landmarks, its exits, its back), then, once painted and validated, its title,
 intro, style, light and background, with the changes asked to it, written by
 `pnpm generate-scene` for the scenes painted after, so that their neighbours
@@ -580,16 +582,73 @@ cells, every scene is reached from the first, every landmark is the world's) and
 sent back to Claude until it is. Then `v` validate, `m` describe a change, `q`
 quit.
 
-Gemini then paints the map, square, with the first scene's image as its
-reference for the technique and the palette, and Claude finds each place on
-it: the render marks them, the first one filled. `v` validate, `r` paint again,
-`m` describe a change (the plan is written again, then validated), `q` quit.
+The plan validated, Claude writes the game's **layout** (see A game's layout),
+validated in its turn.
+
+Gemini then paints the map, square, over the layout seen from above, with the
+first scene's image as its reference for the technique and the palette. Each
+place is where the layout has its scene seen from: the render marks them, the
+first one filled. `v` validate, `r` paint again, `m` describe a change (the
+plan is written again, then validated, and the layout brought up to it), `q`
+quit.
 
 What is validated is saved at once: `carte.webp` in the game's folder (the map
 of the ring menu, listed for both apps), its original in `sources/carte.jpg`,
-and in `world.json`'s `generation` the map (`map`: its prompt, its changes, and
-its places, each with its name, where it is, and `x`, `y` as fractions of the
-image) and the scenes of the plan.
+and in `world.json`'s `generation` the layout (`layout`), the map (`map`: its
+prompt, its changes, and its places, each with its name, where it is, and `x`,
+`y` as fractions of the image) and the scenes of the plan, each but the first
+with the landmarks its view of the layout shows.
+
+### A game's layout
+
+A simple 3D layout, not a finished world: once the plan is validated, the
+world is described as simple shapes, and that description is the one source
+everything after is generated from. It is data (`world.json`'s
+`generation.layout`, see `Layout` in `packages/engine/src/worlds/types.ts`),
+in metres, x to the east and y to the north from the south-west corner of the
+square the map shows, angles in degrees from the north, clockwise:
+
+| In `layout` | What it is |
+| --- | --- |
+| `side` | The side of the square the map shows, framed on the scenes; a far landmark may stand outside it |
+| `ground` | The relief, added to a flat ground: `hill` (a hollow with a negative height) and `plateau` (`at`, `radius`, `height`), `slope` (`from`, `to`, `height`; a cliff is a short one) |
+| `buildings` | Boxes on the ground: `id`, `name`, `at`, `width`, `depth`, `height`, `turn`; a wall or a bridge is a long narrow one |
+| `landmarks` | The world's landmarks, by their id, each one or several shapes (`box`, `cylinder`, `cone`), `base` metres above the ground for a spire on a nave |
+| `roads`, `water` | Lines of `points` with a `width`; a lake is a short, wide one |
+| `sun`, `moon` | Where each is, `azimuth` and `elevation`: the sun at the game's hour (negative by night), the moon at night |
+| `views` | By scene, where the player stands (`at`, `up` above the ground on a wall or a bridge) and looks (`heading`); `inside`, the building a scene is the inside of |
+
+Claude writes it (`layoutWriter` in `write-game.ts`) from the world, the plan
+and the first scene's painting, which its view must match. It is checked
+(`layoutProblems` in `layout.ts`): every scene has its view, every landmark of
+the world its shape, nobody stands in a wall; then what is only odd (a scene
+far from any road, a building on a road, an exit on the left of the image
+leading to a place on the right, a view shut by a wall, scenes bunched in a
+corner of the map, a landmark the first scene shows and its view does not),
+sent back to Claude twice, then left to its author, marked `⚠`.
+
+It is shown as it is, grey volumes (`greybox.ts`, drawn in the generator, no
+3D engine): from above, north up, with every id, each scene's view and its
+field, the sun, the moon and the scale, and beside it each scene's view at eye
+level. `v` validate, `m` describe a change (« recule l'abbaye de 50 m vers le
+nord »), `q` quit.
+
+From then on:
+
+- **The map** is painted over the layout seen from above, and its places are
+  the views' points: computed, not found on the painting.
+- **Each scene** (`pnpm generate-scene`) is painted over its view of the
+  layout, Gemini's reference. Claude writes its decor seeing that view, and
+  told what is computed from it: what is in the image and where (counted in the
+  drawing itself), which landmarks are hidden, whether the ground rises, where
+  each exit leads, and the side the light comes from. The landmarks seen kept
+  in its plan are those. An inside has no view: only where it is, and its
+  light.
+- **Each night** (`pnpm generate-night`) is told where the layout has the moon
+  for that scene.
+
+A game without a layout (made before it, or by hand) is generated as before,
+from its plan's words.
 
 ### Linking a game
 

@@ -4,9 +4,11 @@
 // with its own brief for write-scene.ts. Then, once that scene is painted, its
 // map (mapWriter), from the painting itself: the map's prompt for Gemini, and
 // every scene of the game as a place on it, the first one included, each with
-// its landmarks and its exits. Each one is changed as the author asks.
+// its landmarks and its exits. Last, once that plan is validated, its layout
+// (layoutWriter): the world as simple shapes, what everything after is
+// generated from (see layout.ts). Each one is changed as the author asks.
 
-import type { ArtDirection, World } from "@esquisse/engine";
+import type { ArtDirection, Layout, World } from "@esquisse/engine";
 import { z } from "zod";
 import { DEFAULT_ART } from "./art.ts";
 import { ID } from "./registry.ts";
@@ -48,6 +50,59 @@ const place = firstScene.extend({
 });
 
 const map = z.object({ prompt: z.string(), scenes: z.array(place) });
+
+const point = z.object({ x: z.number(), y: z.number() });
+const body = z.object({ azimuth: z.number(), elevation: z.number() });
+const box = {
+  at: point,
+  width: z.number(),
+  depth: z.number(),
+  height: z.number(),
+  turn: z.number(),
+};
+const path = z.object({
+  id: z.string(),
+  name: z.string(),
+  width: z.number(),
+  points: z.array(point),
+});
+
+const layout = z.object({
+  side: z.number(),
+  ground: z.array(
+    z.union([
+      z.object({
+        kind: z.enum(["hill", "plateau"]),
+        at: point,
+        radius: z.number(),
+        height: z.number(),
+      }),
+      z.object({ kind: z.enum(["slope"]), from: point, to: point, height: z.number() }),
+    ]),
+  ),
+  buildings: z.array(z.object({ id: z.string(), name: z.string(), ...box })),
+  landmarks: z.array(
+    z.object({
+      id: z.string(),
+      shape: z.enum(["box", "cylinder", "cone"]),
+      ...box,
+      base: z.number(),
+    }),
+  ),
+  roads: z.array(path),
+  water: z.array(path),
+  sun: body,
+  moon: body,
+  views: z.array(
+    z.object({
+      scene: z.string(),
+      at: point,
+      heading: z.number(),
+      up: z.number(),
+      inside: z.string().nullable(),
+    }),
+  ),
+});
 
 export type Start = z.infer<typeof start>;
 export type MapPlan = z.infer<typeof map>;
@@ -142,6 +197,41 @@ ${space}
 
 Si l'auteur demande une modification, tu renvoies la carte entière, modifiée. Tout est en français, sauf si la demande du jeu dit une autre langue.`;
 
+// The world as simple shapes, once the plan is validated.
+const layoutSystem = `${intro} Le monde du jeu, sa première scène, peinte, et le plan de sa carte, avec toutes ses scènes, sont validés : tu décris maintenant ce monde en volumes simples. C'est un plan en 3D sommaire, pas un monde fini : le sol et ses pentes, les bâtiments comme des boîtes, les repères, les routes, l'eau, et où sont le soleil et la lune.
+
+Ce plan en volumes devient la seule référence du jeu. Tout ce qui est généré ensuite en est tiré : la carte est peinte par-dessus sa vue de dessus, chaque scène par-dessus sa vue depuis son point de vue, et la place des lieux sur la carte, celle des repères dans chaque image et le côté d'où vient la lumière en sont calculés. Ce qui n'y est pas à sa place ne le sera nulle part.
+
+## Le repère
+
+Tout est en mètres, dans un carré de côté side dont l'origine est le coin sud-ouest : x va vers l'est, y vers le nord. Les angles sont en degrés depuis le nord, dans le sens des aiguilles d'une montre : 0 le nord, 90 l'est, 180 le sud, 270 l'ouest. Les hauteurs sont en mètres au-dessus d'un sol plat, à 0.
+
+## Ce que tu écris
+
+- side : le côté du carré que la carte montre, cadré sur les scènes : elles s'y étendent sur la moitié de son côté au moins, sans toucher ses bords (six lieux d'un village : 200 à 500 ; ceux d'une vallée : 1000 à 3000). Un repère lointain, vu des scènes mais hors de la carte, peut être hors du carré, avec des coordonnées négatives ou plus grandes que side.
+- ground : le relief, des formes qui s'ajoutent au sol plat :
+  - kind hill : une colline ronde, avec at (son sommet), radius et height ; une height négative creuse une cuvette.
+  - kind plateau : une butte au sommet plat, avec at, radius et height.
+  - kind slope : une pente, avec from (son pied), to (son haut) et height : le sol monte de height de from à to, sur toute la largeur du monde, et reste plat avant et après. Une falaise est une pente courte et haute ; une rue qui monte, une pente longue.
+- buildings : les bâtiments, chacun une boîte posée sur le sol : id (minuscules, chiffres et tirets, différent des autres), name (son nom en quelques mots, avec son article : « l'auberge », « la rangée de maisons ouest »), at (son centre), width (sa largeur, d'est en ouest quand turn est 0), depth (sa profondeur, du sud au nord), height, et turn (de combien il est tourné, dans le sens des aiguilles d'une montre). Un mur, une palissade, un pont sont des boîtes longues et étroites ; une rangée de maisons mitoyennes, une seule boîte longue.
+- landmarks : les repères du monde, chacun avec l'id qu'il a dans le monde, fait d'un ou de plusieurs volumes (une entrée par volume, avec le même id) : shape (box, cylinder ou cone, inscrit dans sa boîte), at, width, depth, height, turn, et base, la hauteur de sa base au-dessus du sol : 0 pour ce qui est posé, la hauteur de ce qui le porte pour une flèche sur une nef ou un toit sur une tour.
+- roads : les routes, rues, chemins et sentiers : id, name, width, et points, la ligne qu'ils suivent, d'au moins deux points.
+- water : l'eau, écrite comme une route : une rivière suit ses points ; un lac, une mare, un bras de mer est une ligne courte et très large.
+- sun : où est le soleil à l'heure du jeu, la même dans toutes les scènes : azimuth, le côté du monde où il est, et elevation, sa hauteur au-dessus de l'horizon (5 au couchant, 60 à midi, négative s'il fait nuit).
+- moon : où est la lune la nuit, avec azimuth et elevation : elle éclaire les nuits des scènes, et le jeu lui-même s'il se passe de nuit.
+- views : pour chaque scène du plan, d'où elle est vue : scene (son id), at (où se tient le joueur), heading (vers où il regarde), up (la hauteur de ses pieds au-dessus du sol : 0 le plus souvent, ou la hauteur du rempart, du pont, de la tour ou du toit sur lequel il se tient, at étant alors sur ce volume), et inside : null dehors, ou, pour un intérieur, l'id du bâtiment ou du repère dans lequel est le joueur, at étant alors sous ce volume. Devant le joueur, le regard est dégagé : aucun volume à moins de quelques mètres ne bouche la vue.
+
+## Ce qu'il respecte
+
+- La première scène, peinte, est dans l'image jointe : vu depuis sa vue, le plan en volumes montre ce qu'elle montre. Les volumes qui la bordent, sa rue ou son chemin, sa pente, ses seuils, chaque repère qu'on y voit, à la place et à la taille qu'il a dans l'image, et la lumière qui vient du même côté. Une scène en paysage voit 75° de large, une scène en portrait 47° : ce qui est au bord gauche d'un paysage est à 37° à gauche du regard.
+- Le plan validé : chaque lieu est là où la carte le dit (where), chaque point de vue regarde vers où il le dit (viewpoint), chaque repère est là où le monde le dit.
+- Les sorties : une sortie d'une scène mène à une scène voisine, qui est du côté où cette sortie est dans l'image (à gauche du regard pour une sortie à gauche, devant pour une sortie au centre), sauf la sortie de retour (back), derrière le joueur ou sur le côté. Deux scènes voisines sont à 15 à 200 m l'une de l'autre, jamais au même endroit. Le seuil d'une sortie existe en volumes : une porte est dans un bâtiment qui est là, un pont est une boîte, un chemin est une route.
+- L'échelle humaine : une maison fait 6 à 10 m de haut, une rue 4 à 8 m de large, une tour 20 à 40 m, une cathédrale 40 à 80 m ; le joueur regarde à 1,70 m du sol.
+- Rien n'est bâti sur une route ni dans l'eau, sauf ce qui l'enjambe ou la barre : un pont, un portail, un mur. Dehors, le joueur se tient à l'air libre, sur une route ou à côté d'elle : une route ou un chemin mène à chaque lieu. Les bâtiments et les lieux sont dans le carré, les lieux à plus d'un dixième de son côté des bords.
+- Il reste simple : ce qui structure le lieu et ce qui se voit des scènes, pas le détail. Dix à quarante bâtiments suffisent le plus souvent.
+
+Si l'auteur demande une modification, tu renvoies le plan en volumes entier, modifié.`;
+
 // What is wrong with a plan, if anything: an id that cannot be a folder, two
 // scenes with the same one, no scene; an exit that leads nowhere, or with no
 // way back; a back button that takes no exit; a landmark not in the world; a
@@ -208,6 +298,65 @@ export const worldWriter = (
   return {
     write: (brief: string) => ask(`Écris le monde du jeu et sa première scène : ${brief}`),
     revise: (change: string) => ask(`Modifie-les ainsi : ${change}`),
+  };
+};
+
+// What Claude writes of a layout, as the game keeps it.
+const asLayout = ({ views, ...rest }: z.infer<typeof layout>): Layout => ({
+  ...rest,
+  views: Object.fromEntries(
+    views.map(({ scene, at, heading, up, inside }) => [
+      scene,
+      { at, heading, ...(up > 0 ? { up } : {}), ...(inside !== null ? { inside } : {}) },
+    ]),
+  ),
+});
+
+const planWords = (plan: MapPlan) =>
+  `La carte, telle qu'elle est demandée au modèle d'image : ${plan.prompt}
+
+Ses scènes : ${JSON.stringify(plan.scenes)}`;
+
+// The game a layout is written for: its world, its plan as validated, and its
+// first scene's image (a JPEG, in base64).
+export type LayoutInput = {
+  brief: string;
+  title: string;
+  world: World;
+  plan: MapPlan;
+  image: string;
+};
+
+export const layoutWriter = (apiKey: string, model = TEXT_MODEL) => {
+  const ask = conversation(layout, apiKey, layoutSystem, model, true);
+  return {
+    write: async ({ brief, title, world, plan, image }: LayoutInput) =>
+      asLayout(
+        await ask([
+          { type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } },
+          {
+            type: "text",
+            text: `Écris le plan en volumes du jeu « ${title} », demandé ainsi : ${brief}
+
+Son monde : ${world.setting}
+Ses repères :
+${world.landmarks.map((l) => `- ${l.id} : ${l.description} (${l.where})`).join("\n")}
+
+${planWords(plan)}
+
+Sa première scène, « ${plan.scenes[0]?.id} », est peinte dans l'image jointe.`,
+          },
+        ]),
+      ),
+    revise: async (change: string) =>
+      asLayout(await ask(`Modifie le plan en volumes ainsi : ${change}`)),
+    // The plan changed after the layout was written.
+    follow: async (plan: MapPlan) =>
+      asLayout(
+        await ask(
+          `Le plan de la carte a été modifié par l'auteur. Mets le plan en volumes à jour pour qu'il le suive, sans rien changer d'autre.\n\n${planWords(plan)}`,
+        ),
+      ),
   };
 };
 

@@ -7,8 +7,8 @@
 //
 // Each night is the scene's background painted again: Claude writes, from the
 // game's world and the scene, its night light and what the night changes (the
-// moon, on the same side of the world in every scene, the lanterns and windows
-// lit); Gemini repaints the day's original with it, the same framing, each
+// moon, on the same side of the world in every scene, where the game's layout
+// has it if it has one, the lanterns and windows lit); Gemini repaints the day's original with it, the same framing, each
 // thing in its place, for the boxes of the objects to stay right. One
 // conversation for the whole game, for its nights to agree. The render shows
 // the night with the objects' boxes; the author validates it, has it painted
@@ -27,6 +27,7 @@ import sharp from "sharp";
 import { z } from "zod";
 import { apiKey } from "./env.ts";
 import { generateImage } from "./gemini.ts";
+import { lightWords } from "./layout.ts";
 import { IMAGE_MODEL, render, show } from "./paint.ts";
 import { format, gameDir, ID, sceneDir, writeRegistries } from "./registry.ts";
 import { appSize, json, session } from "./session.ts";
@@ -94,8 +95,15 @@ Tout est en français.`;
 const writer = conversation(night, anthropicKey, system);
 const ask = (scene: Scene, id: string) => {
   const plan = gameJson.generation?.scenes.find((s) => s.id === id);
+  // Where the moon is for this scene, from the game's layout if it has one.
+  const layout = gameJson.generation?.layout;
+  const view = layout?.views[id];
+  const moon =
+    layout !== undefined && view !== undefined
+      ? `\nD'après le plan en volumes du monde, qui l'emporte : ${lightWords(view, layout.moon, "la lune")}${view.inside !== undefined ? " La scène est un intérieur : cette lumière n'y entre que par ses ouvertures." : ""}`
+      : "";
   return writer(
-    `Écris la nuit de la scène « ${scene.title} » (${id}).${plan?.viewpoint ? `\nSon point de vue : ${plan.viewpoint}` : ""}\nSon décor de jour : ${scene.background.prompt}\nSa lumière de jour : ${scene.light}`,
+    `Écris la nuit de la scène « ${scene.title} » (${id}).${plan?.viewpoint ? `\nSon point de vue : ${plan.viewpoint}` : ""}${moon}\nSon décor de jour : ${scene.background.prompt}\nSa lumière de jour : ${scene.light}`,
   );
 };
 

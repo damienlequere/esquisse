@@ -84,6 +84,9 @@ type Paint = {
   writer: ReturnType<typeof baseWriter>;
   // false: the scene has no opening (see Scene).
   opening?: boolean;
+  // The scene's view of its game's layout (see greybox.ts), a JPEG: what it
+  // is painted over.
+  layout?: Buffer;
 };
 
 // The background written from the brief, painted, and shown, until the author
@@ -98,6 +101,7 @@ export const paintScene = async ({
   brief,
   writer,
   opening,
+  layout,
 }: Paint) => {
   let base = await writer.write(brief);
   const changes: string[] = [];
@@ -116,8 +120,8 @@ export const paintScene = async ({
       characters: [],
     };
     console.log(`\n${scene.title}\n${scene.intro}\n\nDécor : ${scene.background.prompt}\n`);
-    console.log("Painting the background…");
-    const background = await paintBackground(geminiKey, scene);
+    console.log(`Painting the background${layout !== undefined ? " over the layout" : ""}…`);
+    const background = await paintBackground(geminiKey, scene, layout);
     const data: SceneData = { scene, objects: {}, aspects: {} };
     show(`${game}-${id}`, await render(data, background, {}));
     const answer = await session.choose("Le fond :", {

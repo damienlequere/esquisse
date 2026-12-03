@@ -25,8 +25,12 @@
 // scene of its plan (drawn on its map, see map.ts) is written as a place of its
 // world: its viewpoint, its landmarks, its exits' thresholds, where it is on
 // the map, and its neighbors already painted, by the game's model; once
-// validated, what was painted is kept in its plan, for the scenes after it. A
-// scene painted again keeps whether it has an opening, from its scene.json, or
+// validated, what was painted is kept in its plan, for the scenes after it. In
+// a game with its layout (see layout.ts), the scene is painted over its view
+// of it, grey volumes seen from its viewpoint (see greybox.ts): Claude writes
+// its decor from that view and from what is computed of it (what is seen and
+// where, the light's side, where each exit leads), and Gemini paints over it.
+// A scene painted again keeps whether it has an opening, from its scene.json, or
 // from the game's plan for a scene not made yet.
 //
 // What is validated is saved at once: the scene and the converted background in
@@ -40,6 +44,7 @@ import { join } from "node:path";
 import type { Game, Scene } from "@esquisse/engine";
 import { keptArt } from "./art.ts";
 import { apiKey } from "./env.ts";
+import { seenLandmarks, viewOf, viewWords } from "./greybox.ts";
 import { artOption } from "./options.ts";
 import { format, gameDir, ID, sceneDir } from "./registry.ts";
 import { json, paintScene, session } from "./session.ts";
@@ -98,6 +103,16 @@ const neighbors = onMap
     )
   : [];
 const where = generation?.map?.places[id]?.where;
+// Its view of the game's layout, in the orientation it is painted in: what is
+// seen from it, and its image, none for an inside.
+const layout = onMap ? generation.layout : undefined;
+const view = layout === undefined ? undefined : await viewOf(layout, id, orientation);
+const viewed = layout === undefined ? undefined : viewWords(layout, id, view?.seen, plan?.exits);
+// The landmarks seen are the layout's, whatever the plan said.
+const placed =
+  plan !== undefined && view !== undefined
+    ? { ...plan, landmarks: seenLandmarks(view.seen) }
+    : plan;
 const context =
   gameJson?.brief !== undefined && styles.size === 1 && style !== undefined
     ? {
@@ -106,9 +121,17 @@ const context =
         ...(onMap
           ? {
               world: generation.world,
-              scene: plan,
+              scene: placed,
               neighbors,
               ...(where !== undefined ? { where } : {}),
+              ...(viewed !== undefined
+                ? {
+                    layout: {
+                      words: viewed,
+                      ...(view !== undefined ? { image: view.image.toString("base64") } : {}),
+                    },
+                  }
+                : {}),
             }
           : {}),
       }
@@ -146,6 +169,12 @@ if (context?.world !== undefined)
   console.log(
     `On its map${where !== undefined ? `, ${where}` : ""}${neighbors.length > 0 ? `, next to ${neighbors.map((n) => n.id).join(", ")}` : ""}`,
   );
+if (context?.layout !== undefined)
+  console.log(
+    view !== undefined
+      ? "Painted over its view of the game's layout"
+      : "An inside: placed in the game's layout, painted without a view of it",
+  );
 if (opening === false) console.log(`"${id}" has no opening`);
 if (artDirection !== undefined)
   console.log(
@@ -163,6 +192,7 @@ const painted = await paintScene({
   brief,
   writer,
   opening,
+  ...(context?.layout !== undefined && view !== undefined ? { layout: view.image } : {}),
 });
 if (painted === undefined) process.exit(0);
 author.close();
@@ -175,6 +205,9 @@ if (plan !== undefined && existsSync(GAME)) {
       ? s
       : {
           ...s,
+          ...(context?.layout !== undefined && view !== undefined
+            ? { landmarks: seenLandmarks(view.seen) }
+            : {}),
           ...(painted.changes.length > 0 ? { changes: painted.changes } : {}),
           title: painted.scene.title,
           intro: painted.scene.intro,

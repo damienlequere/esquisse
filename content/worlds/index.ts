@@ -11,17 +11,16 @@ import newWorld2SceneRuelleRougeAspects from "./new-world2/scenes/ruelle-rouge/c
 import newWorld2SceneRuelleRougeObjects from "./new-world2/scenes/ruelle-rouge/objects.json";
 import newWorld2SceneRuelleRougeScene from "./new-world2/scenes/ruelle-rouge/scene.json";
 import newWorld2Game from "./new-world2/world.json";
-import newWorld3SceneCampDesVeilleursAspects from "./new-world3/scenes/camp-des-veilleurs/characters.json";
-import newWorld3SceneCampDesVeilleursObjects from "./new-world3/scenes/camp-des-veilleurs/objects.json";
-import newWorld3SceneCampDesVeilleursScene from "./new-world3/scenes/camp-des-veilleurs/scene.json";
-import newWorld3Game from "./new-world3/world.json";
-import theVillageSceneEgliseAspects from "./the-village/scenes/eglise/characters.json";
-import theVillageSceneEgliseObjects from "./the-village/scenes/eglise/objects.json";
-import theVillageSceneEgliseScene from "./the-village/scenes/eglise/scene.json";
-import theVillageScenePlaceDuVillageAspects from "./the-village/scenes/place-du-village/characters.json";
-import theVillageScenePlaceDuVillageObjects from "./the-village/scenes/place-du-village/objects.json";
-import theVillageScenePlaceDuVillageScene from "./the-village/scenes/place-du-village/scene.json";
-import theVillageGame from "./the-village/world.json";
+import villageSceneCheminDeLaCreteAspects from "./village/scenes/chemin-de-la-crete/characters.json";
+import villageSceneCheminDeLaCreteObjects from "./village/scenes/chemin-de-la-crete/objects.json";
+import villageSceneCheminDeLaCreteScene from "./village/scenes/chemin-de-la-crete/scene.json";
+import villageSceneCourDesGrangesAspects from "./village/scenes/cour-des-granges/characters.json";
+import villageSceneCourDesGrangesObjects from "./village/scenes/cour-des-granges/objects.json";
+import villageSceneCourDesGrangesScene from "./village/scenes/cour-des-granges/scene.json";
+import villageScenePlaceDuVillageAspects from "./village/scenes/place-du-village/characters.json";
+import villageScenePlaceDuVillageObjects from "./village/scenes/place-du-village/objects.json";
+import villageScenePlaceDuVillageScene from "./village/scenes/place-du-village/scene.json";
+import villageGame from "./village/world.json";
 
 // The games, by id: each one with all its scenes, by id, and its items.
 export const games = {
@@ -46,29 +45,23 @@ export const games = {
     },
     items: {},
   },
-  "new-world3": {
-    game: newWorld3Game,
+  village: {
+    game: villageGame,
     scenes: {
-      "camp-des-veilleurs": {
-        scene: newWorld3SceneCampDesVeilleursScene,
-        objects: newWorld3SceneCampDesVeilleursObjects,
-        aspects: newWorld3SceneCampDesVeilleursAspects,
+      "chemin-de-la-crete": {
+        scene: villageSceneCheminDeLaCreteScene,
+        objects: villageSceneCheminDeLaCreteObjects,
+        aspects: villageSceneCheminDeLaCreteAspects,
       },
-    },
-    items: {},
-  },
-  "the-village": {
-    game: theVillageGame,
-    scenes: {
-      eglise: {
-        scene: theVillageSceneEgliseScene,
-        objects: theVillageSceneEgliseObjects,
-        aspects: theVillageSceneEgliseAspects,
+      "cour-des-granges": {
+        scene: villageSceneCourDesGrangesScene,
+        objects: villageSceneCourDesGrangesObjects,
+        aspects: villageSceneCourDesGrangesAspects,
       },
       "place-du-village": {
-        scene: theVillageScenePlaceDuVillageScene,
-        objects: theVillageScenePlaceDuVillageObjects,
-        aspects: theVillageScenePlaceDuVillageAspects,
+        scene: villageScenePlaceDuVillageScene,
+        objects: villageScenePlaceDuVillageObjects,
+        aspects: villageScenePlaceDuVillageAspects,
       },
     },
     items: {},

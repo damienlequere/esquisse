@@ -1,0 +1,1074 @@
+{
+  "brief": "un petit village médiéval au petit matin",
+  "title": "Le Village de Brumeval",
+  "start": "place-du-village",
+  "links": {
+    "place-du-village": {
+      "cour-des-granges": "cour-des-granges"
+    },
+    "cour-des-granges": {
+      "place-du-village": "place-du-village",
+      "chemin-de-la-crete": "chemin-de-la-crete"
+    },
+    "chemin-de-la-crete": {
+      "cour-des-granges": "cour-des-granges"
+    }
+  },
+  "generation": {
+    "command": "generate-world",
+    "date": "2026-12-03",
+    "textModel": "claude-opus-5-5",
+    "imageModel": "gemini-nano-banana-2.1",
+    "world": {
+      "setting": "Brumeval, petit village fortifié de la France du XIIIe siècle, au début du printemps, juste à l'aube. Le ciel est clair, encore bleu pâle à l'ouest ; le soleil se lève à l'est derrière des collines boisées et sa lumière rasante dore les façades tournées vers lui, tandis qu'une brume basse monte de la rivière qui longe le village au sud. Une enceinte de pierre basse entoure les maisons ; on y entre au sud par une porte fortifiée, au bout d'un pont de pierre sur la rivière. De cette porte, une rue pavée monte vers le nord jusqu'à la place centrale, avec son puits ; au nord de la place se dresse l'église, et au-delà, hors les murs, une colline rocheuse porte le donjon du seigneur. À l'est, une ruelle descend vers le moulin et les jardins ; à l'ouest, des passages couverts mènent aux granges et aux étables, et plus loin une crête herbeuse ferme l'horizon. Les maisons partagent la même pierre calcaire blonde, les colombages de chêne, le torchis, les toits de lauzes et de tuiles moussues, les volets de bois délavé et les pavés usés.",
+      "landmarks": [
+        {
+          "id": "clocher-saint-martin",
+          "description": "Le clocher carré de l'église Saint-Martin, en pierre calcaire blonde, percé de baies géminées, coiffé d'une flèche d'ardoise grise surmontée d'un coq de fer rouillé, le plus haut édifice du village.",
+          "where": "au nord de la place centrale, au cœur du village"
+        },
+        {
+          "id": "donjon-du-seigneur",
+          "description": "Un donjon roman massif de pierre grise, carré et crénelé, aux rares fenêtres étroites, posé sur une colline rocheuse et entouré d'un reste de muraille, souvent dans la brume.",
+          "where": "au nord, hors les murs, au sommet de la colline rocheuse qui domine le village"
+        },
+        {
+          "id": "croix-de-la-crete",
+          "description": "Une haute croix de pierre ancienne, penchée et rongée de lichens, seule sur une crête herbeuse à côté d'un vieux chêne tordu.",
+          "where": "à l'ouest, sur la crête qui ferme l'horizon au-delà des granges"
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "place-du-village",
+        "orientation": "landscape",
+        "opening": true,
+        "brief": "La place pavée de Brumeval, déserte et silencieuse au petit matin de printemps, avec son vieux puits de pierre au centre, encore dans l'ombre bleutée, tandis que le soleil levant à droite dore les façades à colombages et que la brume s'effiloche entre les maisons. Trois seuils bien visibles : au fond, le grand portail de bois cloûté de l'église en haut de quelques marches ; à droite, l'entrée d'une ruelle pavée qui descend vers l'est ; à gauche, un passage voûté sous une maison qui mène vers l'ouest.",
+        "viewpoint": "Au bord sud de la place centrale, en haut de la rue qui monte de la porte du village, dos à cette rue, face au nord.",
+        "landmarks": [
+          {
+            "id": "clocher-saint-martin",
+            "where": "au fond, au centre, dominant la façade de l'église et le haut de l'image"
+          },
+          {
+            "id": "donjon-du-seigneur",
+            "where": "au loin, à gauche du clocher, au-dessus des toits, sur sa colline dans la brume"
+          }
+        ],
+        "title": "La place du puits",
+        "intro": "Tu débouches sur la place pavée de Brumeval, déserte et silencieuse dans la fraîcheur de l'aube. La brume s'effiloche entre les maisons tandis que le soleil levant dore lentement les façades, et seul le clocher veille au-dessus des toits.",
+        "style": "Matte painting numérique de cinéma, réaliste et très détaillé, comme un décor peint pour un film historique. Les proportions, l'anatomie et la perspective sont justes, les visages naturels et sobres. Les matières sont rendues avec précision et usure : pierre calcaire érodée et couverte de lichens, colombages de chêne gris et fendus, torchis écaillé, toits de lauzes et de tuiles moussues, pavés luisants d'humidité, fer forgé rouillé, bois patiné par les mains et les années. Palette du petit matin : bleus froids et gris perle dans les ombres, ors pâles, roses et ambres là où touche la lumière rasante du soleil levant. Lumière crédible venue de sources précises, ombres longues qui en découlent, clair-obscur doux, brume basse et fumées de cheminées qui accrochent les rayons. Atmosphère calme, fraîche et silencieuse, sérieuse, chargée d'histoire, riche en détails secondaires discrets qui ne prennent jamais le pas sur l'essentiel. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+        "light": "Aube de printemps : soleil levant très bas à droite (à l'est), lumière rasante or pâle et ambre rosé venant de la droite, ombres longues et bleutées s'étirant vers la gauche ; ombre froide bleu-gris au centre de la place ; ciel clair bleu pâle, plus froid à gauche (ouest) ; brume basse qui diffuse et accroche les rayons.",
+        "background": "Vue de face, à hauteur d'homme, depuis le bord sud d'une petite place médiévale pavée d'un village fortifié de la France du XIIIe siècle, regard tourné vers le nord, au petit matin de printemps, entièrement vide de toute personne et de tout animal. La moitié inférieure de l'image est occupée par la place elle-même : un large sol dégagé de vieux pavés de calcaire blond et gris, arrondis et usés, luisants d'humidité et de rosée, avec des joints de terre et de mousse, une légère rigole centrale, quelques flaques qui reflètent le ciel pâle ; la partie centrale de la place reste plongée dans une ombre bleutée et froide, tandis que des bandes de lumière dorée rasante entrent depuis la droite et étirent de longues ombres vers la gauche ; le centre de la place est vide et dégagé. Au fond, au centre, la façade sud de l'église Saint-Martin en pierre calcaire blonde érodée et tachée de lichens, avec en haut de cinq ou six larges marches de pierre usées et creusées au milieu, un grand portail en arc roman, aux voussures sculptées sobres et rongées, fermé par deux lourds vantaux de chêne gris sombre cloutés de fer forgé rouillé, aux pentures en volutes, bien visible et dégagé, sans personne devant. Au-dessus de la façade, dominant le centre et le haut de l'image, le clocher carré de l'église en pierre calcaire blonde, percé de baies géminées, coiffé d'une haute flèche d'ardoise grise surmontée d'un coq de fer rouillé, le plus haut édifice du village, son flanc droit doré par le soleil levant. Au loin, à gauche du clocher, au-dessus des toits, sur une colline rocheuse à demi noyée dans la brume, un donjon roman massif de pierre grise, carré et crénelé, aux rares fenêtres étroites, entouré d'un reste de muraille, découpé en gris-bleu contre le ciel pâle. À gauche de la place, une rangée de maisons à colombages de chêne gris et fendu, au torchis écaillé, à étage en encorbellement, aux toits de tuiles moussues et de lauzes, aux volets de bois délavé encore clos ; leurs façades tournées vers l'est sont dorées par la lumière rasante ; au rez-de-chaussée de l'une d'elles, bien en retrait du bord gauche de l'image, un passage voûté en plein cintre de pierre calcaire noircie, sombre et profond, qui traverse la maison et laisse deviner au bout un peu de lumière froide et la brume, menant vers l'ouest, dégagé et bien lisible. À droite de la place, des maisons à colombages plus hautes, en contre-jour, leurs façades dans une ombre bleutée tandis que leurs arêtes et leurs toits sont nimbés d'or ; entre deux d'entre elles, bien en retrait du bord droit de l'image, l'entrée d'une ruelle pavée étroite qui descend en pente vers l'est, inondée de lumière dorée du soleil levant et de brume lumineuse, ses pavés humides scintillants, dégagée et bien lisible. Détails secondaires discrets : fumées fines de cheminées qui montent droit et accrochent les rayons, une enseigne de fer forgé vide de toute inscription, des anneaux d'attache rouillés scellés aux murs, une niche murale avec une petite statue de pierre usée, des traces de suie au-dessus d'une porte, des lierres et des giroflées sauvages dans les joints des murs, des gouttes de rosée aux bords des toits, quelques hirondelles absentes et nids de boue sous les avant-toits, une brume basse qui s'effiloche en écharpes entre les maisons. Ciel clair, bleu pâle et froid à gauche, se réchauffant en rose et or pâle à droite.",
+        "exits": [
+          {
+            "id": "eglise-saint-martin",
+            "label": "Entrer",
+            "to": "eglise-saint-martin",
+            "threshold": "le grand portail roman de l'église Saint-Martin, en haut de cinq ou six larges marches de pierre usées, aux voussures sculptées rongées, fermé par deux lourds vantaux de chêne gris sombre cloutés de fer forgé rouillé aux pentures en volutes",
+            "zone": {
+              "x": "center",
+              "y": "middle"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "cour-des-granges",
+            "label": "Passer",
+            "to": "cour-des-granges",
+            "threshold": "le passage voûté en plein cintre de pierre calcaire noircie, sombre et profond, qui traverse le rez-de-chaussée d'une maison à colombages et laisse voir au bout la brume et une lumière froide",
+            "zone": {
+              "x": "left",
+              "y": "middle"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "cour-du-moulin",
+            "label": "Descendre",
+            "to": "cour-du-moulin",
+            "threshold": "l'entrée de la ruelle pavée étroite entre deux hautes maisons à colombages, qui descend en pente vers l'est, inondée de lumière dorée et de brume, ses pavés humides scintillants",
+            "zone": {
+              "x": "right",
+              "y": "middle"
+            },
+            "oneWay": false
+          }
+        ]
+      },
+      {
+        "id": "eglise-saint-martin",
+        "orientation": "portrait",
+        "opening": false,
+        "brief": "La nef romane de l'église Saint-Martin de Brumeval au XIIIe siècle, à l'aube d'un matin de printemps, vide de tout fidèle : piliers massifs de calcaire blond, voûte en berceau, dalles usées, bancs de bois rares, chœur sombre au fond avec un autel de pierre et quelques cierges éteints, tandis que des rais de lumière dorée entrent à droite par d'étroites baies tournées vers l'est et traversent la poussière en suspension. Au premier plan en bas, l'envers du grand portail entrouvert sur la clarté pâle de la place.",
+        "viewpoint": "Juste à l'intérieur de l'église, à peine passé le grand portail, dos à lui, au bas de la nef, face au nord vers le chœur.",
+        "landmarks": [],
+        "exits": [
+          {
+            "id": "place-du-village",
+            "label": "Sortir",
+            "to": "place-du-village",
+            "threshold": "l'envers du grand portail roman, ses deux lourds vantaux de chêne gris sombre cloutés de fer forgé rouillé aux pentures en volutes, entrouverts sur les marches de pierre usées et la lumière pâle de la place",
+            "zone": {
+              "x": "center",
+              "y": "bottom"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "place-du-village"
+      },
+      {
+        "id": "cour-du-moulin",
+        "orientation": "landscape",
+        "opening": false,
+        "brief": "La cour du moulin à eau de Brumeval, au XIIIe siècle, au lever du soleil d'un matin de printemps, déserte : le moulin de pierre calcaire blonde et de colombages de chêne aux toits de tuiles moussues, sa grande roue de bois ruisselante immobile sur le bief, des sacs de grain et des meules de pierre posées contre le mur, et au-delà des jardins potagers en carrés et des haies, avec, au fond, les collines boisées derrière lesquelles le soleil se lève en plein contre-jour doré à travers la brume qui monte de l'eau.",
+        "viewpoint": "Au bas de la ruelle qui descend de la place, à son débouché dans la cour du moulin, dos à elle, face à l'est.",
+        "landmarks": [],
+        "exits": [
+          {
+            "id": "place-du-village",
+            "label": "Remonter",
+            "to": "place-du-village",
+            "threshold": "le bas de la ruelle pavée étroite entre deux hautes maisons à colombages, qui remonte en pente vers l'ouest et la place, ses pavés humides luisants",
+            "zone": {
+              "x": "center",
+              "y": "bottom"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "place-du-village"
+      },
+      {
+        "id": "cour-des-granges",
+        "orientation": "landscape",
+        "opening": false,
+        "brief": "La cour de terre battue des granges et des étables de Brumeval, au XIIIe siècle, à l'aube d'un matin de printemps, sans personne ni bête : granges de pierre blonde et de colombages aux grandes portes de bois fermées, toits de chaume et de tuiles moussues, meules de foin, charrette dételée, enclos de planches, flaques et rosée, leurs façades tournées vers l'est dorées par le soleil levant derrière le spectateur et les ombres étirées vers l'ouest. Au fond, l'enceinte de pierre basse percée d'une étroite poterne, et au-delà une crête herbeuse sous un ciel encore bleu pâle.",
+        "viewpoint": "Au débouché ouest du passage voûté qui vient de la place, dos à lui, face à l'ouest.",
+        "landmarks": [
+          {
+            "id": "croix-de-la-crete",
+            "where": "au fond, au centre, à mi-hauteur (à 148 m)"
+          }
+        ],
+        "exits": [
+          {
+            "id": "place-du-village",
+            "label": "Repasser",
+            "to": "place-du-village",
+            "threshold": "le passage voûté en plein cintre de pierre calcaire noircie, sombre et profond, qui traverse le rez-de-chaussée d'une maison à colombages vers la place",
+            "zone": {
+              "x": "center",
+              "y": "bottom"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "chemin-de-la-crete",
+            "label": "Sortir",
+            "to": "chemin-de-la-crete",
+            "threshold": "l'étroite poterne en arc brisé percée dans l'enceinte de pierre basse, au fond de la cour, avec sa porte de planches grises entrouverte sur l'herbe",
+            "zone": {
+              "x": "center",
+              "y": "middle"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "place-du-village",
+        "title": "La cour des granges",
+        "intro": "Tu sors de l'ombre du passage voûté et débouches dans la vaste cour de terre battue des granges, encore humide de rosée, où règne un silence de foin et de pierre froide. Le soleil levant, dans ton dos, dore les façades et étire ton ombre jusqu'à la poterne, au fond, ouverte sur la crête.",
+        "style": "Matte painting numérique de cinéma, réaliste et très détaillé, comme un décor peint pour un film historique. Les proportions, l'anatomie et la perspective sont justes, les visages naturels et sobres. Les matières sont rendues avec précision et usure : pierre calcaire érodée et couverte de lichens, colombages de chêne gris et fendus, torchis écaillé, toits de lauzes et de tuiles moussues, pavés luisants d'humidité, fer forgé rouillé, bois patiné par les mains et les années. Palette du petit matin : bleus froids et gris perle dans les ombres, ors pâles, roses et ambres là où touche la lumière rasante du soleil levant. Lumière crédible venue de sources précises, ombres longues qui en découlent, clair-obscur doux, brume basse et fumées de cheminées qui accrochent les rayons. Atmosphère calme, fraîche et silencieuse, sérieuse, chargée d'histoire, riche en détails secondaires discrets qui ne prennent jamais le pas sur l'essentiel. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+        "light": "Aube de printemps : soleil levant très bas à l'est, dans le dos du spectateur, lumière rasante or pâle et ambre rosé venant de face par-dessus l'épaule ; façades tournées vers l'est dorées, longues ombres bleutées qui partent vers le fond (l'ouest) ; flanc sud de la grange de droite dans une ombre froide bleu-gris, flanc nord de la grange de gauche effleuré de lumière rasante ; ciel clair bleu pâle et froid à l'ouest, devant ; brume basse qui diffuse et accroche les rayons.",
+        "background": "Vue de face, à hauteur d'homme, regard tourné vers l'ouest, depuis le débouché d'un passage voûté sur la cour des granges d'un village fortifié de la France du XIIIe siècle, à l'aube d'un matin de printemps, entièrement vide de toute personne et de tout animal. La moitié inférieure de l'image est occupée par la cour elle-même : une large étendue dégagée de terre battue brune et tassée, creusée d'ornières anciennes et de traces de sabots séchées, parsemée de brins de paille, avec quelques flaques peu profondes qui reflètent le ciel pâle et des herbes basses chargées de rosée scintillante sur ses bords à gauche et à droite ; une bande de terre plus sombre et plus foulée file du premier plan jusqu'au fond, au centre ; le sol reste vide et dégagé. Au premier plan, au centre en bas, la grande dalle de seuil en pierre calcaire noircie et creusée par l'usure du passage voûté en plein cintre qui traverse le rez-de-chaussée d'une maison à colombages derrière le spectateur, et l'ombre longue, sombre et nette de son arc en plein cintre projetée devant elle sur la terre battue par le soleil levant, bien lisible. Sur la gauche, occupant le bord gauche jusqu'au tiers de l'image, la grange sud, longue et haute, en pierre calcaire blonde aux assises irrégulières tachées de lichens, à l'étage de colombages de chêne gris fendus et de torchis écaillé, sous un toit de tuiles moussues ; dans son long flanc tourné vers la cour, une grande porte charretière à deux vantaux de planches de chêne délavé, fermée, aux pentures de fer forgé rouillé ; ce flanc est effleuré d'une lumière rasante dorée qui fait saillir chaque pierre. Sur la droite, plus proche et plus haute, occupant le bord droit jusqu'aux deux tiers de l'image, la grange nord, massive, en pierre calcaire blonde et colombages, coiffée d'un épais toit de chaume gris et moussu ; son long flanc tourné vers la cour reste dans une ombre bleutée et froide, percé d'une grande porte de bois fermée barrée d'une poutre ; son pignon tourné vers l'est, au bord droit de l'image, est doré par le soleil levant. Au milieu de la cour, à mi-distance à gauche, entre la grange sud et l'enceinte, l'étable ouest, basse, en pierre blonde et torchis, toit de lauzes moussues, sa façade tournée vers l'est dorée, une porte basse de planches et une lucarne à foin fermées. À mi-distance à droite, l'étable nord, plus étroite, aux mêmes matières, sa façade dorée, une demi-porte de bois close. Au fond, au centre, barrant la cour de part en part, l'enceinte ouest du village : un mur de pierre calcaire basse, épais, aux pierres disjointes couvertes de lichens et de mousses, coiffé d'un chaperon de pierres plates où poussent des touffes d'herbe, sa face dorée par la lumière rasante ; au centre exact du mur, légèrement surélevée, l'étroite poterne en arc brisé, encadrée de pierres de taille plus claires et usées, avec sa porte de planches grises entrouverte qui laisse voir une bande d'herbe verte et lumineuse au-delà, bien visible, dégagée et sans personne devant. Au-delà du mur, une crête herbeuse en dôme doux, d'un vert tendre perlé de rosée, où monte en ligne droite un étroit sentier de terre clair qui part de la poterne ; au sommet de la crête, au centre, une haute croix de pierre ancienne, penchée et rongée de lichens, seule à côté d'un vieux chêne tordu aux premières feuilles tendres, tous deux dorés par le soleil levant contre le ciel. Une brume basse s'étire en écharpes au pied de la crête et le long du mur. Détails secondaires discrets : anneaux d'attache rouillés scellés aux murs des granges, une fourche et un râteau de bois appuyés contre une encoignure, des brins de foin pris dans les joints des portes, un pigeonnier creusé dans le pignon de la grange nord, des nids de boue d'hirondelles sous les avant-toits, des giroflées sauvages et des pariétaires dans les joints de l'enceinte, des gouttes de rosée suspendues au bord du chaume, une fine fumée de cheminée qui monte droit derrière les toits de gauche. Ciel clair, bleu pâle et froid au-dessus de la crête, se réchauffant vers le haut en une teinte légèrement rosée."
+      },
+      {
+        "id": "chemin-de-la-crete",
+        "orientation": "landscape",
+        "opening": false,
+        "brief": "Un sentier herbeux qui monte hors les murs de Brumeval vers une crête, au XIIIe siècle, à l'aube d'un matin de printemps, désert : pré humide de rosée, murets de pierre sèche, touffes de genêts, brume basse dans les creux, la pente dorée par le soleil levant dans le dos du spectateur et les ombres qui s'allongent vers l'ouest, sous un ciel encore bleu pâle et froid. Au sommet, au centre, la haute croix de pierre penchée à côté de son vieux chêne tordu ; en bas, la poterne de l'enceinte d'où l'on vient.",
+        "viewpoint": "Hors les murs, juste après la poterne ouest, dos à elle et à l'enceinte, face à l'ouest et à la crête.",
+        "landmarks": [
+          {
+            "id": "croix-de-la-crete",
+            "where": "à mi-distance, au centre, en haut (à 62 m)"
+          }
+        ],
+        "exits": [
+          {
+            "id": "cour-des-granges",
+            "label": "Rentrer",
+            "to": "cour-des-granges",
+            "threshold": "l'étroite poterne en arc brisé percée dans l'enceinte de pierre basse, avec sa porte de planches grises entrouverte sur la cour des granges",
+            "zone": {
+              "x": "center",
+              "y": "bottom"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "cour-des-granges",
+        "title": "Le sentier de la crête",
+        "intro": "Tu passes la poterne et l'herbe trempée de rosée s'ouvre devant toi, montant doucement vers la crête où la vieille croix penchée et son chêne tordu s'embrasent sous le premier soleil. Derrière toi, le village dort encore ; ici, il n'y a que le froid, la brume dans les creux et le silence.",
+        "style": "Matte painting numérique de cinéma, réaliste et très détaillé, comme un décor peint pour un film historique. Les proportions, l'anatomie et la perspective sont justes, les visages naturels et sobres. Les matières sont rendues avec précision et usure : pierre calcaire érodée et couverte de lichens, colombages de chêne gris et fendus, torchis écaillé, toits de lauzes et de tuiles moussues, pavés luisants d'humidité, fer forgé rouillé, bois patiné par les mains et les années. Palette du petit matin : bleus froids et gris perle dans les ombres, ors pâles, roses et ambres là où touche la lumière rasante du soleil levant. Lumière crédible venue de sources précises, ombres longues qui en découlent, clair-obscur doux, brume basse et fumées de cheminées qui accrochent les rayons. Atmosphère calme, fraîche et silencieuse, sérieuse, chargée d'histoire, riche en détails secondaires discrets qui ne prennent jamais le pas sur l'essentiel. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+        "light": "Aube de printemps : soleil levant très bas à l'est, dans le dos du spectateur, lumière rasante or pâle et ambre rosé venant de face par-dessus l'épaule ; la pente, la croix et le chêne dorés de face, longues ombres bleutées des genêts, des murets et des pierres qui partent vers le fond (l'ouest, vers la crête) ; ciel clair bleu pâle et froid à l'ouest, devant ; brume basse bleu-gris dans les creux qui diffuse et accroche les rayons.",
+        "background": "Vue de face, à hauteur d'homme, regard tourné vers l'ouest, depuis le pied extérieur de l'enceinte d'un village fortifié de la France du XIIIe siècle, juste après sa poterne ouest, à l'aube d'un matin de printemps, entièrement vide de toute personne et de tout animal. Devant le spectateur, une large crête herbeuse en dôme doux monte régulièrement vers le fond et occupe toute la moitié inférieure de l'image et au-delà : un pré d'herbe drue et de jeunes pousses d'un vert tendre, trempé de rosée qui scintille en milliers de points d'or pâle sous la lumière rasante, piqué de pâquerettes et de primevères encore fermées ; le sol reste vide et dégagé. Au centre, un étroit sentier de terre claire et d'herbe foulée part du premier plan, large en bas de l'image, et monte en se resserrant tout droit jusqu'au sommet de la crête, creusé de deux ornières légères, de traces de pas séchées et de petites pierres affleurantes, ses bords envahis d'herbes couchées par la rosée. Au premier plan, au centre en bas, la dalle de seuil de la poterne qu'on vient de franchir : une large pierre calcaire noircie, creusée en cuvette par des siècles de passages, prolongée de deux pierres de taille plus claires et usées qui marquent la base des piédroits ; et, projetée devant elle sur l'herbe et le début du sentier par le soleil levant dans le dos du spectateur, l'ombre longue, bleutée et nette de l'arc brisé de l'étroite poterne et de sa porte de planches grises entrouverte, découpée dans la bande d'ombre plus large et rectiligne du mur bas de l'enceinte, coiffé de son chaperon de pierres plates aux touffes d'herbe, bien lisible et reconnaissable, au centre de l'image, sans rien ni personne dessus. De part et d'autre du sentier, à mi-distance, des murets de pierre sèche bas et irréguliers, aux pierres calcaires blondes disjointes couvertes de lichens gris et jaunes et de mousse, suivent la pente en lignes brisées et s'interrompent par endroits en éboulis ; leurs faces tournées vers le spectateur sont dorées, leurs ombres s'allongent vers le haut de la pente. Des touffes de genêts aux premières fleurs jaunes et quelques ronciers parsèment les côtés de la pente, loin du sentier, chacun projetant une longue ombre bleue vers le fond. Une brume basse, blanche et bleutée, s'étire en écharpes dans les creux de la pente à gauche et à droite et s'accroche au pied des murets, traversée de rayons dorés. Au sommet de la crête, au centre, en haut de l'image, à mi-distance, se dresse seule la haute croix de pierre ancienne, fine et élancée, penchée de travers, son fût calcaire rongé de lichens gris et orangés, ses bras érodés, son socle de pierre fendu à demi enfoui dans l'herbe ; elle est dorée de face par le soleil levant contre le ciel. Juste à sa droite, un peu plus haut qu'elle, le vieux chêne tordu : un tronc noueux et creusé, à l'écorce grise et profondément crevassée, couvert de mousse au pied, qui porte une large couronne arrondie de branches torses chargées de premières feuilles tendres d'un vert-jaune lumineux, illuminée d'or par la lumière rasante. Détails secondaires discrets : des toiles d'araignée perlées de rosée tendues entre les tiges de genêt, une vieille borne de pierre usée au bord du sentier à mi-pente, quelques pierres tombées des murets dans l'herbe, des traces sombres là où la rosée a été balayée, des chardons secs de l'an passé, une échalier de bois gris appuyé dans une brèche de muret. Ciel clair et immense au-dessus de la crête, bleu pâle et froid à l'horizon ouest, à peine plus chaud et légèrement rosé vers le haut, sans nuage, avec quelques filets de brume légère au ras de la ligne de crête."
+      }
+    ],
+    "map": {
+      "prompt": "Carte illustrée du village fortifié de Brumeval, France du XIIIe siècle, vue de dessus, le nord en haut, en matte painting numérique de cinéma réaliste et très détaillé, au petit matin de printemps : lumière rasante du soleil levant venue de l'est qui dore les toits et les façades tournées vers lui, longues ombres étirées vers l'ouest, brume basse et laiteuse montant de la rivière, palette de pierre calcaire blonde, d'ardoise grise, de tuiles moussues, de bleu pâle froid et d'or rosé. Au sud, une rivière sinueuse traverse la carte d'ouest en est, enveloppée de brume ; un pont de pierre à arches la franchit et aboutit à une porte fortifiée percée dans une enceinte de pierre basse qui entoure tout le village d'un ovale irrégulier. De cette porte, une rue pavée monte vers le nord entre des maisons à colombages aux toits de tuiles et de lauzes jusqu'à la place centrale, au cœur du village : une petite place pavée avec un puits de pierre rond en son centre. Juste au nord de la place, l'église Saint-Martin, nef de pierre blonde couverte d'ardoise, avec son clocher carré à flèche d'ardoise grise et coq de fer, le plus haut édifice, son ombre longue tombant vers l'ouest. Au nord, hors les murs, une colline rocheuse grise à demi noyée dans la brume porte un donjon roman carré et crénelé entouré d'un reste de muraille. À l'est de la place, une ruelle étroite descend vers un moulin à eau de pierre et de bois avec sa roue sur un bief dérivé de la rivière, au sud-est, entouré de jardins potagers en carrés, de haies et d'arbres fruitiers ; au-delà, à l'est, des collines boisées sombres derrière lesquelles se lève le soleil. À l'ouest de la place, un passage voûté sous une maison mène à une cour de terre battue bordée de granges et d'étables aux toits de chaume et de tuiles, avec meules de foin et enclos de bois ; une étroite poterne perce l'enceinte à l'ouest de cette cour, d'où un sentier herbeux grimpe vers une crête herbeuse, à l'ouest, où se dresse une haute croix de pierre penchée à côté d'un vieux chêne tordu. Chemins de terre, murets, prés humides de rosée, fumées fines de cheminées. Les lieux sont répartis sur toute la carte sans toucher ses bords. Aucun texte, aucune lettre, aucun chiffre, aucun pictogramme, ni rose des vents ni légende : seulement le lieu peint.",
+      "places": {
+        "place-du-village": {
+          "name": "La place du puits",
+          "where": "au centre du village, en haut de la rue qui monte de la porte sud",
+          "x": 0.529,
+          "y": 0.55
+        },
+        "eglise-saint-martin": {
+          "name": "La nef de Saint-Martin",
+          "where": "au nord de la place, au cœur du village, au pied du clocher",
+          "x": 0.534,
+          "y": 0.453
+        },
+        "cour-du-moulin": {
+          "name": "Le moulin",
+          "where": "au sud-est, au bas de la ruelle qui descend de la place, sur un bief de la rivière, au milieu des jardins",
+          "x": 0.729,
+          "y": 0.609
+        },
+        "cour-des-granges": {
+          "name": "La cour des granges",
+          "where": "à l'ouest de la place, au revers du passage voûté, contre l'enceinte ouest",
+          "x": 0.471,
+          "y": 0.412
+        },
+        "chemin-de-la-crete": {
+          "name": "Le chemin de la crête",
+          "where": "à l'ouest, hors les murs, entre l'enceinte et la crête de la croix",
+          "x": 0.218,
+          "y": 0.418
+        }
+      }
+    },
+    "layout": {
+      "side": 340,
+      "ground": [
+        {
+          "kind": "slope",
+          "from": {
+            "x": 180,
+            "y": 80
+          },
+          "to": {
+            "x": 180,
+            "y": 150
+          },
+          "height": 6
+        },
+        {
+          "kind": "slope",
+          "from": {
+            "x": 250,
+            "y": 160
+          },
+          "to": {
+            "x": 200,
+            "y": 160
+          },
+          "height": 4
+        },
+        {
+          "kind": "hill",
+          "at": {
+            "x": 128,
+            "y": 320
+          },
+          "radius": 85,
+          "height": 60
+        },
+        {
+          "kind": "hill",
+          "at": {
+            "x": 0,
+            "y": 198
+          },
+          "radius": 75,
+          "height": 18
+        },
+        {
+          "kind": "hill",
+          "at": {
+            "x": 560,
+            "y": 170
+          },
+          "radius": 200,
+          "height": 30
+        }
+      ],
+      "buildings": [
+        {
+          "id": "eglise-saint-martin",
+          "name": "l'église Saint-Martin",
+          "at": {
+            "x": 181.5,
+            "y": 198
+          },
+          "width": 12,
+          "depth": 30,
+          "height": 13,
+          "turn": 0
+        },
+        {
+          "id": "maison-du-passage",
+          "name": "la maison du passage voûté",
+          "at": {
+            "x": 170,
+            "y": 188.5
+          },
+          "width": 10,
+          "depth": 9,
+          "height": 10,
+          "turn": 0
+        },
+        {
+          "id": "rangee-ouest-place",
+          "name": "la rangée de maisons ouest de la place",
+          "at": {
+            "x": 164,
+            "y": 171
+          },
+          "width": 10,
+          "depth": 26,
+          "height": 9,
+          "turn": 0
+        },
+        {
+          "id": "rangee-est-place",
+          "name": "la rangée de maisons est de la place",
+          "at": {
+            "x": 199,
+            "y": 168.5
+          },
+          "width": 10,
+          "depth": 27,
+          "height": 11,
+          "turn": 0
+        },
+        {
+          "id": "maisons-nord-ruelle",
+          "name": "les maisons au nord de la ruelle",
+          "at": {
+            "x": 200,
+            "y": 202
+          },
+          "width": 16,
+          "depth": 12,
+          "height": 9,
+          "turn": 0
+        },
+        {
+          "id": "maison-haut-ruelle",
+          "name": "la maison du haut de la ruelle",
+          "at": {
+            "x": 225,
+            "y": 195
+          },
+          "width": 12,
+          "depth": 10,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "maison-bas-ruelle",
+          "name": "la maison du bas de la ruelle",
+          "at": {
+            "x": 222,
+            "y": 150
+          },
+          "width": 12,
+          "depth": 16,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "rue-ouest-sud",
+          "name": "la rangée de maisons ouest du bas de la rue",
+          "at": {
+            "x": 170,
+            "y": 105
+          },
+          "width": 9,
+          "depth": 28,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "rue-ouest-nord",
+          "name": "la rangée de maisons ouest du haut de la rue",
+          "at": {
+            "x": 170,
+            "y": 136
+          },
+          "width": 9,
+          "depth": 24,
+          "height": 9,
+          "turn": 0
+        },
+        {
+          "id": "rue-est-sud",
+          "name": "la rangée de maisons est du bas de la rue",
+          "at": {
+            "x": 190,
+            "y": 105
+          },
+          "width": 9,
+          "depth": 28,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "rue-est-nord",
+          "name": "la rangée de maisons est du haut de la rue",
+          "at": {
+            "x": 190,
+            "y": 136
+          },
+          "width": 9,
+          "depth": 24,
+          "height": 9,
+          "turn": 0
+        },
+        {
+          "id": "ilot-ouest",
+          "name": "l'îlot de maisons ouest",
+          "at": {
+            "x": 145,
+            "y": 120
+          },
+          "width": 20,
+          "depth": 20,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "ilot-est",
+          "name": "l'îlot de maisons est",
+          "at": {
+            "x": 215,
+            "y": 120
+          },
+          "width": 22,
+          "depth": 18,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "maison-ouest-place",
+          "name": "la maison derrière la place",
+          "at": {
+            "x": 145,
+            "y": 160
+          },
+          "width": 16,
+          "depth": 16,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "presbytere",
+          "name": "le presbytère",
+          "at": {
+            "x": 165,
+            "y": 220
+          },
+          "width": 14,
+          "depth": 10,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "maison-nord",
+          "name": "la maison au nord de l'église",
+          "at": {
+            "x": 198,
+            "y": 222
+          },
+          "width": 14,
+          "depth": 10,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "moulin",
+          "name": "le moulin à eau",
+          "at": {
+            "x": 275,
+            "y": 132
+          },
+          "width": 14,
+          "depth": 10,
+          "height": 9,
+          "turn": 0
+        },
+        {
+          "id": "grange-nord",
+          "name": "la grange nord",
+          "at": {
+            "x": 130,
+            "y": 215
+          },
+          "width": 30,
+          "depth": 10,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "grange-sud",
+          "name": "la grange sud",
+          "at": {
+            "x": 125,
+            "y": 177
+          },
+          "width": 26,
+          "depth": 10,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "etable-ouest",
+          "name": "l'étable ouest",
+          "at": {
+            "x": 98,
+            "y": 180
+          },
+          "width": 14,
+          "depth": 10,
+          "height": 6,
+          "turn": 0
+        },
+        {
+          "id": "etable-nord",
+          "name": "l'étable nord",
+          "at": {
+            "x": 100,
+            "y": 215
+          },
+          "width": 16,
+          "depth": 10,
+          "height": 6,
+          "turn": 0
+        },
+        {
+          "id": "porte-sud",
+          "name": "la porte fortifiée",
+          "at": {
+            "x": 180,
+            "y": 78
+          },
+          "width": 12,
+          "depth": 8,
+          "height": 12,
+          "turn": 0
+        },
+        {
+          "id": "pont",
+          "name": "le pont de pierre",
+          "at": {
+            "x": 180,
+            "y": 51
+          },
+          "width": 6,
+          "depth": 28,
+          "height": 3,
+          "turn": 0
+        },
+        {
+          "id": "poterne",
+          "name": "la poterne ouest",
+          "at": {
+            "x": 83,
+            "y": 198
+          },
+          "width": 4,
+          "depth": 4,
+          "height": 6,
+          "turn": 0
+        },
+        {
+          "id": "mur-sud-est",
+          "name": "l'enceinte sud-est",
+          "at": {
+            "x": 223,
+            "y": 79
+          },
+          "width": 74.2,
+          "depth": 2,
+          "height": 5,
+          "turn": -4.6
+        },
+        {
+          "id": "mur-est-sud",
+          "name": "l'enceinte du moulin",
+          "at": {
+            "x": 282.5,
+            "y": 113.5
+          },
+          "width": 77.4,
+          "depth": 2,
+          "height": 5,
+          "turn": -54.5
+        },
+        {
+          "id": "mur-est",
+          "name": "l'enceinte est",
+          "at": {
+            "x": 295,
+            "y": 175
+          },
+          "width": 63.2,
+          "depth": 2,
+          "height": 5,
+          "turn": 71.6
+        },
+        {
+          "id": "mur-nord-est",
+          "name": "l'enceinte nord-est",
+          "at": {
+            "x": 247.5,
+            "y": 221.5
+          },
+          "width": 81.9,
+          "depth": 2,
+          "height": 5,
+          "turn": 23.75
+        },
+        {
+          "id": "mur-nord",
+          "name": "l'enceinte nord",
+          "at": {
+            "x": 170,
+            "y": 235
+          },
+          "width": 80.2,
+          "depth": 2,
+          "height": 5,
+          "turn": -4.3
+        },
+        {
+          "id": "mur-nord-ouest",
+          "name": "l'enceinte nord-ouest",
+          "at": {
+            "x": 106,
+            "y": 226
+          },
+          "width": 49.5,
+          "depth": 2,
+          "height": 5,
+          "turn": -14
+        },
+        {
+          "id": "mur-ouest",
+          "name": "l'enceinte ouest",
+          "at": {
+            "x": 82,
+            "y": 175
+          },
+          "width": 2,
+          "depth": 90,
+          "height": 5,
+          "turn": 0
+        },
+        {
+          "id": "mur-sud-ouest",
+          "name": "l'enceinte sud-ouest",
+          "at": {
+            "x": 101,
+            "y": 107.5
+          },
+          "width": 58.9,
+          "depth": 2,
+          "height": 5,
+          "turn": 49.8
+        },
+        {
+          "id": "mur-sud",
+          "name": "l'enceinte sud",
+          "at": {
+            "x": 147,
+            "y": 80.5
+          },
+          "width": 54.7,
+          "depth": 2,
+          "height": 5,
+          "turn": 9.5
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "clocher-saint-martin",
+          "shape": "box",
+          "at": {
+            "x": 184.5,
+            "y": 191
+          },
+          "width": 6,
+          "depth": 6,
+          "height": 18,
+          "turn": 0,
+          "base": 0
+        },
+        {
+          "id": "clocher-saint-martin",
+          "shape": "cone",
+          "at": {
+            "x": 184.5,
+            "y": 191
+          },
+          "width": 6.5,
+          "depth": 6.5,
+          "height": 7,
+          "turn": 0,
+          "base": 18
+        },
+        {
+          "id": "donjon-du-seigneur",
+          "shape": "box",
+          "at": {
+            "x": 128,
+            "y": 320
+          },
+          "width": 20,
+          "depth": 20,
+          "height": 28,
+          "turn": 0,
+          "base": 0
+        },
+        {
+          "id": "donjon-du-seigneur",
+          "shape": "box",
+          "at": {
+            "x": 128,
+            "y": 302
+          },
+          "width": 44,
+          "depth": 2,
+          "height": 9,
+          "turn": 0,
+          "base": 0
+        },
+        {
+          "id": "donjon-du-seigneur",
+          "shape": "box",
+          "at": {
+            "x": 152,
+            "y": 320
+          },
+          "width": 2,
+          "depth": 34,
+          "height": 9,
+          "turn": 0,
+          "base": 0
+        },
+        {
+          "id": "croix-de-la-crete",
+          "shape": "box",
+          "at": {
+            "x": 2,
+            "y": 198
+          },
+          "width": 0.8,
+          "depth": 0.6,
+          "height": 6,
+          "turn": 0,
+          "base": 0
+        },
+        {
+          "id": "croix-de-la-crete",
+          "shape": "box",
+          "at": {
+            "x": 2,
+            "y": 198
+          },
+          "width": 2.6,
+          "depth": 0.6,
+          "height": 0.7,
+          "turn": 0,
+          "base": 4.3
+        },
+        {
+          "id": "croix-de-la-crete",
+          "shape": "cylinder",
+          "at": {
+            "x": 7,
+            "y": 206
+          },
+          "width": 1.2,
+          "depth": 1.2,
+          "height": 4,
+          "turn": 0,
+          "base": 0
+        },
+        {
+          "id": "croix-de-la-crete",
+          "shape": "cylinder",
+          "at": {
+            "x": 7,
+            "y": 206
+          },
+          "width": 10,
+          "depth": 10,
+          "height": 6,
+          "turn": 0,
+          "base": 3
+        }
+      ],
+      "roads": [
+        {
+          "id": "rue-de-la-porte",
+          "name": "la rue de la porte",
+          "width": 6,
+          "points": [
+            {
+              "x": 180,
+              "y": 5
+            },
+            {
+              "x": 180,
+              "y": 51
+            },
+            {
+              "x": 180,
+              "y": 78
+            },
+            {
+              "x": 182,
+              "y": 120
+            },
+            {
+              "x": 180,
+              "y": 153
+            }
+          ]
+        },
+        {
+          "id": "place-du-puits",
+          "name": "la place du puits",
+          "width": 22,
+          "points": [
+            {
+              "x": 181,
+              "y": 156
+            },
+            {
+              "x": 181,
+              "y": 179
+            }
+          ]
+        },
+        {
+          "id": "ruelle-du-moulin",
+          "name": "la ruelle du moulin",
+          "width": 4,
+          "points": [
+            {
+              "x": 188,
+              "y": 170
+            },
+            {
+              "x": 193,
+              "y": 186
+            },
+            {
+              "x": 212,
+              "y": 189
+            },
+            {
+              "x": 232,
+              "y": 166
+            },
+            {
+              "x": 248,
+              "y": 133
+            },
+            {
+              "x": 258,
+              "y": 133
+            }
+          ]
+        },
+        {
+          "id": "passage-voute",
+          "name": "l'entrée du passage voûté, côté place",
+          "width": 3,
+          "points": [
+            {
+              "x": 174,
+              "y": 175
+            },
+            {
+              "x": 172.5,
+              "y": 182
+            }
+          ]
+        },
+        {
+          "id": "passage-voute-cour",
+          "name": "la sortie du passage voûté, côté cour",
+          "width": 3,
+          "points": [
+            {
+              "x": 166.5,
+              "y": 196
+            },
+            {
+              "x": 160,
+              "y": 200
+            }
+          ]
+        },
+        {
+          "id": "cour-des-granges",
+          "name": "la cour des granges",
+          "width": 10,
+          "points": [
+            {
+              "x": 160,
+              "y": 200
+            },
+            {
+              "x": 120,
+              "y": 199
+            },
+            {
+              "x": 83,
+              "y": 198
+            }
+          ]
+        },
+        {
+          "id": "sentier-de-la-crete",
+          "name": "le sentier de la crête",
+          "width": 2,
+          "points": [
+            {
+              "x": 83,
+              "y": 198
+            },
+            {
+              "x": 40,
+              "y": 198
+            },
+            {
+              "x": 6,
+              "y": 197
+            }
+          ]
+        }
+      ],
+      "water": [
+        {
+          "id": "riviere",
+          "name": "la rivière",
+          "width": 18,
+          "points": [
+            {
+              "x": -50,
+              "y": 80
+            },
+            {
+              "x": 70,
+              "y": 65
+            },
+            {
+              "x": 170,
+              "y": 50
+            },
+            {
+              "x": 270,
+              "y": 60
+            },
+            {
+              "x": 390,
+              "y": 45
+            }
+          ]
+        },
+        {
+          "id": "bief",
+          "name": "le bief du moulin",
+          "width": 5,
+          "points": [
+            {
+              "x": 225,
+              "y": 62
+            },
+            {
+              "x": 255,
+              "y": 110
+            },
+            {
+              "x": 280,
+              "y": 120
+            },
+            {
+              "x": 310,
+              "y": 90
+            },
+            {
+              "x": 332,
+              "y": 56
+            }
+          ]
+        }
+      ],
+      "sun": {
+        "azimuth": 75,
+        "elevation": 6
+      },
+      "moon": {
+        "azimuth": 255,
+        "elevation": 20
+      },
+      "views": {
+        "place-du-village": {
+          "at": {
+            "x": 180,
+            "y": 153
+          },
+          "heading": 0
+        },
+        "eglise-saint-martin": {
+          "at": {
+            "x": 181.5,
+            "y": 186
+          },
+          "heading": 0,
+          "inside": "eglise-saint-martin"
+        },
+        "cour-du-moulin": {
+          "at": {
+            "x": 248,
+            "y": 133
+          },
+          "heading": 90
+        },
+        "cour-des-granges": {
+          "at": {
+            "x": 160,
+            "y": 200
+          },
+          "heading": 270
+        },
+        "chemin-de-la-crete": {
+          "at": {
+            "x": 74,
+            "y": 198
+          },
+          "heading": 270
+        }
+      }
+    }
+  }
+}

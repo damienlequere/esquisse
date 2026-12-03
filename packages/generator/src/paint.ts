@@ -14,16 +14,23 @@ import { inStudio, toStudio } from "./studio.ts";
 
 export const IMAGE_MODEL = "gemini-nano-banana-2.1";
 
-// The background is painted in the scene's format (9:16 or 16:9).
-export const paintBackground = (key: string, scene: Scene) =>
+// What Gemini is told of a scene's view of its game's layout (see greybox.ts),
+// joined to its prompt.
+const OVER_LAYOUT =
+  "L'image jointe est une maquette du lieu en volumes gris, vue du même point de vue et au même cadrage : le décor est peint par-dessus. Il garde exactement sa composition : la ligne d'horizon, le relief et les pentes du sol, la route là où elle passe, l'eau, et chaque volume à sa place, à sa taille et à sa distance (les boîtes sont les bâtiments, les volumes clairs les repères, le disque blanc le soleil ou la lune). Il n'en garde ni les aplats gris, ni les arêtes, ni le vide : chaque volume devient ce que le décor décrit, avec ses matières, ses toits, ses ouvertures et ses détails, et le sol, le ciel et ce qui est entre les volumes sont peints de même.";
+
+// The background is painted in the scene's format (9:16 or 16:9), over its
+// view of the game's layout when it has one.
+export const paintBackground = (key: string, scene: Scene, layout?: Buffer) =>
   generateImage(key, {
     model: IMAGE_MODEL,
     prompt: [
       scene.style,
+      ...(layout !== undefined ? [OVER_LAYOUT] : []),
       scene.background.prompt,
       isLandscape(scene) ? "Format paysage." : "Format portrait.",
     ].join("\n"),
-    references: [],
+    references: layout !== undefined ? [{ mimeType: "image/jpeg", data: layout }] : [],
     aspectRatio: scene.imageRatio,
     imageSize: "2K",
   });

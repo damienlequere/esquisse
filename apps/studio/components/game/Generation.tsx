@@ -2,8 +2,8 @@
 
 // What a game was generated from, as world.json keeps it: its author's brief
 // and, in "generation", how pnpm generate-world made it (the models, the changes
-// asked to the plan, the world, its map, and each scene's plan, then what was
-// painted).
+// asked to the plan, the world, its layout, its map, and each scene's plan,
+// then what was painted).
 // Shown as it was written, once: the scenes' scene.json is what changes after.
 // The game's page shows the game's own (GameGeneration); each scene's plan
 // (PlannedScene) is shown with the scene selected, and on the scene's page.
@@ -130,6 +130,21 @@ export const GameGeneration = ({ game }: { game: Game }) => {
               </ul>
             </Block>
           )}
+        </>
+      )}
+      {g?.layout && (
+        <>
+          <Block label="Layout (what the map and the scenes are painted from)">
+            A square of {Math.round(g.layout.side)} m: {g.layout.ground.length} ground shapes,{" "}
+            {g.layout.buildings.length} buildings, {g.layout.roads.length} roads,{" "}
+            {g.layout.water.length} waters, {new Set(g.layout.landmarks.map((l) => l.id)).size}{" "}
+            landmarks, {Object.keys(g.layout.views).length} views.
+            <br />
+            Sun at {Math.round(g.layout.sun.azimuth)}° from the north,{" "}
+            {Math.round(g.layout.sun.elevation)}° up; moon at {Math.round(g.layout.moon.azimuth)}°,{" "}
+            {Math.round(g.layout.moon.elevation)}° up.
+          </Block>
+          <Changes changes={g.layout.changes} label="Changes asked to the layout" />
         </>
       )}
       {g?.map && (

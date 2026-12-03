@@ -1,0 +1,77 @@
+{
+  "brief": "La place pavée de Brumeval, déserte et silencieuse au petit matin de printemps, avec son vieux puits de pierre au centre, encore dans l'ombre bleutée, tandis que le soleil levant à droite dore les façades à colombages et que la brume s'effiloche entre les maisons. Trois seuils bien visibles : au fond, le grand portail de bois cloûté de l'église en haut de quelques marches ; à droite, l'entrée d'une ruelle pavée qui descend vers l'est ; à gauche, un passage voûté sous une maison qui mène vers l'ouest.",
+  "title": "La place du puits",
+  "intro": "Tu débouches sur la place pavée de Brumeval, déserte et silencieuse dans la fraîcheur de l'aube. La brume s'effiloche entre les maisons tandis que le soleil levant dore lentement les façades, et seul le clocher veille au-dessus des toits.",
+  "imageRatio": "16:9",
+  "safe": {
+    "x0": 0.14,
+    "y0": 0.14,
+    "x1": 0.86,
+    "y1": 0.86
+  },
+  "style": "Matte painting numérique de cinéma, réaliste et très détaillé, comme un décor peint pour un film historique. Les proportions, l'anatomie et la perspective sont justes, les visages naturels et sobres. Les matières sont rendues avec précision et usure : pierre calcaire érodée et couverte de lichens, colombages de chêne gris et fendus, torchis écaillé, toits de lauzes et de tuiles moussues, pavés luisants d'humidité, fer forgé rouillé, bois patiné par les mains et les années. Palette du petit matin : bleus froids et gris perle dans les ombres, ors pâles, roses et ambres là où touche la lumière rasante du soleil levant. Lumière crédible venue de sources précises, ombres longues qui en découlent, clair-obscur doux, brume basse et fumées de cheminées qui accrochent les rayons. Atmosphère calme, fraîche et silencieuse, sérieuse, chargée d'histoire, riche en détails secondaires discrets qui ne prennent jamais le pas sur l'essentiel. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+  "light": "Aube de printemps : soleil levant très bas à droite (à l'est), lumière rasante or pâle et ambre rosé venant de la droite, ombres longues et bleutées s'étirant vers la gauche ; ombre froide bleu-gris au centre de la place ; ciel clair bleu pâle, plus froid à gauche (ouest) ; brume basse qui diffuse et accroche les rayons.",
+  "background": {
+    "prompt": "Vue de face, à hauteur d'homme, depuis le bord sud d'une petite place médiévale pavée d'un village fortifié de la France du XIIIe siècle, regard tourné vers le nord, au petit matin de printemps, entièrement vide de toute personne et de tout animal. La moitié inférieure de l'image est occupée par la place elle-même : un large sol dégagé de vieux pavés de calcaire blond et gris, arrondis et usés, luisants d'humidité et de rosée, avec des joints de terre et de mousse, une légère rigole centrale, quelques flaques qui reflètent le ciel pâle ; la partie centrale de la place reste plongée dans une ombre bleutée et froide, tandis que des bandes de lumière dorée rasante entrent depuis la droite et étirent de longues ombres vers la gauche ; le centre de la place est vide et dégagé. Au fond, au centre, la façade sud de l'église Saint-Martin en pierre calcaire blonde érodée et tachée de lichens, avec en haut de cinq ou six larges marches de pierre usées et creusées au milieu, un grand portail en arc roman, aux voussures sculptées sobres et rongées, fermé par deux lourds vantaux de chêne gris sombre cloutés de fer forgé rouillé, aux pentures en volutes, bien visible et dégagé, sans personne devant. Au-dessus de la façade, dominant le centre et le haut de l'image, le clocher carré de l'église en pierre calcaire blonde, percé de baies géminées, coiffé d'une haute flèche d'ardoise grise surmontée d'un coq de fer rouillé, le plus haut édifice du village, son flanc droit doré par le soleil levant. Au loin, à gauche du clocher, au-dessus des toits, sur une colline rocheuse à demi noyée dans la brume, un donjon roman massif de pierre grise, carré et crénelé, aux rares fenêtres étroites, entouré d'un reste de muraille, découpé en gris-bleu contre le ciel pâle. À gauche de la place, une rangée de maisons à colombages de chêne gris et fendu, au torchis écaillé, à étage en encorbellement, aux toits de tuiles moussues et de lauzes, aux volets de bois délavé encore clos ; leurs façades tournées vers l'est sont dorées par la lumière rasante ; au rez-de-chaussée de l'une d'elles, bien en retrait du bord gauche de l'image, un passage voûté en plein cintre de pierre calcaire noircie, sombre et profond, qui traverse la maison et laisse deviner au bout un peu de lumière froide et la brume, menant vers l'ouest, dégagé et bien lisible. À droite de la place, des maisons à colombages plus hautes, en contre-jour, leurs façades dans une ombre bleutée tandis que leurs arêtes et leurs toits sont nimbés d'or ; entre deux d'entre elles, bien en retrait du bord droit de l'image, l'entrée d'une ruelle pavée étroite qui descend en pente vers l'est, inondée de lumière dorée du soleil levant et de brume lumineuse, ses pavés humides scintillants, dégagée et bien lisible. Détails secondaires discrets : fumées fines de cheminées qui montent droit et accrochent les rayons, une enseigne de fer forgé vide de toute inscription, des anneaux d'attache rouillés scellés aux murs, une niche murale avec une petite statue de pierre usée, des traces de suie au-dessus d'une porte, des lierres et des giroflées sauvages dans les joints des murs, des gouttes de rosée aux bords des toits, quelques hirondelles absentes et nids de boue sous les avant-toits, une brume basse qui s'effiloche en écharpes entre les maisons. Ciel clair, bleu pâle et froid à gauche, se réchauffant en rose et or pâle à droite."
+  },
+  "objects": [
+    {
+      "id": "eglise-saint-martin",
+      "zone": {
+        "x0": 0.418,
+        "y0": 0.469,
+        "x1": 0.654,
+        "y1": 0.832
+      },
+      "paint": "le grand portail roman de l'église Saint-Martin, en haut de cinq ou six larges marches de pierre usées, aux voussures sculptées rongées, fermé par deux lourds vantaux de chêne gris sombre cloutés de fer forgé rouillé aux pentures en volutes",
+      "detect": "the Romanesque arched church portal in the center, with carved archivolts, double dark oak doors with iron hinges, and the wide stone steps below",
+      "label": "Le portail de l'église Saint-Martin",
+      "actions": [
+        {
+          "label": "Entrer",
+          "exit": "eglise-saint-martin",
+          "text": "Les lourds vantaux de chêne, cloutés de fer rouillé, se dressent en haut des marches usées, sous les voussures rongées par les siècles. Derrière, tu devines la pénombre froide de la nef, où flotte encore l'odeur de cire et de pierre humide."
+        }
+      ]
+    },
+    {
+      "id": "cour-des-granges",
+      "zone": {
+        "x0": 0.278,
+        "y0": 0.634,
+        "x1": 0.386,
+        "y1": 0.805
+      },
+      "paint": "le passage voûté en plein cintre de pierre calcaire noircie, sombre et profond, qui traverse le rez-de-chaussée d'une maison à colombages et laisse voir au bout la brume et une lumière froide",
+      "detect": "the dark stone round-arched passage under the half-timbered house, left of the church, with fog visible at its end",
+      "label": "Le passage voûté",
+      "actions": [
+        {
+          "label": "Passer",
+          "exit": "cour-des-granges",
+          "text": "Sous la voûte de pierre noircie, l'ombre s'enfonce, humide et froide, et tout au bout la brume pâle flotte dans une lumière grise. Un courant d'air glacé t'en parvient, chargé d'une odeur de pierre mouillée."
+        }
+      ]
+    },
+    {
+      "id": "cour-du-moulin",
+      "zone": {
+        "x0": 0.714,
+        "y0": 0.491,
+        "x1": 0.835,
+        "y1": 0.851
+      },
+      "paint": "l'entrée de la ruelle pavée étroite entre deux hautes maisons à colombages, qui descend en pente vers l'est, inondée de lumière dorée et de brume, ses pavés humides scintillants",
+      "detect": "the narrow sunlit cobbled lane on the right, between the church's side wall and the tall half-timbered houses, receding into golden mist",
+      "label": "La ruelle de l'est",
+      "actions": [
+        {
+          "label": "Descendre",
+          "exit": "cour-du-moulin",
+          "text": "Entre les hautes façades à colombages, la ruelle plonge doucement vers l'est, ses pavés humides scintillant sous le soleil levant. Au bout, la brume dorée avale les maisons, et l'on n'y devine plus que des toits et des fumées de cheminée."
+        }
+      ]
+    }
+  ],
+  "characters": []
+}

@@ -106,29 +106,35 @@ type Message = Anthropic.Beta.BetaMessageParam;
 type Content = Message["content"];
 
 // One conversation with Claude, one structured answer per turn: what was
-// written stays in the conversation, for the changes asked next.
+// written stays in the conversation, for the changes asked next. A long one
+// (a game's layout) has three times the room to think and to answer, and is
+// streamed, as the API asks of a request that may last.
 export const conversation = <T extends z.ZodType>(
   schema: T,
   apiKey: string,
   instructions: string,
   model = TEXT_MODEL,
+  long = false,
 ) => {
   const client = new Anthropic({ apiKey });
   const messages: Message[] = [];
   return async (content: Content): Promise<z.infer<T>> => {
     messages.push({ role: "user", content });
     console.log(`Writing with ${model}…`);
-    const response = await client.beta.messages.parse({
+    const request = {
       model,
-      max_tokens: 16000,
+      max_tokens: long ? 48000 : 16000,
       ...(FALLBACKS.has(model)
         ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }
         : {}),
-      cache_control: { type: "ephemeral" },
+      cache_control: { type: "ephemeral" as const },
       system: instructions,
-      output_config: { effort: "high", format: betaZodOutputFormat(schema) },
+      output_config: { effort: "high" as const, format: betaZodOutputFormat(schema) },
       messages,
-    });
+    };
+    const response = long
+      ? await client.beta.messages.stream(request).finalMessage()
+      : await client.beta.messages.parse(request);
     if (response.stop_reason === "refusal") {
       throw new Error(`Claude refused: ${response.stop_details?.explanation ?? "no explanation"}`);
     }
@@ -151,6 +157,9 @@ export const conversation = <T extends z.ZodType>(
 // plan is a map adds its world, the scene's plan (its viewpoint, its landmarks,
 // its exits) and its neighbors already painted, those its exits lead to or
 // come from. A game with its map (see map.ts) adds where the scene is on it.
+// A game with its layout (see layout.ts) adds the scene's view of it: what is
+// computed from it, in words (see viewWords), and its image (a JPEG, in
+// base64), which the scene is painted over.
 export type GameContext = {
   brief: string;
   style: string;
@@ -158,6 +167,7 @@ export type GameContext = {
   scene?: GeneratedScene;
   neighbors?: GeneratedScene[];
   where?: string;
+  layout?: { words: string; image?: string };
 };
 
 // An exit's cell of the grid, in words (see PlannedExit).
@@ -167,7 +177,7 @@ export const zoneWords = ({ x, y }: { x: string; y: string }) =>
   `${X[x as keyof typeof X] ?? x}, ${Y[y as keyof typeof Y] ?? y}`;
 
 // What Claude is told of the world, the scene's place in it, and its neighbors.
-const mapContext = ({ world, scene, neighbors = [], where }: GameContext) => {
+const mapContext = ({ world, scene, neighbors = [], where, layout }: GameContext) => {
   if (world === undefined || scene === undefined) return "";
   const lines = [`\n\nLe monde du jeu : ${world.setting}`];
   if (world.landmarks.length > 0) {
@@ -177,11 +187,14 @@ const mapContext = ({ world, scene, neighbors = [], where }: GameContext) => {
   lines.push(`\nCette scène est un point de vue sur ce monde : ${scene.viewpoint ?? ""}`);
   if (where !== undefined) lines.push(`Sur la carte du jeu, elle est ${where}.`);
   const seen = scene.landmarks ?? [];
-  lines.push(
-    seen.length === 0
-      ? "Aucun repère du monde n'est visible d'ici."
-      : `Les repères visibles d'ici, à leur place dans l'image : ${seen.map((l) => `${l.id} (${l.where})`).join(" ; ")}.`,
-  );
+  // With a layout, what is seen and where comes from it alone.
+  if (layout !== undefined) lines.push(`\n${layout.words}\n`);
+  else
+    lines.push(
+      seen.length === 0
+        ? "Aucun repère du monde n'est visible d'ici."
+        : `Les repères visibles d'ici, à leur place dans l'image : ${seen.map((l) => `${l.id} (${l.where})`).join(" ; ")}.`,
+    );
   const exits = scene.exits ?? [];
   if (exits.length > 0) {
     lines.push("Ses sorties, chacune un seuil peint dans le décor, à sa place dans l'image :");
@@ -201,6 +214,14 @@ const mapContext = ({ world, scene, neighbors = [], where }: GameContext) => {
   lines.push(
     "\nDans background.prompt, chaque sortie est son seuil, décrit à sa place dans l'image, loin des bords, bien visible et reconnaissable, sans personne devant ; chaque repère visible est à sa place, avec sa description. Un seuil qu'une scène voisine montre de l'autre côté garde ses matières, sa couleur et son usure. La lumière (light) est celle de la même heure que les scènes voisines, venant du même côté du monde ; un intérieur garde l'heure qu'il fait dehors. Rien dans le décor ne contredit le monde ni les scènes voisines.",
   );
+  if (layout?.image !== undefined)
+    lines.push(
+      "\nL'image jointe est la vue en volumes gris de cette scène, tirée du plan du monde : le modèle d'image la reçoit aussi, et peint le décor par-dessus. background.prompt décrit donc ce qu'elle montre, à la même place : chaque boîte est un bâtiment, chaque volume clair un repère, la bande sombre au sol une route, la surface bleutée de l'eau, le disque blanc le soleil ou la lune. Il dit ce que chaque volume est et de quoi il est fait, sans en déplacer, en ajouter ni en retirer de grand ; il ajoute librement le détail que les volumes n'ont pas. Le seuil d'une sortie est là où le plan a ce qu'il franchit.",
+    );
+  else if (layout !== undefined)
+    lines.push(
+      "\nLa scène est un intérieur : le plan du monde ne dit que où il est. Ses ouvertures donnent sur ce qu'il y a dehors de ce côté, et la lumière du dehors y entre par celles qui lui font face.",
+    );
   return lines.join("\n");
 };
 
@@ -213,7 +234,7 @@ export const baseWriter = (
 ) => {
   const ask = conversation(base, apiKey, system(format, artPrompt(art)), model);
   // The game's style is kept as it is, whatever Claude sends back.
-  const write = async (content: string) => {
+  const write = async (content: Content) => {
     const output = await ask(content);
     return game === undefined ? output : { ...output, style: game.style };
   };
@@ -221,8 +242,17 @@ export const baseWriter = (
     game === undefined
       ? ""
       : `\n\nLa scène fait partie d'un jeu, demandé ainsi : ${game.brief}\n\nSon style est celui de tout le jeu ; renvoie-le tel quel : ${game.style}${mapContext(game)}`;
+  const image = game?.layout?.image;
   return {
-    write: (brief: string) => write(`Écris le fond de la scène : ${brief}${context}`),
+    write: (brief: string) =>
+      write(
+        image === undefined
+          ? `Écris le fond de la scène : ${brief}${context}`
+          : [
+              { type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } },
+              { type: "text", text: `Écris le fond de la scène : ${brief}${context}` },
+            ],
+      ),
     revise: (change: string) => write(`Modifie le fond ainsi : ${change}`),
   };
 };

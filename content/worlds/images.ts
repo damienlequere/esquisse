@@ -5,13 +5,10 @@ import newWorld2SceneAtelierDesYeuxFond from "./new-world2/scenes/atelier-des-ye
 import newWorld2SceneMarcheDesRuellesFond from "./new-world2/scenes/marche-des-ruelles/fond.webp";
 import newWorld2SceneMarcheDesRuellesNuit from "./new-world2/scenes/marche-des-ruelles/nuit.webp";
 import newWorld2SceneRuelleRougeFond from "./new-world2/scenes/ruelle-rouge/fond.webp";
-import newWorld3Map from "./new-world3/carte.webp";
-import newWorld3SceneCampDesVeilleursFond from "./new-world3/scenes/camp-des-veilleurs/fond.webp";
-import newWorld3SceneCampDesVeilleursNuit from "./new-world3/scenes/camp-des-veilleurs/nuit.webp";
-import theVillageMap from "./the-village/carte.webp";
-import theVillageSceneEgliseFond from "./the-village/scenes/eglise/fond.webp";
-import theVillageScenePlaceDuVillageFond from "./the-village/scenes/place-du-village/fond.webp";
-import theVillageScenePlaceDuVillageNuit from "./the-village/scenes/place-du-village/nuit.webp";
+import villageMap from "./village/carte.webp";
+import villageSceneCheminDeLaCreteFond from "./village/scenes/chemin-de-la-crete/fond.webp";
+import villageSceneCourDesGrangesFond from "./village/scenes/cour-des-granges/fond.webp";
+import villageScenePlaceDuVillageFond from "./village/scenes/place-du-village/fond.webp";
 
 // The games' images, for both apps: its map if it has one (carte.webp), opened
 // from the ring menu; each scene's background, its night if it
@@ -55,29 +52,21 @@ export const gameImages = {
     },
     items: {},
   },
-  "new-world3": {
-    map: newWorld3Map,
+  village: {
+    map: villageMap,
     scenes: {
-      "camp-des-veilleurs": {
-        background: newWorld3SceneCampDesVeilleursFond,
-        night: newWorld3SceneCampDesVeilleursNuit,
+      "chemin-de-la-crete": {
+        background: villageSceneCheminDeLaCreteFond,
         characters: {},
         effects: {},
       },
-    },
-    items: {},
-  },
-  "the-village": {
-    map: theVillageMap,
-    scenes: {
-      eglise: {
-        background: theVillageSceneEgliseFond,
+      "cour-des-granges": {
+        background: villageSceneCourDesGrangesFond,
         characters: {},
         effects: {},
       },
       "place-du-village": {
-        background: theVillageScenePlaceDuVillageFond,
-        night: theVillageScenePlaceDuVillageNuit,
+        background: villageScenePlaceDuVillageFond,
         characters: {},
         effects: {},
       },
