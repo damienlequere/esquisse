@@ -68,7 +68,14 @@ export const selectionTarget = (selection: Selection): Target | undefined =>
     : selection?.kind === "effect" && selection.zone !== undefined
       ? { kind: "zone", effect: selection.id, index: selection.zone }
       : undefined;
-export type Guides = { safe: boolean; phone: boolean; tablet: boolean; night: boolean };
+export type Guides = {
+  safe: boolean;
+  phone: boolean;
+  tablet: boolean;
+  night: boolean;
+  // The game's layout from this scene's viewpoint, over the painting.
+  layout: boolean;
+};
 
 const DEFAULT_ASPECT = 0.4;
 const round = (v: number) => Math.round(v * 1000) / 1000;
@@ -184,6 +191,7 @@ export const Canvas = ({
   selection,
   tool,
   guides,
+  layout,
   onSelect,
   onChange,
   onCreateObject,
@@ -195,6 +203,9 @@ export const Canvas = ({
   selection: Selection;
   tool: Tool;
   guides: Guides;
+  // What the scene was painted over (see PlannedView.tsx), and how much of it
+  // shows over the painting, from 0 to 1, when the Layout guide is on.
+  layout?: { image: string; opacity: number };
   onSelect(selection: Selection): void;
   // key: the gesture, one step of the history (see useHistory).
   onChange(doc: SceneData, key: string): void;
@@ -423,6 +434,15 @@ export const Canvas = ({
       >
         {background && (
           <img src={background} alt="" draggable={false} className="absolute inset-0 size-full" />
+        )}
+        {guides.layout && layout && (
+          <img
+            src={layout.image}
+            alt=""
+            draggable={false}
+            className="pointer-events-none absolute inset-0 size-full"
+            style={{ opacity: layout.opacity }}
+          />
         )}
 
         {/* What each device crops, darkened. */}

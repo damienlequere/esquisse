@@ -34,7 +34,7 @@ import { AskAnimation, CustomEffectForm } from "./CustomAnimation.tsx";
 import { EFFECTS, effectInfo } from "./effects.ts";
 import { useHistory } from "./history.ts";
 import { CharacterForm, EffectForm, ObjectForm, SceneForm } from "./Inspector.tsx";
-import { PlannedView } from "./PlannedView.tsx";
+import { PlannedView, useSceneView } from "./PlannedView.tsx";
 
 const EMPTY: SceneData = {
   scene: {
@@ -113,7 +113,16 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
     phone: false,
     tablet: false,
     night: false,
+    layout: false,
   });
+  // The layout from this scene's viewpoint: how much shows over the painting,
+  // and whether it was asked for, by the guide or the Scene tab.
+  const [layoutOpacity, setLayoutOpacity] = useState(0.5);
+  const [viewOpened, setViewOpened] = useState(false);
+  const sceneView = useSceneView(gameId, sceneId, guides.layout || viewOpened);
+  // A scene seen from outside in the layout: an inside has no view to draw.
+  const layoutView = studio?.game.generation?.layout?.views[sceneId];
+  const overlayable = layoutView !== undefined && layoutView.inside === undefined;
   const [tab, setTab] = useState<"selection" | "scene" | "check">("scene");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string>();
@@ -414,6 +423,8 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
       else if (!mod && e.key === "o") setTool("object");
       else if (!mod && e.key === "c") setTool("character");
       else if (!mod && e.key === "n") setGuides((g) => ({ ...g, night: !g.night }));
+      else if (!mod && e.key === "l" && overlayable)
+        setGuides((g) => ({ ...g, layout: !g.layout }));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -626,6 +637,22 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
         {guide("phone", "Phone crop")}
         {guide("tablet", "Tablet crop")}
         {guide("night", "Night (N)", studioScene.images.night === undefined)}
+        {guide("layout", "Layout (L)", !overlayable)}
+        {guides.layout && overlayable && (
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={layoutOpacity}
+            onChange={(e) => setLayoutOpacity(Number(e.target.value))}
+            title="How much of the layout shows over the painting"
+            className="w-24 accent-zinc-300"
+          />
+        )}
+        {guides.layout && sceneView.error && (
+          <span className="text-xs text-red-300">{sceneView.error}</span>
+        )}
         <span className="flex-1" />
         <Button onClick={() => setDialog("repaint")} disabled={running !== undefined}>
           Repaint…
@@ -669,6 +696,11 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
           selection={selection}
           tool={tool}
           guides={guides}
+          layout={
+            sceneView.view?.image
+              ? { image: sceneView.view.image, opacity: layoutOpacity }
+              : undefined
+          }
           onSelect={select}
           onChange={change}
           onCreateObject={createObject}
@@ -762,12 +794,11 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
             {tab === "scene" && (
               <>
                 <SceneForm doc={doc} onChange={change} />
-                {plan && studio.game.generation?.layout?.views[sceneId] !== undefined && (
+                {plan && layoutView !== undefined && (
                   <PlannedView
-                    game={studio.id}
-                    scene={sceneId}
-                    painting={studioScene.images.background}
-                    orientation={plan.orientation}
+                    view={sceneView.view}
+                    error={sceneView.error}
+                    onOpen={() => setViewOpened(true)}
                   />
                 )}
                 {plan && (
