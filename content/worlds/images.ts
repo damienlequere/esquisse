@@ -8,6 +8,8 @@ import newWorld2SceneRuelleRougeFond from "./new-world2/scenes/ruelle-rouge/fond
 import villageMap from "./village/carte.webp";
 import villageSceneCheminDeLaCreteFond from "./village/scenes/chemin-de-la-crete/fond.webp";
 import villageSceneCourDesGrangesFond from "./village/scenes/cour-des-granges/fond.webp";
+import villageSceneCourDuMoulinFond from "./village/scenes/cour-du-moulin/fond.webp";
+import villageSceneEgliseSaintMartinFond from "./village/scenes/eglise-saint-martin/fond.webp";
 import villageScenePlaceDuVillageFond from "./village/scenes/place-du-village/fond.webp";
 
 // The games' images, for both apps: its map if it has one (carte.webp), opened
@@ -62,6 +64,16 @@ export const gameImages = {
       },
       "cour-des-granges": {
         background: villageSceneCourDesGrangesFond,
+        characters: {},
+        effects: {},
+      },
+      "cour-du-moulin": {
+        background: villageSceneCourDuMoulinFond,
+        characters: {},
+        effects: {},
+      },
+      "eglise-saint-martin": {
+        background: villageSceneEgliseSaintMartinFond,
         characters: {},
         effects: {},
       },

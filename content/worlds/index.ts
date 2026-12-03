@@ -17,6 +17,12 @@ import villageSceneCheminDeLaCreteScene from "./village/scenes/chemin-de-la-cret
 import villageSceneCourDesGrangesAspects from "./village/scenes/cour-des-granges/characters.json";
 import villageSceneCourDesGrangesObjects from "./village/scenes/cour-des-granges/objects.json";
 import villageSceneCourDesGrangesScene from "./village/scenes/cour-des-granges/scene.json";
+import villageSceneCourDuMoulinAspects from "./village/scenes/cour-du-moulin/characters.json";
+import villageSceneCourDuMoulinObjects from "./village/scenes/cour-du-moulin/objects.json";
+import villageSceneCourDuMoulinScene from "./village/scenes/cour-du-moulin/scene.json";
+import villageSceneEgliseSaintMartinAspects from "./village/scenes/eglise-saint-martin/characters.json";
+import villageSceneEgliseSaintMartinObjects from "./village/scenes/eglise-saint-martin/objects.json";
+import villageSceneEgliseSaintMartinScene from "./village/scenes/eglise-saint-martin/scene.json";
 import villageScenePlaceDuVillageAspects from "./village/scenes/place-du-village/characters.json";
 import villageScenePlaceDuVillageObjects from "./village/scenes/place-du-village/objects.json";
 import villageScenePlaceDuVillageScene from "./village/scenes/place-du-village/scene.json";
@@ -57,6 +63,16 @@ export const games = {
         scene: villageSceneCourDesGrangesScene,
         objects: villageSceneCourDesGrangesObjects,
         aspects: villageSceneCourDesGrangesAspects,
+      },
+      "cour-du-moulin": {
+        scene: villageSceneCourDuMoulinScene,
+        objects: villageSceneCourDuMoulinObjects,
+        aspects: villageSceneCourDuMoulinAspects,
+      },
+      "eglise-saint-martin": {
+        scene: villageSceneEgliseSaintMartinScene,
+        objects: villageSceneEgliseSaintMartinObjects,
+        aspects: villageSceneEgliseSaintMartinAspects,
       },
       "place-du-village": {
         scene: villageScenePlaceDuVillageScene,

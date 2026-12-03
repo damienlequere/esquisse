@@ -1,0 +1,41 @@
+{
+  "brief": "La cour du moulin à eau de Brumeval, au XIIIe siècle, au lever du soleil d'un matin de printemps, déserte : le moulin de pierre calcaire blonde et de colombages de chêne aux toits de tuiles moussues, sa grande roue de bois ruisselante immobile sur le bief, des sacs de grain et des meules de pierre posées contre le mur, et au-delà des jardins potagers en carrés et des haies, avec, au fond, les collines boisées derrière lesquelles le soleil se lève en plein contre-jour doré à travers la brume qui monte de l'eau.",
+  "title": "La cour du moulin",
+  "intro": "Au bas de la ruelle, tu débouches dans la cour déserte du moulin de Brumeval, où la grande roue se tait sur le bief fumant de brume. Face à toi, le soleil se lève derrière les collines et noie tout le vallon d'un contre-jour doré.",
+  "imageRatio": "16:9",
+  "opening": false,
+  "safe": {
+    "x0": 0.14,
+    "y0": 0.14,
+    "x1": 0.86,
+    "y1": 0.86
+  },
+  "style": "Matte painting numérique de cinéma, réaliste et très détaillé, comme un décor peint pour un film historique. Les proportions, l'anatomie et la perspective sont justes, les visages naturels et sobres. Les matières sont rendues avec précision et usure : pierre calcaire érodée et couverte de lichens, colombages de chêne gris et fendus, torchis écaillé, toits de lauzes et de tuiles moussues, pavés luisants d'humidité, fer forgé rouillé, bois patiné par les mains et les années. Palette du petit matin : bleus froids et gris perle dans les ombres, ors pâles, roses et ambres là où touche la lumière rasante du soleil levant. Lumière crédible venue de sources précises, ombres longues qui en découlent, clair-obscur doux, brume basse et fumées de cheminées qui accrochent les rayons. Atmosphère calme, fraîche et silencieuse, sérieuse, chargée d'histoire, riche en détails secondaires discrets qui ne prennent jamais le pas sur l'essentiel. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+  "light": "Aube de printemps en plein contre-jour : soleil levant au ras de l'horizon, face au regard, légèrement à gauche du centre (à l'est), derrière les collines boisées ; lumière rasante or pâle et ambre rosé qui vient du fond vers le spectateur, nimbant d'or les arêtes, les toits et la brume ; faces tournées vers le spectateur dans une ombre douce bleu-gris ; ombres longues et bleutées qui s'étirent vers le premier plan ; ciel clair, or et rose pâle autour du soleil, bleu pâle et froid vers le haut ; brume basse montant du bief qui diffuse et accroche les rayons.",
+  "background": {
+    "prompt": "Vue de face, à hauteur d'homme, depuis le bas d'une ruelle pavée à son débouché dans la cour d'un moulin à eau médiéval d'un village fortifié de la France du XIIIe siècle, regard tourné vers l'est, au lever du soleil d'un matin de printemps, entièrement vide de toute personne et de tout animal. La moitié inférieure de l'image est occupée par le sol de la cour, plat et dégagé : terre battue tassée et humide, semée de gravier, de touffes d'herbe drue, de brins de paille et de fines traces de farine, quelques flaques qui reflètent le ciel doré, de longues ombres bleutées qui viennent du fond vers le spectateur ; la cour reste vide et libre. Au premier plan, au centre, en bas, loin des bords de l'image, le bas de la ruelle pavée étroite qui remonte en pente vers l'ouest et la place, derrière le spectateur : une large bande de vieux pavés de calcaire blond et gris, arrondis et usés, luisants d'humidité et de rosée, aux joints de terre et de mousse, qui s'évase en éventail en entrant dans la cour et s'arrête en terre battue au pied du moulin, ses pavés mouillés scintillant de reflets dorés, bien visible et dégagée, sans personne dessus. Au centre, à une vingtaine de mètres, occupant le milieu de l'image du dessus de l'horizon jusqu'un peu au-dessus de la moitié de la hauteur, le moulin à eau, haut et massif : rez-de-chaussée de pierre calcaire blonde érodée, tachée de lichens et noircie d'humidité à sa base, étage à colombages de chêne gris et fendu au torchis écaillé, petites fenêtres à volets de bois délavé encore clos, une porte basse de chêne cloutée de fer, un grand toit de tuiles moussues en pente, une cheminée d'où monte une fumée fine ; sa façade tournée vers le spectateur est plongée dans une ombre bleu-gris douce, tandis que ses arêtes, le faîte de son toit et sa cheminée sont cernés d'un liseré d'or par le contre-jour. Sur son flanc droit, contre le bief, la grande roue de bois à aubes, sombre, ruisselante et immobile, ses aubes moussues gouttant d'eau qui étincelle dans la lumière. À droite, au premier plan et à mi-hauteur, le bief : un canal d'eau lente et sombre bordé de pierres maçonnées verdies de mousse, qui part du pied de la roue et file en diagonale vers le bord droit, sa surface miroitant d'or et de rose, d'où monte une brume blanche et lumineuse. À droite, à mi-distance, l'enceinte du moulin : un mur de pierre calcaire bas et long, aux pierres sèches couvertes de lichens et de lierre, couronné de touffes d'herbe et de giroflées, à contre-jour, son sommet doré. À gauche, plus loin, un tronçon bas de l'enceinte est du village, de même pierre calcaire érodée, en partie noyé dans la brume. Entre la cour et ces murs, et au-delà, des jardins potagers en carrés bordés de planches et de plessis d'osier, des rangs de jeunes pousses et de choux couverts de rosée, des haies vives d'aubépine en fleur, quelques arbres fruitiers fleuris, des tuteurs de noisetier. Au fond, derrière les murs, des collines boisées en douces silhouettes bleu-gris superposées dans la brume. Le soleil se lève juste au-dessus de la ligne des collines, à gauche du moulin, disque éblouissant d'or pâle qui inonde la brume de rayons obliques et fait briller la rosée. Détails secondaires discrets : un anneau d'attache rouillé scellé au mur du moulin, une vieille échelle de bois appuyée sous l'avant-toit, des traces de farine blanche sur le seuil, des nids de boue sous la corniche, des gouttes de rosée suspendues aux tuiles, un vol lointain de brume en écharpes au-dessus de l'eau, quelques fumées de cheminées au loin derrière les arbres. Ciel clair, or et rose pâle autour du soleil, se refroidissant en bleu pâle et gris perle vers le haut de l'image."
+  },
+  "objects": [
+    {
+      "id": "place-du-village",
+      "zone": {
+        "x0": 0.14,
+        "y0": 0.814,
+        "x1": 0.708,
+        "y1": 1
+      },
+      "paint": "le bas de la ruelle pavée étroite entre deux hautes maisons à colombages, qui remonte en pente vers l'ouest et la place, ses pavés humides luisants",
+      "detect": "the wet, gleaming cobblestone pavement at the bottom center of the image, in the foreground, leading back toward the viewer",
+      "label": "Le bas de la ruelle",
+      "actions": [
+        {
+          "label": "Remonter",
+          "exit": "place-du-village",
+          "text": "Derrière toi, les pavés humides luisent sous la lumière rasante et remontent en pente vers la ruelle étroite, entre les hautes maisons à colombages encore plongées dans l'ombre. Là-haut, la place du bourg s'éveille à peine, et quelques volets claquent déjà dans le silence."
+        }
+      ]
+    }
+  ],
+  "characters": [],
+  "back": "place-du-village"
+}
