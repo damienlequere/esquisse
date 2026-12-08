@@ -93,7 +93,7 @@ export const SceneCards = ({
               // Hovered, it grows a little, smoothly, above its neighbours.
               "relative col-span-2 overflow-hidden rounded-lg border bg-zinc-900 transition-transform duration-200 ease-out hover:z-10 hover:scale-105 motion-reduce:transition-none",
               playing === id ? "border-zinc-300" : "border-zinc-800",
-              on && "outline-2 outline-offset-2 outline-white",
+              on && "outline-[0.5rem] outline-offset-2 outline-white",
             )}
           >
             <Link
