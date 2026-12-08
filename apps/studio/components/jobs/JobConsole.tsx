@@ -149,7 +149,7 @@ export const JobConsole = ({ id }: { id: string }) => {
               );
             case "answer":
               return (
-                <p key={event.seq} className="text-sky-300">
+                <p key={event.seq} className="text-primary-300">
                   › {event.text}
                 </p>
               );

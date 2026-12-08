@@ -127,7 +127,7 @@ export const Jobs = ({ children }: { children: ReactNode }) => {
             >
               <StatusDot job={job} />
               {jobLabel(job)}
-              {job.waiting && <span className="font-semibold text-sky-300">· waiting for you</span>}
+              {job.waiting && <span className="font-semibold text-primary-300">· waiting for you</span>}
             </button>
           ))}
           {over.length > 0 && (
@@ -147,7 +147,7 @@ export const StatusDot = ({ job }: { job: JobSummary }) => (
   <span
     className={cx(
       "size-2 shrink-0 rounded-full",
-      job.status === "running" && (job.waiting ? "bg-sky-400" : "animate-pulse bg-zinc-300"),
+      job.status === "running" && (job.waiting ? "bg-primary" : "animate-pulse bg-zinc-300"),
       job.status === "done" && "bg-emerald-500",
       job.status === "failed" && "bg-red-500",
       job.status === "cancelled" && "bg-zinc-600",
