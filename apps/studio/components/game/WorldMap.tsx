@@ -2,7 +2,7 @@
 
 // A game's map (carte.webp), with the places of its plan on it (world.json's
 // generation.map): each scene where the player stands in it, the paths between
-// them, its exits. A scene painted is a dot, selected with a click; a scene
+// them, its exits. A scene painted is a dot, not selected with a click; a scene
 // next to one painted, where the player can go from there, a ring, painted
 // with a click; the others, further, are not painted yet: the player cannot
 // reach them. A game with its world and its first scene painted, and no other,
@@ -59,15 +59,14 @@ export const WorldMap = ({
   studio,
   busy,
   selected,
-  onSelect,
   onPaint,
   onDraw,
 }: {
   studio: StudioGame;
   // A command runs on the game: nothing else starts.
   busy: boolean;
+  // The scene selected on the page (its card): shown on the map, not chosen there.
   selected?: string;
-  onSelect(scene: string | undefined): void;
   onPaint(scene: string): void;
   onDraw(): void;
 }) => {
@@ -206,13 +205,11 @@ export const WorldMap = ({
               <button
                 key={s.id}
                 type="button"
-                disabled={!painted && (!isNext || busy)}
-                onClick={() =>
-                  painted ? onSelect(selected === s.id ? undefined : s.id) : onPaint(s.id)
-                }
+                disabled={painted || !isNext || busy}
+                onClick={() => onPaint(s.id)}
                 title={
                   painted
-                    ? `${label}: click to select it`
+                    ? label
                     : isNext
                       ? `${p.name}, ${p.where}: click to paint it`
                       : `${p.name}, ${p.where}: not reachable yet, paint a scene next to it first`
