@@ -88,7 +88,8 @@ export const Scene = ({
   capsule?: CapsuleView;
   data: SceneData;
   images: SceneImages<StaticImageData>;
-  // The game's map, where it has one (carte.webp), opened by the ring menu.
+  // The game's map, where it has one (its travel map, carte-voyage.webp, or
+  // else carte.webp), opened by the ring menu.
   map?: StaticImageData;
   // Where the player is on the map, and what they see from there.
   sight?: MapSight;

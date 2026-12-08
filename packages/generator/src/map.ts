@@ -29,6 +29,9 @@
 // others with the landmarks seen from them in the layout. The next scenes are
 // painted from it, one by one, each from the places next to those painted (pnpm
 // generate-scene, or the map in the studio).
+//
+// The travel map is then drawn from it, the one the game shows (see
+// travel-map.ts); a travel map drawn from an earlier map is removed first.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -55,6 +58,7 @@ import { compass, dayLight, layoutProblems, lightWords } from "./layout.ts";
 import { IMAGE_MODEL, show } from "./paint.ts";
 import { format, gameDir, sceneDir, writeRegistries } from "./registry.ts";
 import { json, type Session } from "./session.ts";
+import { dropTravelMap, makeTravelMap } from "./travel-map.ts";
 import { layoutWriter, type MapPlan, mapWriter, planErrors } from "./write-game.ts";
 import { TEXT_MODEL, zoneWords } from "./write-scene.ts";
 
@@ -390,8 +394,11 @@ export const makeMap = async ({
         .resize(2048, 2048, { fit: "inside", withoutEnlargement: true })
         .webp({ quality: 88 })
         .toFile(join(gameDir(game), "carte.webp"));
+      dropTravelMap(game);
       writeRegistries();
       console.log(`✓ Saved: the map of "${game}", ${plan.scenes.length} scenes planned on it`);
+      // The map the game shows, drawn from it.
+      await makeTravelMap({ session, geminiKey, game });
       return true;
     }
   }

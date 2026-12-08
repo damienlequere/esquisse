@@ -43,6 +43,7 @@ pnpm typecheck
 pnpm lint            # pnpm format to fix
 pnpm generate-world <game> "brief" [--model <id>] [--art <id>|"direction"] [--scenes <n>]  # a new game, step by step: its world and first scene, then its map with n scenes in all (2 to 12; four to six without it) (see A new game)
 pnpm generate-map <game> [--model <id>]  # a game's map, drawn from its first scene, with its other scenes as places on it (see A game's map)
+pnpm generate-travel-map <game>  # a game's travel map, the one the game shows: its map as a traveller's paper map, without text (see A game's travel map)
 pnpm generate-scene <game> <id> portrait|landscape "brief" [--art <id>|"direction"]  # a new scene of a game, its background only (see Generating a scene)
 pnpm link-world <game>  # links a game made by pnpm generate-world, from its plan: its exits found in its scenes, its links (see Linking a game)
 pnpm generate-night <game> [<scene>…]  # each scene's night, painted from its background (see A game's night)
@@ -284,6 +285,7 @@ plays on a scene's first visit only. A scene with `"opening": false` in its
 | `content/worlds/<game>/scenes/<id>/*.webp` | Converted images, for both apps |
 | `content/worlds/<game>/scenes/<id>/sources/` | Original images, never bundled |
 | `content/worlds/<game>/carte.webp`, `sources/carte.jpg` | The game's map, opened from the ring menu, and its original, never bundled (`sources/carte.svg` for a map drawn by hand) |
+| `content/worlds/<game>/carte-voyage.webp`, `sources/carte-voyage.jpg` | The game's travel map, opened from the ring menu in place of `carte.webp`, and its original, never bundled |
 | `content/worlds/index.ts` | The games, with their scenes, for both apps (generated) |
 | `content/worlds/images.ts` | The games' images, for both apps (generated): Next and Metro each need every import spelled out, and each makes it what it shows |
 | `apps/web/components/Scene.tsx`, `apps/mobile/src/components/Scene.tsx` | The scene, in each app |
@@ -338,8 +340,9 @@ tombe. » or « Le jour se lève. », and every scene with its night shows it un
 the player waits again; one without stays in daylight. The background's
 animations are the day's: none at night.
 
-A game with its map (`content/worlds/<game>/carte.webp`, listed for both apps
-as `map` in `content/worlds/images.ts`) has a **map item** in its ring menu,
+A game with its map (`content/worlds/<game>/carte-voyage.webp`, its travel
+map, otherwise `carte.webp`, listed for both apps as `map` in
+`content/worlds/images.ts`) has a **map item** in its ring menu,
 after the logbook: a map folded in three (`RING_ICONS.map`). It opens the map,
 in a window, as large as the frame lets it be, in every scene of the game.
 It is painted by `pnpm generate-world` or `pnpm generate-map` from the game's
@@ -366,6 +369,7 @@ $ pnpm check-world
 | `packages/generator/src/generate-scene.ts` | The background, written, painted, validated, saved and listed for both apps |
 | `packages/generator/src/generate-world.ts` | A new game, step by step: its world and first scene, painted as generate-scene paints one, then its map, kept in its `world.json` |
 | `packages/generator/src/map.ts`, `generate-map.ts` | A game's map from its first scene: its plan, its layout, the map painted over it, saved |
+| `packages/generator/src/travel-map.ts`, `generate-travel-map.ts` | A game's travel map, the one the game shows: drawn from its painted map and its layout, without text, saved |
 | `packages/generator/src/layout.ts`, `greybox.ts` | A game's layout, the world as simple shapes: what is computed from it and its checks; drawn as grey volumes from above and from each scene's viewpoint |
 | `packages/generator/src/link-world.ts` | A game linked from its plan: each exit's threshold found in its scene, made an object, and the game's links |
 | `packages/generator/src/generate-night.ts` | Each scene's night, its background painted again, listed for both apps |
@@ -592,6 +596,36 @@ and in `world.json`'s `generation` the layout (`layout`), the map (`map`: its
 prompt, its changes, and its places, each with its name, where it is, and `x`,
 `y` as fractions of the image) and the scenes of the plan, each but the first
 with the landmarks its view of the layout shows.
+
+The game's travel map is then drawn from it (see A game's travel map); one
+drawn from an earlier map is removed first.
+
+### A game's travel map
+
+```bash
+pnpm generate-travel-map <game>
+```
+
+Asked right after the map is validated (`pnpm generate-world`, `pnpm
+generate-map`), or run later, for a game with its map painted over its layout,
+whatever its scenes painted since; run again, it draws it again. In the studio:
+Draw the travel map, under the places to go next.
+
+The map as a traveller's paper map, the one the game shows
+(`packages/generator/src/travel-map.ts`): Gemini draws it from the painted map
+(`sources/carte.jpg`) and the layout seen from above, at the same framing, north
+up: a practical map on folded, slightly worn paper, drawn as a cartographer
+would (roads, water in blue, relief in hatching, buildings as small symbols), of
+the world's own time (its `setting`), without any text: each place is known by
+its symbols and its shape. The framing being the painted map's, the player's
+point and what they see fall where they should. `v` validate, `r` draw
+again, `m` describe a change (added to what Gemini is asked), `p` pass (the
+game shows `carte.webp`).
+
+What is validated is saved at once: `carte-voyage.webp` in the game's folder
+(listed for both apps as the game's `map`, in place of `carte.webp`), its
+original in `sources/carte-voyage.jpg`, and in `world.json`
+`generation.map.travel` (what Gemini got, and the changes asked).
 
 ### A game's layout
 

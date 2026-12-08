@@ -75,7 +75,7 @@ export const NextSteps = ({
   busy: boolean;
   // The game has changes not saved: linking rewrites world.json.
   dirty: boolean;
-  onRun(command: "link-world" | "generate-night" | "generate-map"): void;
+  onRun(command: "link-world" | "generate-night" | "generate-map" | "generate-travel-map"): void;
   onPaint(scene: string): void;
   // Every scene of the plan not painted yet is being painted, one after another.
   paintingAll: boolean;
@@ -137,6 +137,7 @@ export const NextSteps = ({
           busy={busy}
           onPaint={onPaint}
           onDraw={() => onRun("generate-map")}
+          onDrawTravel={() => onRun("generate-travel-map")}
         />
       ) : (
         unlinked.length === 0 &&

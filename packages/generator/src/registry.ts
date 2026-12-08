@@ -39,12 +39,15 @@ type ListedScene = {
   characters: string[];
   effects: { id: string; files: string[] }[];
 };
-// map: whether it has its map (carte.webp).
+// map: the map it shows, if it has one: its travel map (carte-voyage.webp),
+// otherwise its painted map (carte.webp).
 type ListedGame = {
   id: string;
   scenes: ListedScene[];
-  map: boolean;
+  map?: string;
 };
+
+const MAPS = ["carte-voyage", "carte"];
 
 const folders = (dir: string) =>
   existsSync(dir)
@@ -83,6 +86,11 @@ const listScenes = (game: string): ListedScene[] =>
       : [];
   });
 
+const mapOf = (game: string) => {
+  const map = MAPS.find((m) => existsSync(join(gameDir(game), `${m}.webp`)));
+  return map === undefined ? {} : { map };
+};
+
 // The games the apps can play: those whose first scene is listed.
 export const listGames = (): ListedGame[] =>
   folders(GAMES).flatMap((id) => {
@@ -95,7 +103,7 @@ export const listGames = (): ListedGame[] =>
       {
         id,
         scenes,
-        map: existsSync(join(gameDir(id), "carte.webp")),
+        ...mapOf(id),
       },
     ];
   });
@@ -150,7 +158,7 @@ export const isGameId = (id: string): id is GameId => Object.hasOwn(games, id);
 
 const sceneAsset = (game: string, scene: string, file: string) =>
   `./${game}/scenes/${scene}/${file}.webp`;
-const mapAsset = (game: string) => `./${game}/carte.webp`;
+const mapAsset = (game: string, map: string) => `./${game}/${map}.webp`;
 
 const sceneFiles = ({ night, characters, effects }: ListedScene) => [
   "fond",
@@ -183,13 +191,19 @@ ${imports(
         return [path, `import ${sceneName(g.id, s.id)}${pascal(file)} from "${path}";`];
       }),
     ),
-    ...(g.map
-      ? [[mapAsset(g.id), `import ${camel(g.id)}Map from "${mapAsset(g.id)}";`] as [string, string]]
+    ...(g.map !== undefined
+      ? [
+          [mapAsset(g.id, g.map), `import ${camel(g.id)}Map from "${mapAsset(g.id, g.map)}";`] as [
+            string,
+            string,
+          ],
+        ]
       : []),
   ]),
 )}
 
-// The games' images, for both apps: its map if it has one (carte.webp), opened
+// The games' images, for both apps: its map if it has one (its travel map,
+// carte-voyage.webp, otherwise carte.webp), opened
 // from the ring menu; each scene's background, its night if it
 // has one, its characters' layers, and the images of its background's
 // animations, by effect (see effectFiles). Each app's bundler makes each import

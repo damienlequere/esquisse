@@ -121,7 +121,8 @@ export const Scene = ({
 }: {
   data: SceneData;
   images: SceneImages<ImageSourcePropType>;
-  // The game's map, where it has one (carte.webp), opened by the ring menu.
+  // The game's map, where it has one (its travel map, carte-voyage.webp, or
+  // else carte.webp), opened by the ring menu.
   map?: ImageSourcePropType;
   // Where the player is on the map, and what they see from there.
   sight?: MapSight;

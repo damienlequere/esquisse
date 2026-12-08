@@ -43,6 +43,7 @@ export const COMMANDS: Record<JobSummary["command"], string> = {
   "generate-world": "New world",
   "generate-scene": "Paint a scene",
   "generate-map": "Draw the map",
+  "generate-travel-map": "Draw the travel map",
   "link-world": "Link exits",
   "generate-night": "Paint nights",
   "remove-scene": "Remove scene",
@@ -127,7 +128,9 @@ export const Jobs = ({ children }: { children: ReactNode }) => {
             >
               <StatusDot job={job} />
               {jobLabel(job)}
-              {job.waiting && <span className="font-semibold text-primary-300">· waiting for you</span>}
+              {job.waiting && (
+                <span className="font-semibold text-primary-300">· waiting for you</span>
+              )}
             </button>
           ))}
           {over.length > 0 && (

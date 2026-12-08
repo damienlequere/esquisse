@@ -156,6 +156,7 @@ export const readGame = (game: string): StudioGame => {
     game: readJson<Game>(file),
     scenes,
     map: media(join(gameDir(game), "carte.webp")),
+    travelMap: media(join(gameDir(game), "carte-voyage.webp")),
   };
 };
 

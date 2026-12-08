@@ -14,11 +14,13 @@ import type { StudioGame } from "../../lib/types.ts";
 import { Button, cx } from "../ui.tsx";
 import { type LayoutHover, LayoutLayer, outsideSquare } from "./LayoutLayer.tsx";
 
-// What the map's frame shows: the painted map, the layout it was painted over
-// on it, or the layout alone.
-type Show = "map" | "both" | "layout";
+// What the map's frame shows: the painted map, the travel map drawn from it
+// (the one the game shows), the layout it was painted over on it, or the
+// layout alone.
+type Show = "map" | "travel" | "both" | "layout";
 const SHOWN: { show: Show; label: string }[] = [
   { show: "map", label: "Map" },
+  { show: "travel", label: "Travel map" },
   { show: "both", label: "Map + layout" },
   { show: "layout", label: "Layout" },
 ];
@@ -81,27 +83,32 @@ export const WorldMap = ({
   const layout = generation?.layout;
   const [chosen, setShow] = useState<Show>("map");
   const [hovered, setHovered] = useState<LayoutHover>();
-  // Without a map, only the layout; without a layout, only the map.
-  const show: Show = layout === undefined ? "map" : studio.map === undefined ? "layout" : chosen;
+  // Without a map, only the layout; without a layout, only the map; without a
+  // travel map, not it.
+  const travel = studio.travelMap;
+  const shown = layout === undefined ? "map" : studio.map === undefined ? "layout" : chosen;
+  const show: Show = shown === "travel" && travel === undefined ? "map" : shown;
 
   // Under the frame: what is shown, and what the pointer is on in the layout.
   const legend = layout && (
     <div className="flex flex-col gap-1.5">
       {studio.map !== undefined && (
         <div className="flex gap-1">
-          {SHOWN.map(({ show: s, label }) => (
-            <Button
-              key={s}
-              variant={show === s ? "primary" : "ghost"}
-              onClick={() => setShow(s)}
-              className="text-xs"
-            >
-              {label}
-            </Button>
-          ))}
+          {SHOWN.filter((s) => s.show !== "travel" || travel !== undefined).map(
+            ({ show: s, label }) => (
+              <Button
+                key={s}
+                variant={show === s ? "primary" : "ghost"}
+                onClick={() => setShow(s)}
+                className="text-xs"
+              >
+                {label}
+              </Button>
+            ),
+          )}
         </div>
       )}
-      {show !== "map" && (
+      {(show === "both" || show === "layout") && (
         <p className="min-h-8 text-xs text-zinc-400">
           {hovered ? (
             <>
@@ -120,7 +127,7 @@ export const WorldMap = ({
       )}
     </div>
   );
-  const layer = layout && show !== "map" && (
+  const layer = layout && (show === "both" || show === "layout") && (
     <LayoutLayer
       layout={layout}
       plan={plan}
@@ -166,7 +173,12 @@ export const WorldMap = ({
       <div className="flex w-full max-w-[min(100%,calc(100dvh-13rem))] shrink-0 flex-col gap-2">
         <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900">
           {show !== "layout" && (
-            <img src={studio.map} alt="" draggable={false} className="size-full object-cover" />
+            <img
+              src={show === "travel" ? travel : studio.map}
+              alt=""
+              draggable={false}
+              className="size-full object-cover"
+            />
           )}
           {layer}
           <svg
@@ -256,12 +268,15 @@ export const NextPlaces = ({
   busy,
   onPaint,
   onDraw,
+  onDrawTravel,
 }: {
   studio: StudioGame;
   // A command runs on the game: nothing else starts.
   busy: boolean;
   onPaint(scene: string): void;
   onDraw(): void;
+  // Draws the travel map, the one the game shows, from the painted map.
+  onDrawTravel(): void;
 }) => {
   const generation = studio.game.generation;
   const plan = generation?.scenes ?? [];
@@ -322,13 +337,24 @@ export const NextPlaces = ({
       <p className="text-xs text-zinc-600">
         Once a scene is painted, its exits are found in it by Link exits, proposed here.
       </p>
-      {drawable && (
-        <div>
+      <div className="flex flex-wrap gap-1">
+        {generation?.layout !== undefined && (
+          <Button
+            variant="ghost"
+            onClick={onDrawTravel}
+            disabled={busy}
+            className="text-xs"
+            title="The map as a traveller's paper map, without text: the one the game shows"
+          >
+            {studio.travelMap === undefined ? "Draw the travel map" : "Draw the travel map again"}
+          </Button>
+        )}
+        {drawable && (
           <Button variant="ghost" onClick={onDraw} disabled={busy} className="text-xs">
             Draw the map again from {start}
           </Button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 };

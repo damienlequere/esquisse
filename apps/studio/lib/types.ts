@@ -25,6 +25,8 @@ export type StudioGame = {
   scenes: Record<string, StudioScene>;
   // Its map (carte.webp), if it has one.
   map?: string;
+  // Its travel map (carte-voyage.webp), the one the game shows, if it has one.
+  travelMap?: string;
 };
 
 // What the studio sends its preview (see components/Preview.tsx): the game as
@@ -57,6 +59,7 @@ export type Command =
   | "generate-world"
   | "generate-scene"
   | "generate-map"
+  | "generate-travel-map"
   | "link-world"
   | "generate-night"
   | "remove-scene"

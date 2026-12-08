@@ -143,6 +143,7 @@ const argsOf = (r: JobRequest): { args: string[]; scene?: string } => {
       return { args: [game, ...(model ? ["--model", model] : [])] };
     }
     case "link-world":
+    case "generate-travel-map":
       return { args: [game] };
     case "generate-night": {
       const scenes = (r.scenes ?? []).map(checkId);
