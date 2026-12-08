@@ -694,6 +694,8 @@ const Window = ({
 // The game's map, in its window: as large as the screen lets it be, less the
 // backdrop's and the window's margins (p-4, p-5), its proportions kept.
 const MAP_MARGIN = 2 * (16 + 20);
+// No side longer than this on a big screen (the web's 32rem).
+const MAP_MAX = 512;
 const MapImage = ({
   source,
   screen,
@@ -707,7 +709,7 @@ const MapImage = ({
   const asset = Image.resolveAssetSource(source);
   const ratio = asset?.width && asset.height ? asset.width / asset.height : 3 / 5;
   const room = { width: screen.width - MAP_MARGIN, height: screen.height - MAP_MARGIN };
-  const w = Math.min(room.width, room.height * ratio);
+  const w = Math.min(room.width, room.height * ratio, MAP_MAX, MAP_MAX * ratio);
   return (
     <View style={{ width: w, height: w / ratio }}>
       <Image
