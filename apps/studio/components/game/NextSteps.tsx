@@ -1,13 +1,14 @@
 "use client";
 
-// What to do next on a game, in its page's right panel, each only when there is
-// something to do: link the exits of the plan not made or not linked yet
-// (link-world), paint all the scenes of the plan not painted yet (generate-scene,
-// one after another), paint the nights missing (generate-night), and, once the map is
-// drawn, the places the player can go next (NextPlaces).
+// What to do next on a game, in its page's right panel, by order of priority,
+// each only when there is something to do: paint all the scenes of the plan not
+// painted yet (generate-scene, one after another), link the exits of the plan
+// not made or not linked yet (link-world), paint the nights missing
+// (generate-night), and, once the map is drawn, the places the player can go
+// next (NextPlaces).
 
 import type { StudioGame } from "../../lib/types.ts";
-import { Button, cx } from "../ui.tsx";
+import { Button } from "../ui.tsx";
 import { NextPlaces } from "./WorldMap.tsx";
 
 // The scenes painted whose plan's exits are not all made, or not all linked
@@ -44,29 +45,16 @@ const Step = ({
   title,
   disabled,
   onClick,
-  next = false,
 }: {
   text: string;
   action: string;
   title: string;
   disabled: boolean;
   onClick(): void;
-  // The step to take first: it stands out, its button too.
-  next?: boolean;
 }) => (
-  <div
-    className={cx(
-      "flex items-start gap-3 rounded-lg border p-3",
-      next ? "border-zinc-500 bg-zinc-800" : "border-zinc-800 bg-zinc-900",
-    )}
-  >
-    <p className={cx("min-w-0 flex-1 text-xs", next ? "text-zinc-200" : "text-zinc-400")}>{text}</p>
-    <Button
-      variant={next ? "primary" : "default"}
-      onClick={onClick}
-      disabled={disabled}
-      title={title}
-    >
+  <div className="flex items-start gap-3 rounded-lg border border-zinc-800 bg-zinc-900 p-3">
+    <p className="min-w-0 flex-1 text-xs text-zinc-400">{text}</p>
+    <Button onClick={onClick} disabled={disabled} title={title}>
       {action}
     </Button>
   </div>
@@ -102,20 +90,6 @@ export const NextSteps = ({
     ids.length > 4 ? `${ids.slice(0, 3).join(", ")} and ${ids.length - 3} more` : ids.join(", ");
   return (
     <div className="flex flex-col gap-3">
-      {unlinked.length > 0 && (
-        <Step
-          text={`Exits of the plan to make or link in ${unlinked.length} scene${unlinked.length > 1 ? "s" : ""}: ${list(unlinked.map((s) => s.id))}.`}
-          action="Link exits"
-          title={
-            dirty
-              ? "Save first: it rewrites world.json"
-              : "Finds each planned exit in its scene, makes it an object, and writes the links"
-          }
-          disabled={busy || dirty}
-          onClick={() => onRun("link-world")}
-          next
-        />
-      )}
       {toPaint.length > 0 && (
         <Step
           text={
@@ -133,6 +107,19 @@ export const NextSteps = ({
           }
           disabled={!paintingAll && (busy || dirty)}
           onClick={paintingAll ? onStopPainting : onPaintAll}
+        />
+      )}
+      {unlinked.length > 0 && (
+        <Step
+          text={`Exits of the plan to make or link in ${unlinked.length} scene${unlinked.length > 1 ? "s" : ""}: ${list(unlinked.map((s) => s.id))}.`}
+          action="Link exits"
+          title={
+            dirty
+              ? "Save first: it rewrites world.json"
+              : "Finds each planned exit in its scene, makes it an object, and writes the links"
+          }
+          disabled={busy || dirty}
+          onClick={() => onRun("link-world")}
         />
       )}
       {nights.length > 0 && (
