@@ -6,7 +6,7 @@
 // drawn, the places the player can go next (NextPlaces).
 
 import type { StudioGame } from "../../lib/types.ts";
-import { Button } from "../ui.tsx";
+import { Button, cx } from "../ui.tsx";
 import { NextPlaces } from "./WorldMap.tsx";
 
 // The scenes painted whose plan's exits are not all made, or not all linked
@@ -39,16 +39,29 @@ const Step = ({
   title,
   disabled,
   onClick,
+  next = false,
 }: {
   text: string;
   action: string;
   title: string;
   disabled: boolean;
   onClick(): void;
+  // The step to take first: it stands out, its button too.
+  next?: boolean;
 }) => (
-  <div className="flex items-start gap-3 rounded-lg border border-zinc-800 bg-zinc-900 p-3">
-    <p className="min-w-0 flex-1 text-xs text-zinc-400">{text}</p>
-    <Button onClick={onClick} disabled={disabled} title={title}>
+  <div
+    className={cx(
+      "flex items-start gap-3 rounded-lg border p-3",
+      next ? "border-zinc-500 bg-zinc-800" : "border-zinc-800 bg-zinc-900",
+    )}
+  >
+    <p className={cx("min-w-0 flex-1 text-xs", next ? "text-zinc-200" : "text-zinc-400")}>{text}</p>
+    <Button
+      variant={next ? "primary" : "default"}
+      onClick={onClick}
+      disabled={disabled}
+      title={title}
+    >
       {action}
     </Button>
   </div>
@@ -86,6 +99,7 @@ export const NextSteps = ({
           }
           disabled={busy || dirty}
           onClick={() => onRun("link-world")}
+          next
         />
       )}
       {nights.length > 0 && (
