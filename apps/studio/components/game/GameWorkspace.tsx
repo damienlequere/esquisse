@@ -7,7 +7,7 @@
 import type { Game } from "@esquisse/engine";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { send } from "../../lib/client/api.ts";
 import { useGame } from "../../lib/client/useGame.ts";
 import type { StudioGame } from "../../lib/types.ts";
@@ -16,7 +16,7 @@ import { draftGame, usePlayWindow } from "../Preview.tsx";
 import { Button, cx, Dialog, Field, PAGE, TextArea } from "../ui.tsx";
 import { CheckReport, useCheck } from "./CheckReport.tsx";
 import { GameGeneration } from "./Generation.tsx";
-import { NextSteps } from "./NextSteps.tsx";
+import { NextSteps, unpainted } from "./NextSteps.tsx";
 import { SceneCards } from "./SceneCards.tsx";
 import { nextScenes, WorldMap } from "./WorldMap.tsx";
 
@@ -36,6 +36,17 @@ export const GameWorkspace = ({ id }: { id: string }) => {
   const jobs = useJobs();
   const running = jobs.running(id);
   const router = useRouter();
+  // Paint all scenes: each scene of the plan not painted yet, one job after
+  // another. The chain stops when a job fails or is cancelled, when its scene is
+  // not painted after all (the author left), or when the page holds changes.
+  const [paintingAll, setPaintingAll] = useState(false);
+  // A scene painted in the chain, the game not read again yet.
+  const [awaiting, setAwaiting] = useState(false);
+  const chain = useRef<{ scene?: string; after?: StudioGame }>({});
+  const studioRef = useRef(studio);
+  studioRef.current = studio;
+  const dirtyRef = useRef(dirty);
+  dirtyRef.current = dirty;
 
   // The draft follows the disk, unless it holds changes.
   useEffect(() => {
@@ -96,28 +107,63 @@ export const GameWorkspace = ({ id }: { id: string }) => {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  if (error) return <p className="p-6 text-sm text-red-300">{error}</p>;
-  if (studio === undefined || draft === undefined || preview === undefined)
-    return <p className="p-6 text-sm text-zinc-500">Loading…</p>;
-
-  const painted = Object.keys(studio.scenes);
   const start = async (request: Parameters<typeof jobs.start>[0]) => {
     try {
       await jobs.start(request);
+      return true;
     } catch (e) {
       setSaveError((e as Error).message);
+      return false;
     }
   };
-  const paintPlanned = (scene: string) => {
-    const plan = studio.game.generation?.scenes.find((s) => s.id === scene);
-    if (plan === undefined) return;
-    start({
+  const paintPlanned = (scene: string, game = studio) => {
+    const plan = game?.game.generation?.scenes.find((s) => s.id === scene);
+    if (plan === undefined) return Promise.resolve(false);
+    return start({
       command: "generate-scene",
       game: id,
       scene,
       orientation: plan.orientation,
       brief: plan.brief,
     });
+  };
+  // The next scene of the plan not painted yet, one the player can reach first.
+  const paintNext = (game: StudioGame) => {
+    const reachable = new Set(nextScenes(game).map((s) => s.id));
+    const left = unpainted(game);
+    const next = left.find((s) => reachable.has(s.id)) ?? left[0];
+    chain.current = { scene: next?.id };
+    if (next === undefined) setPaintingAll(false);
+    else paintPlanned(next.id, game).then((started) => started || setPaintingAll(false));
+  };
+  // The paint of a scene over, the next one, once the game is read again.
+  useEffect(() => {
+    if (!paintingAll) return;
+    return jobs.onDone(id, (job) => {
+      if (job.command !== "generate-scene" || job.status !== "done" || dirtyRef.current) {
+        setPaintingAll(false);
+        return;
+      }
+      chain.current.after = studioRef.current;
+      setAwaiting(true);
+    });
+  }, [paintingAll, id, jobs.onDone]);
+  useEffect(() => {
+    if (!awaiting || studio === undefined || studio === chain.current.after) return;
+    setAwaiting(false);
+    const { scene } = chain.current;
+    if (scene !== undefined && studio.scenes[scene] === undefined) setPaintingAll(false);
+    else paintNext(studio);
+  });
+
+  if (error) return <p className="p-6 text-sm text-red-300">{error}</p>;
+  if (studio === undefined || draft === undefined || preview === undefined)
+    return <p className="p-6 text-sm text-zinc-500">Loading…</p>;
+
+  const painted = Object.keys(studio.scenes);
+  const paintAll = () => {
+    setPaintingAll(true);
+    paintNext(studio);
   };
 
   return (
@@ -225,6 +271,8 @@ export const GameWorkspace = ({ id }: { id: string }) => {
               dirty={dirty}
               onRun={(command) => start({ command, game: id })}
               onPaint={paintPlanned}
+              paintingAll={paintingAll}
+              onPaintAll={paintAll}
             />
           </section>
           <section className="flex flex-col gap-2">

@@ -2,7 +2,8 @@
 
 // What to do next on a game, in its page's right panel, each only when there is
 // something to do: link the exits of the plan not made or not linked yet
-// (link-world), paint the nights missing (generate-night), and, once the map is
+// (link-world), paint all the scenes of the plan not painted yet (generate-scene,
+// one after another), paint the nights missing (generate-night), and, once the map is
 // drawn, the places the player can go next (NextPlaces).
 
 import type { StudioGame } from "../../lib/types.ts";
@@ -28,6 +29,10 @@ export const unlinkedScenes = (studio: StudioGame) =>
           !scene.objects.some((o) => o.id === e.id),
     );
   });
+
+// The scenes of the plan not painted yet.
+export const unpainted = (studio: StudioGame) =>
+  (studio.game.generation?.scenes ?? []).filter((s) => studio.scenes[s.id] === undefined);
 
 // The scenes painted without their night.
 export const nightless = (studio: StudioGame) =>
@@ -73,6 +78,8 @@ export const NextSteps = ({
   dirty,
   onRun,
   onPaint,
+  paintingAll,
+  onPaintAll,
 }: {
   studio: StudioGame;
   // A command runs on the game: nothing else starts.
@@ -81,8 +88,12 @@ export const NextSteps = ({
   dirty: boolean;
   onRun(command: "link-world" | "generate-night" | "generate-map"): void;
   onPaint(scene: string): void;
+  // Every scene of the plan not painted yet is being painted, one after another.
+  paintingAll: boolean;
+  onPaintAll(): void;
 }) => {
   const unlinked = unlinkedScenes(studio);
+  const toPaint = unpainted(studio);
   const nights = nightless(studio);
   const list = (ids: string[]) =>
     ids.length > 4 ? `${ids.slice(0, 3).join(", ")} and ${ids.length - 3} more` : ids.join(", ");
@@ -100,6 +111,23 @@ export const NextSteps = ({
           disabled={busy || dirty}
           onClick={() => onRun("link-world")}
           next
+        />
+      )}
+      {toPaint.length > 0 && (
+        <Step
+          text={
+            paintingAll
+              ? `Painting every scene of the plan, one after another: ${toPaint.length} left.`
+              : `${toPaint.length} scene${toPaint.length > 1 ? "s" : ""} of the plan not painted yet: ${list(toPaint.map((s) => s.id))}.`
+          }
+          action={paintingAll ? "Painting…" : "Paint all scenes"}
+          title={
+            dirty
+              ? "Save first: each scene painted rewrites world.json"
+              : "Paints each scene of the plan not painted yet, one after another, those the player can reach first: each one asks to be validated"
+          }
+          disabled={busy || dirty || paintingAll}
+          onClick={onPaintAll}
         />
       )}
       {nights.length > 0 && (
@@ -120,7 +148,8 @@ export const NextSteps = ({
         />
       ) : (
         unlinked.length === 0 &&
-        nights.length === 0 && <p className="text-sm text-zinc-500">Nothing to do for now.</p>
+        nights.length === 0 &&
+        toPaint.length === 0 && <p className="text-sm text-zinc-500">Nothing to do for now.</p>
       )}
     </div>
   );
