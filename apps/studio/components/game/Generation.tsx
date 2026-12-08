@@ -118,18 +118,29 @@ export const PlannedScene = ({ plan, world }: { plan: GeneratedScene; world?: Wo
   </div>
 );
 
-export const GameGeneration = ({ game }: { game: Game }) => {
+// Where the game is kept, its id as the scripts take it (--game <id>).
+const Folder = ({ id }: { id: string }) => (
+  <p className="text-xs text-zinc-500">
+    In <span className="font-mono text-zinc-300 select-all">content/worlds/{id}</span>
+  </p>
+);
+
+export const GameGeneration = ({ id, game }: { id: string; game: Game }) => {
   const g = game.generation;
   if (game.brief === undefined && game.artDirection === undefined && g === undefined)
     return (
-      <p className="text-sm text-zinc-500">
-        This game keeps no prompt: it was not made by Generate a world. Each scene keeps its own, on
-        its page.
-      </p>
+      <div className="flex flex-col gap-4">
+        <Folder id={id} />
+        <p className="text-sm text-zinc-500">
+          This game keeps no prompt: it was not made by Generate a world. Each scene keeps its own,
+          on its page.
+        </p>
+      </div>
     );
   // Only the game's own: each scene's plan is shown with it, once selected.
   return (
     <div className="flex flex-col gap-4">
+      <Folder id={id} />
       <p className="text-xs text-zinc-500">
         As world.json keeps it, written once{g ? ` by ${g.command} on ${g.date}` : ""}: read-only.
         {g && (

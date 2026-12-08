@@ -182,7 +182,6 @@ export const GameWorkspace = ({ id }: { id: string }) => {
             className="w-64 border-transparent bg-transparent text-base font-semibold hover:border-zinc-700"
             aria-label="Title"
           />
-          <span className="text-xs text-zinc-600">{id}</span>
           <span className="flex-1" />
           {stale && (
             <Button variant="ghost" onClick={reload} className="text-xs text-sky-300">
@@ -301,7 +300,7 @@ export const GameWorkspace = ({ id }: { id: string }) => {
               />
             </section>
           )}
-          {panel === "prompts" && <GameGeneration game={studio.game} />}
+          {panel === "prompts" && <GameGeneration id={id} game={studio.game} />}
         </aside>
       </main>
       <Dialog open={dialog === "scene"} onClose={() => setDialog(undefined)} wide>
@@ -322,9 +321,10 @@ export const GameWorkspace = ({ id }: { id: string }) => {
       <Dialog open={dialog === "remove"} onClose={() => setDialog(undefined)}>
         <p className="text-sm font-medium text-zinc-100">Are you sure?</p>
         <p className="mt-2 text-sm text-zinc-400">
-          <b className="text-zinc-200">{studio.game.title}</b> will be removed entirely: its
-          world.json and its {painted.length} scene(s) with their images and originals. Only git can
-          bring it back.
+          <b className="text-zinc-200">{studio.game.title}</b> (
+          <span className="font-mono text-zinc-300">content/worlds/{id}</span>) will be removed
+          entirely: its world.json and its {painted.length} scene(s) with their images and
+          originals. Only git can bring it back.
         </p>
         <div className="mt-4 flex justify-end gap-2">
           <Button autoFocus onClick={() => setDialog(undefined)}>
