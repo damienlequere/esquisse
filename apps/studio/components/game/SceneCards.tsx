@@ -7,7 +7,7 @@
 // one led by its select to a scene of the game or left closed, and the scenes
 // that lead to it. A click on a card's picture or title opens the scene's
 // editor. The scene selected on the map has its card outlined in white, its
-// size unchanged, with a button to edit it.
+// size unchanged.
 
 import { type Game, sceneExits } from "@esquisse/engine";
 import Link from "next/link";
@@ -50,7 +50,7 @@ export const SceneCards = ({
   // painted: the others wait (see WorldMap).
   reachable: Set<string>;
   playing?: string;
-  // The scene selected on the map: its card outlined in white, with its Edit button.
+  // The scene selected on the map: its card outlined in white.
   selected?: string;
 }) => {
   const painted = Object.keys(studio.scenes);
@@ -175,16 +175,6 @@ export const SceneCards = ({
                 </div>
               ))}
             </div>
-            {on && (
-              <div className="border-t border-zinc-800 p-2">
-                <Link
-                  href={`/worlds/${studio.id}/scenes/${id}`}
-                  className="block w-full rounded-md bg-zinc-100 px-3 py-1.5 text-center text-sm font-medium text-zinc-900 hover:bg-white"
-                >
-                  Edit the scene
-                </Link>
-              </div>
-            )}
           </div>
         );
       })}

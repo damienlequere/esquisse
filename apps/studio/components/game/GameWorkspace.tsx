@@ -30,7 +30,7 @@ export const GameWorkspace = ({ id }: { id: string }) => {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string>();
   const [playing, setPlaying] = useState<string>();
-  // The selected scene: its card grows, with a button to edit it.
+  // The selected scene: its card is outlined.
   const [selected, setSelected] = useState<string>();
   const [dialog, setDialog] = useState<"scene" | "remove" | "check">();
   // The right panel's tab: what to do next, or the game's prompts.
