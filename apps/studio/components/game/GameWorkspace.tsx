@@ -256,6 +256,7 @@ export const GameWorkspace = ({ id }: { id: string }) => {
                 studio={studio}
                 busy={running !== undefined}
                 selected={selected}
+                onSelect={setSelected}
                 onPaint={paintPlanned}
                 onDraw={() => start({ command: "generate-map", game: id })}
               />
