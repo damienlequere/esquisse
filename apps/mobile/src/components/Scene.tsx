@@ -9,6 +9,7 @@ import {
   INTRO_HOLD,
   inObjectBox,
   isNight,
+  type MapSight,
   NIGHT_FADE,
   nightEffects,
   type ObjectAction,
@@ -50,7 +51,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Path } from "react-native-svg";
+import Svg, { Circle, Path } from "react-native-svg";
 import { Effects } from "./Effects.tsx";
 import { RingMenu } from "./RingMenu.tsx";
 import { Toast } from "./Toast.tsx";
@@ -116,11 +117,14 @@ export const Scene = ({
   dispatch,
   onBack,
   map,
+  sight,
 }: {
   data: SceneData;
   images: SceneImages<ImageSourcePropType>;
   // The game's map, where it has one (carte.webp), opened by the ring menu.
   map?: ImageSourcePropType;
+  // Where the player is on the map, and what they see from there.
+  sight?: MapSight;
   state: GameState;
   dispatch(action: GameAction): void;
   // Leaves the scene by its back exit, where the game links it.
@@ -390,7 +394,7 @@ export const Scene = ({
           large as the screen lets it be (the web's has the same). */}
       {mapOpen && map && screen && (
         <Window label={sceneText.map} onClose={() => setMapOpen(false)}>
-          <MapImage source={map} screen={screen} />
+          <MapImage source={map} screen={screen} sight={sight} />
         </Window>
       )}
 
@@ -689,18 +693,61 @@ const Window = ({
 // The game's map, in its window: as large as the screen lets it be, less the
 // backdrop's and the window's margins (p-4, p-5), its proportions kept.
 const MAP_MARGIN = 2 * (16 + 20);
-const MapImage = ({ source, screen }: { source: ImageSourcePropType; screen: LayoutRectangle }) => {
+const MapImage = ({
+  source,
+  screen,
+  sight,
+}: {
+  source: ImageSourcePropType;
+  screen: LayoutRectangle;
+  sight?: MapSight;
+}) => {
   // Its proportions, those of carte.webp; a portrait's until they are known.
   const asset = Image.resolveAssetSource(source);
   const ratio = asset?.width && asset.height ? asset.width / asset.height : 3 / 5;
   const room = { width: screen.width - MAP_MARGIN, height: screen.height - MAP_MARGIN };
   const w = Math.min(room.width, room.height * ratio);
   return (
-    <Image
-      source={source}
-      accessibilityLabel={sceneText.map}
-      style={{ width: w, height: w / ratio, borderRadius: 14 }}
-    />
+    <View style={{ width: w, height: w / ratio }}>
+      <Image
+        source={source}
+        accessibilityLabel={sceneText.map}
+        style={{ width: w, height: w / ratio, borderRadius: 14 }}
+      />
+      {/* Where the player is, over it: a white point, and the field of view of
+          the scene toward where they look (as the web's). */}
+      {sight && (
+        <Svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          accessibilityLabel={sceneText.mapHere}
+          pointerEvents="none"
+          style={{ position: "absolute", top: 0, left: 0, width: w, height: w / ratio }}
+        >
+          {sight.field && (
+            <Path
+              d={sight.field}
+              fill="#ffffff"
+              fillOpacity={0.3}
+              stroke="#ffffff"
+              strokeOpacity={0.9}
+              strokeWidth={1.5}
+              vectorEffect="non-scaling-stroke"
+            />
+          )}
+          <Circle
+            cx={sight.x}
+            cy={sight.y}
+            r={1.4}
+            fill="#ffffff"
+            stroke="#000000"
+            strokeOpacity={0.6}
+            strokeWidth={2}
+            vectorEffect="non-scaling-stroke"
+          />
+        </Svg>
+      )}
+    </View>
   );
 };
 

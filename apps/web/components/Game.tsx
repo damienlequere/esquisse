@@ -1,7 +1,14 @@
 "use client";
 
 import { type GameImages, gameImages } from "@esquisse/content/worlds/images.ts";
-import { exitTo, type GameData, isLandscape, playGame, startGame } from "@esquisse/engine";
+import {
+  exitTo,
+  type GameData,
+  isLandscape,
+  mapSight,
+  playGame,
+  startGame,
+} from "@esquisse/engine";
 import type { StaticImageData } from "next/image";
 import { useMemo, useReducer } from "react";
 import { type CapsuleView, Scene } from "./Scene.tsx";
@@ -51,6 +58,7 @@ export const Game = ({
         dispatch={dispatch}
         onBack={onBack}
         map={IMAGES[id]?.map}
+        sight={mapSight(game.game, state.at, data.scene)}
       />
     </SceneFrame>
   );

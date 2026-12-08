@@ -11,6 +11,7 @@ import {
   INTRO,
   INTRO_HOLD,
   isNight,
+  type MapSight,
   NIGHT_FADE,
   nightEffects,
   type ObjectAction,
@@ -80,6 +81,7 @@ export const Scene = ({
   dispatch,
   onBack,
   map,
+  sight,
 }: {
   // On another site: its icon instead of the ring menu, and it never asks to turn
   // the screen, as a square cannot be turned.
@@ -88,6 +90,8 @@ export const Scene = ({
   images: SceneImages<StaticImageData>;
   // The game's map, where it has one (carte.webp), opened by the ring menu.
   map?: StaticImageData;
+  // Where the player is on the map, and what they see from there.
+  sight?: MapSight;
   state: GameState;
   dispatch(action: GameAction): void;
   // Leaves the scene by its back exit, where the game links it.
@@ -346,20 +350,35 @@ export const Scene = ({
       )}
 
       {/* The game's map, opened by the ring menu's map: the whole image, as
-          large as the frame lets it be. */}
+          large as the frame lets it be, with where the player is and what they
+          see from there. */}
       {mapOpen && map && (
         <Window
           label={sceneText.map}
           className={styles.mapWindow}
           onClose={() => setMapOpen(false)}
         >
-          <img
-            className={styles.map}
-            src={map.src}
-            alt={sceneText.map}
-            draggable={false}
-            style={{ "--map-ratio": map.width / map.height } as CSSProperties}
-          />
+          <div className={styles.mapFrame}>
+            <img
+              className={styles.map}
+              src={map.src}
+              alt={sceneText.map}
+              draggable={false}
+              style={{ "--map-ratio": map.width / map.height } as CSSProperties}
+            />
+            {sight && (
+              <svg
+                className={styles.sight}
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label={sceneText.mapHere}
+              >
+                {sight.field && <path className={styles.field} d={sight.field} />}
+                <circle className={styles.here} cx={sight.x} cy={sight.y} r={1.4} />
+              </svg>
+            )}
+          </div>
         </Window>
       )}
 

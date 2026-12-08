@@ -328,6 +328,8 @@ export const sceneText = {
   logbook: "Journal de bord",
   // The ring menu's map, where the game has one, and the window it opens.
   map: "Carte",
+  // On the map, where the player is and what they see, for screen readers.
+  mapHere: "Tu es ici",
   // The ring menu's cogwheel, and the window it opens: save the game (to come),
   // or leave the scene for the home screen.
   gameMenu: "Menu général",

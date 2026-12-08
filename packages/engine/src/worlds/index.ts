@@ -2,6 +2,7 @@ import type { SceneData } from "../scenes/types.ts";
 import type { GameData } from "./types.ts";
 
 export * from "./check.ts";
+export * from "./sight.ts";
 export * from "./types.ts";
 
 // A scene of a game alone, as a game of its own: its exits all stay closed.
