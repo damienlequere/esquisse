@@ -13,6 +13,17 @@ export const option = (argv: string[], name: string, usage: string) => {
   return value;
 };
 
+// --scenes, how many scenes a game's plan has, the first one included.
+export const SCENES = { min: 2, max: 12 };
+export const scenesOption = (argv: string[], usage: string) => {
+  const value = option(argv, "--scenes", usage);
+  if (value === undefined) return undefined;
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < SCENES.min || n > SCENES.max)
+    throw new Error(`--scenes is a whole number from ${SCENES.min} to ${SCENES.max}.\n${usage}`);
+  return n;
+};
+
 // --art, the images' direction: a preset's id (see art.ts), or a text of its own.
 export const artOption = (argv: string[], usage: string) => {
   const value = option(argv, "--art", usage)?.trim();

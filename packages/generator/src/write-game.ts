@@ -159,11 +159,10 @@ Si l'auteur demande une modification, tu renvoies le tout, modifié.
 Ce qu'elle fixe (le lieu, l'époque, la première scène, son orientation, ce qu'on y voit), tu le respectes ; le reste, tu l'inventes. Tout est en français, sauf si la demande dit une autre langue.`;
 
 // The map and the scenes on it, from the first scene as painted.
-const mapSystem = ({
-  direction,
-}: ReturnType<
-  typeof artPrompt
->) => `${intro} Le monde du jeu et sa première scène sont écrits, et celle-ci est peinte : tu écris maintenant sa carte, à partir de l'image peinte de la première scène, jointe, et les scènes du jeu comme autant de lieux sur cette carte.
+const mapSystem = (
+  { direction }: ReturnType<typeof artPrompt>,
+  count?: number,
+) => `${intro} Le monde du jeu et sa première scène sont écrits, et celle-ci est peinte : tu écris maintenant sa carte, à partir de l'image peinte de la première scène, jointe, et les scènes du jeu comme autant de lieux sur cette carte.
 
 ${direction}
 
@@ -173,7 +172,7 @@ ${direction}
 
 ## Les scènes
 
-- scenes : les scènes du jeu, lieux sur la carte, quatre à six sans autre indication. La première est la scène déjà peinte : son id, son orientation, son opening, son viewpoint, son brief et ses landmarks sont renvoyés tels quels ; tu lui écris ses sorties d'après l'image : chacune franchit un seuil qu'on y voit vraiment, décrit comme il est peint, à sa place dans l'image. Pour chaque scène :
+- scenes : les scènes du jeu, lieux sur la carte, ${count !== undefined ? `exactement ${count}, la première comprise` : "quatre à six sans autre indication"}. La première est la scène déjà peinte : son id, son orientation, son opening, son viewpoint, son brief et ses landmarks sont renvoyés tels quels ; tu lui écris ses sorties d'après l'image : chacune franchit un seuil qu'on y voit vraiment, décrit comme il est peint, à sa place dans l'image. Pour chaque scène :
   - id : son nom dans le jeu et dans son adresse, en minuscules sans accents, chiffres et tirets, différent des autres.
   - name : son nom sur la carte, court, en français, avec son article (« La place du puits »).
   - where : sa place sur la carte, en mots (« au nord-est, au bord du lac »), toujours cohérente avec le monde et les autres lieux.
@@ -380,8 +379,15 @@ export type MapInput = {
   image: string;
 };
 
-export const mapWriter = (apiKey: string, model = TEXT_MODEL, art: ArtDirection = DEFAULT_ART) => {
-  const ask = conversation(map, apiKey, mapSystem(artPrompt(art)), model);
+// count: how many scenes the plan has, the first one included, if its author
+// said (see Generation's sceneCount).
+export const mapWriter = (
+  apiKey: string,
+  model = TEXT_MODEL,
+  art: ArtDirection = DEFAULT_ART,
+  count?: number,
+) => {
+  const ask = conversation(map, apiKey, mapSystem(artPrompt(art), count), model);
   return {
     write: ({ brief, title, world, first, image }: MapInput) =>
       ask([

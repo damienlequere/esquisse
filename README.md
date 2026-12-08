@@ -41,7 +41,7 @@ pnpm dev:all         # all three, through Turborepo
 pnpm build           # production builds
 pnpm typecheck
 pnpm lint            # pnpm format to fix
-pnpm generate-world <game> "brief" [--model <id>] [--art <id>|"direction"]  # a new game, step by step: its world and first scene, then its map (see A new game)
+pnpm generate-world <game> "brief" [--model <id>] [--art <id>|"direction"] [--scenes <n>]  # a new game, step by step: its world and first scene, then its map with n scenes in all (2 to 12; four to six without it) (see A new game)
 pnpm generate-map <game> [--model <id>]  # a game's map, drawn from its first scene, with its other scenes as places on it (see A game's map)
 pnpm generate-scene <game> <id> portrait|landscape "brief" [--art <id>|"direction"]  # a new scene of a game, its background only (see Generating a scene)
 pnpm link-world <game>  # links a game made by pnpm generate-world, from its plan: its exits found in its scenes, its links (see Linking a game)

@@ -100,6 +100,9 @@ export type JobRequest = {
   model?: string;
   // The images' direction (--art), when not the default one.
   artDirection?: string;
+  // generate-world: how many scenes the game's plan has, the first one
+  // included (--scenes).
+  sceneCount?: number;
   // animate-scene: what was asked first, then each change; the animation as
   // it is, when a change is asked for.
   requests?: string[];

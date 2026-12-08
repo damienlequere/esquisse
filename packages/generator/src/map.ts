@@ -269,7 +269,8 @@ export const makeMap = async ({
   const reference = await sharp(background).jpeg({ quality: 90 }).toBuffer();
   const style = planned?.style ?? scene.style;
 
-  const writer = mapWriter(anthropicKey, model, art);
+  const count = generation.sceneCount;
+  const writer = mapWriter(anthropicKey, model, art, count);
   const layouts = layoutWriter(anthropicKey, model);
   const seenByClaude = (await forClaude(background)).data;
   const first = {
@@ -301,6 +302,10 @@ export const makeMap = async ({
       const errors = planErrors({ world, scenes: plan.scenes });
       if (plan.scenes[0]?.id !== start)
         errors.push(`la première scène est « ${start} », déjà peinte, et vient en premier`);
+      if (count !== undefined && plan.scenes.length !== count)
+        errors.push(
+          `le plan a ${plan.scenes.length} scènes, il en faut exactement ${count}, la première comprise`,
+        );
       if (errors.length === 0) break;
       if (attempt === 3) throw new Error(`The map is still not valid: ${errors.join(" ; ")}`);
       console.log(`The map is not valid (${errors.join(" ; ")}): asking again.`);

@@ -1,7 +1,11 @@
 // Makes a new game with its author, in the terminal, from one brief, step by
 // step:
 //
-//   pnpm generate-world <game> "brief" [--model <id>] [--art <id>|"direction"]
+//   pnpm generate-world <game> "brief" [--model <id>] [--art <id>|"direction"] [--scenes <n>]
+//
+// --scenes is how many scenes the game's plan has, the first one included,
+// from 2 to 12, kept in world.json's generation (sceneCount): its map is drawn
+// with that many. Without it, Claude plans four to six.
 //
 // --model is the Claude model that writes the game, claude-opus-5-5 by
 // default; it is checked before anything is paid for, and kept for the scenes
@@ -39,17 +43,19 @@ import type { Game, Generation } from "@esquisse/engine";
 import { keptArt } from "./art.ts";
 import { apiKey } from "./env.ts";
 import { makeMap } from "./map.ts";
-import { artOption, option } from "./options.ts";
+import { artOption, option, scenesOption } from "./options.ts";
 import { IMAGE_MODEL } from "./paint.ts";
 import { format, gameDir, ID } from "./registry.ts";
 import { json, paintScene, session } from "./session.ts";
 import { type Start, worldWriter } from "./write-game.ts";
 import { baseWriter, checkModel, FORMATS, TEXT_MODEL } from "./write-scene.ts";
 
-const USAGE = 'Usage: pnpm generate-world <game> "brief" [--model <id>] [--art <id>|"direction"]';
+const USAGE =
+  'Usage: pnpm generate-world <game> "brief" [--model <id>] [--art <id>|"direction"] [--scenes <n>]';
 const argv = process.argv.slice(2);
 const model = option(argv, "--model", USAGE) ?? TEXT_MODEL;
 const artDirection = artOption(argv, USAGE);
+const sceneCount = scenesOption(argv, USAGE);
 const [game, brief, ...rest] = argv;
 if (game === undefined || brief === undefined) throw new Error(USAGE);
 if (!ID.test(game)) throw new Error(`Invalid id: ${game} (kebab-case)`);
@@ -116,6 +122,7 @@ const generation: Generation = {
   textModel: model,
   imageModel: IMAGE_MODEL,
   ...(changes.length > 0 ? { changes } : {}),
+  ...(sceneCount !== undefined ? { sceneCount } : {}),
   world: start.world,
   scenes: [planned],
 };

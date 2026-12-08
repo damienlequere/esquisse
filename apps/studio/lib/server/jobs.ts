@@ -118,8 +118,17 @@ const argsOf = (r: JobRequest): { args: string[]; scene?: string } => {
     case "generate-world": {
       const model = r.model?.trim();
       if (model && !MODEL.test(model)) throw new HttpError(400, `Unknown model: ${model}`);
+      const count = r.sceneCount;
+      if (count !== undefined && (!Number.isInteger(count) || count < 2 || count > 12))
+        throw new HttpError(400, "The number of scenes is a whole number from 2 to 12");
       return {
-        args: [game, needBrief(), ...(model ? ["--model", model] : []), ...artArgs],
+        args: [
+          game,
+          needBrief(),
+          ...(model ? ["--model", model] : []),
+          ...artArgs,
+          ...(count !== undefined ? ["--scenes", String(count)] : []),
+        ],
       };
     }
     case "generate-scene": {

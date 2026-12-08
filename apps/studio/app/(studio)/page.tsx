@@ -177,7 +177,10 @@ const NewGame = ({ taken, onStarted }: { taken: string[]; onStarted(): void }) =
   const [brief, setBrief] = useState("");
   const [model, setModel] = useState(MODELS[0] ?? "");
   const [art, setArt] = useState<string>(DEFAULT_ART_ID);
+  // How many scenes the game's plan has, the first one included.
+  const [scenes, setScenes] = useState(5);
   const [error, setError] = useState<string>();
+  const badCount = !Number.isInteger(scenes) || scenes < 2 || scenes > 12;
   const invalid = !ID.test(id) ? "kebab-case: a-z, 0-9, dashes" : taken.includes(id) ? "taken" : "";
   return (
     <form
@@ -185,7 +188,14 @@ const NewGame = ({ taken, onStarted }: { taken: string[]; onStarted(): void }) =
       onSubmit={async (e) => {
         e.preventDefault();
         try {
-          await start({ command: "generate-world", game: id, brief, model, artDirection: art });
+          await start({
+            command: "generate-world",
+            game: id,
+            brief,
+            model,
+            artDirection: art,
+            sceneCount: scenes,
+          });
           onStarted();
         } catch (err) {
           setError((err as Error).message);
@@ -199,14 +209,14 @@ const NewGame = ({ taken, onStarted }: { taken: string[]; onStarted(): void }) =
         <li>The first scene is painted; you validate it, have it painted again, or change it.</li>
         <li>
           The studio proposes to draw the game&apos;s map from it: the other scenes become places on
-          it; you validate it.
+          it, as many as asked in all; you validate it.
         </li>
         <li>
           From the game&apos;s page, each next scene is painted from the map, where the player can
           go from those painted. Then link its exits and paint its nights.
         </li>
       </ol>
-      <div className="grid grid-cols-[1fr_14rem] gap-3">
+      <div className="grid grid-cols-[1fr_14rem_7rem] gap-3">
         <Field label="Game id" hint={id && invalid}>
           {(fid) => (
             <input
@@ -226,6 +236,19 @@ const NewGame = ({ taken, onStarted }: { taken: string[]; onStarted(): void }) =
             </select>
           )}
         </Field>
+        <Field label="Scenes" hint={badCount ? "2 to 12" : "the first included"}>
+          {(fid) => (
+            <input
+              id={fid}
+              type="number"
+              min={2}
+              max={12}
+              step={1}
+              value={Number.isNaN(scenes) ? "" : scenes}
+              onChange={(e) => setScenes(e.target.valueAsNumber)}
+            />
+          )}
+        </Field>
       </div>
       <Field
         label="Brief"
@@ -239,7 +262,7 @@ const NewGame = ({ taken, onStarted }: { taken: string[]; onStarted(): void }) =
         <Button
           type="submit"
           variant="primary"
-          disabled={invalid !== "" || brief.trim() === "" || art.trim() === ""}
+          disabled={invalid !== "" || brief.trim() === "" || art.trim() === "" || badCount}
         >
           Write the world and its first scene
         </Button>

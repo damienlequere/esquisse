@@ -45,6 +45,10 @@ export type Generation = {
   imageModel: string;
   // The changes asked to the plan, in order, after the brief.
   changes?: string[];
+  // How many scenes the plan has, the first one included, as its author asked
+  // (generate-world's --scenes): the map is drawn with that many. Without it,
+  // four to six.
+  sceneCount?: number;
   // The world the scenes are viewpoints of, for a game whose plan is a map.
   world?: World;
   // The game's map, painted from its first scene once validated (see
