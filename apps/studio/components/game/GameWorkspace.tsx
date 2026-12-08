@@ -33,6 +33,8 @@ export const GameWorkspace = ({ id }: { id: string }) => {
   // The selected scene: its card grows, with a button to edit it.
   const [selected, setSelected] = useState<string>();
   const [dialog, setDialog] = useState<"scene" | "remove">();
+  // The right panel's tab: what to do next and the check, or the game's prompts.
+  const [panel, setPanel] = useState<"next" | "prompts">("next");
   const jobs = useJobs();
   const running = jobs.running(id);
   const router = useRouter();
@@ -261,37 +263,52 @@ export const GameWorkspace = ({ id }: { id: string }) => {
             />
           </section>
         </div>
-        {/* On the right, kept in view below the bars: what to do next, the check, then the game's prompts. */}
+        {/* On the right, kept in view below the bars, in two tabs: what to do next and the check, or the game's prompts. */}
         <aside className="flex shrink-0 flex-col gap-6 lg:sticky lg:top-[6.75rem] lg:max-h-[calc(100dvh-8.25rem)] lg:w-[26rem] lg:overflow-y-auto lg:border-l lg:border-zinc-800 lg:pl-6">
-          <section className="flex flex-col gap-2">
-            <Heading>Next steps</Heading>
-            <NextSteps
-              studio={studio}
-              busy={running !== undefined}
-              dirty={dirty}
-              onRun={(command) => start({ command, game: id })}
-              onPaint={paintPlanned}
-              paintingAll={paintingAll}
-              onPaintAll={paintAll}
-              onStopPainting={() => {
-                setPaintingAll(false);
-                setAwaiting(false);
-                // The scene being painted is cancelled too.
-                if (running?.command === "generate-scene")
-                  api(`/api/jobs/${running.id}`, { method: "DELETE" }).catch((e: Error) =>
-                    setSaveError(e.message),
-                  );
-              }}
-            />
-          </section>
-          <section className="flex flex-col gap-2">
-            <Heading>Check{dirty ? " (unsaved)" : ""}</Heading>
-            <CheckReport report={report} />
-          </section>
-          <section className="flex flex-col gap-2">
-            <Heading>Prompts</Heading>
-            <GameGeneration game={studio.game} />
-          </section>
+          <div role="tablist" className="flex gap-1">
+            {PANELS.map(({ panel: p, label }) => (
+              <Button
+                key={p}
+                role="tab"
+                aria-selected={panel === p}
+                variant={panel === p ? "primary" : "ghost"}
+                onClick={() => setPanel(p)}
+                className="text-xs"
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+          {panel === "next" && (
+            <>
+              <section className="flex flex-col gap-2">
+                <Heading>Next steps</Heading>
+                <NextSteps
+                  studio={studio}
+                  busy={running !== undefined}
+                  dirty={dirty}
+                  onRun={(command) => start({ command, game: id })}
+                  onPaint={paintPlanned}
+                  paintingAll={paintingAll}
+                  onPaintAll={paintAll}
+                  onStopPainting={() => {
+                    setPaintingAll(false);
+                    setAwaiting(false);
+                    // The scene being painted is cancelled too.
+                    if (running?.command === "generate-scene")
+                      api(`/api/jobs/${running.id}`, { method: "DELETE" }).catch((e: Error) =>
+                        setSaveError(e.message),
+                      );
+                  }}
+                />
+              </section>
+              <section className="flex flex-col gap-2">
+                <Heading>Check{dirty ? " (unsaved)" : ""}</Heading>
+                <CheckReport report={report} />
+              </section>
+            </>
+          )}
+          {panel === "prompts" && <GameGeneration game={studio.game} />}
         </aside>
       </main>
       <Dialog open={dialog === "scene"} onClose={() => setDialog(undefined)} wide>
@@ -332,6 +349,12 @@ export const GameWorkspace = ({ id }: { id: string }) => {
     </div>
   );
 };
+
+// The right panel's tabs.
+const PANELS = [
+  { panel: "next", label: "Next steps" },
+  { panel: "prompts", label: "Prompts" },
+] as const;
 
 const Heading = ({ children }: { children: ReactNode }) => (
   <h2 className="text-xs font-semibold tracking-wide text-zinc-500 uppercase">{children}</h2>
