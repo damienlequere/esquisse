@@ -302,6 +302,11 @@ export const LayoutLayer = ({
             fill={COLORS.view}
             fillOpacity={hot === `view-${scene}` || isSelected ? 0.4 : 0.18}
             stroke={hot === `view-${scene}` ? COLORS.hot : COLORS.view}
+            // Selected, in the theme's primary color (its classes win over the
+            // attributes); hovered, in white.
+            className={
+              isSelected && hot !== `view-${scene}` ? "fill-primary stroke-primary" : undefined
+            }
             strokeOpacity={hot === `view-${scene}` || isSelected ? 1 : 0.7}
             strokeWidth={hot === `view-${scene}` ? 3 : isSelected ? 2 : 1}
             {...thin}
