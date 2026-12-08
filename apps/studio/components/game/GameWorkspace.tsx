@@ -183,20 +183,6 @@ export const GameWorkspace = ({ id }: { id: string }) => {
             aria-label="Title"
           />
           <span className="text-xs text-zinc-600">{id}</span>
-          <label className="ml-2 flex items-center gap-1.5 text-xs text-zinc-400">
-            Starts in
-            <select
-              value={draft.start}
-              onChange={(e) => setDraft({ ...draft, start: e.target.value })}
-            >
-              {!painted.includes(draft.start) && (
-                <option value={draft.start}>{draft.start} (missing)</option>
-              )}
-              {painted.map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </select>
-          </label>
           <span className="flex-1" />
           {stale && (
             <Button variant="ghost" onClick={reload} className="text-xs text-sky-300">

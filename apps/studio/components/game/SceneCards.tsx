@@ -5,8 +5,8 @@
 // painted yet, to paint (on a game with its map, once the player can reach
 // them: see WorldMap). Each card has its picture, its title, its exits, each
 // one led by its select to a scene of the game or left closed, and the scenes
-// that lead to it. A click on a card's picture or title opens the scene's
-// editor. The scene selected on the map has its card outlined in the primary color, its
+// that lead to it, and, but on the start's, a flag to start the game there. A
+// click on a card's picture or title opens the scene's editor. The scene selected on the map has its card outlined in the primary color, its
 // size unchanged.
 
 import { type Game, sceneExits } from "@esquisse/engine";
@@ -139,6 +139,16 @@ export const SceneCards = ({
               >
                 ▶
               </button>
+              {game.start !== id && (
+                <button
+                  type="button"
+                  title="Start the game in this scene"
+                  onClick={() => onChange({ ...game, start: id })}
+                  className="rounded px-1 text-xs text-zinc-400 hover:bg-zinc-800 hover:text-white"
+                >
+                  ⚑
+                </button>
+              )}
             </div>
             <p className="truncate px-3 text-xs text-zinc-500">
               {id}
