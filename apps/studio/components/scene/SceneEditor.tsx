@@ -584,7 +584,7 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
         )}
         <span className="flex-1" />
         {stale && (
-          <Button variant="ghost" onClick={reload} className="text-xs text-sky-300">
+          <Button variant="ghost" onClick={reload} className="text-xs text-primary-300">
             Changed on disk: reload, losing edits
           </Button>
         )}

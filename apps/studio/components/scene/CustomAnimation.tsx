@@ -84,8 +84,8 @@ export const CustomEffectForm = ({
       <div className="flex flex-col gap-3">
         {effect.what && <p className="text-xs text-zinc-300">{effect.what}</p>}
         {trying && (
-          <div className="flex flex-col gap-2 rounded-md border border-sky-700 bg-sky-500/10 p-3">
-            <p className="text-xs text-sky-100">
+          <div className="flex flex-col gap-2 rounded-md border border-primary-700 bg-primary-500/10 p-3">
+            <p className="text-xs text-primary-100">
               On trial: {playing ? "it plays in the scene's window." : "play the scene to see it."}{" "}
               Keep it, ask for a change, or discard it.
             </p>

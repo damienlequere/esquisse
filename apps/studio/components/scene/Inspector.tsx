@@ -241,7 +241,7 @@ export const ObjectForm = ({
                         className={cx(
                           "rounded border px-2 py-1 text-xs capitalize",
                           on
-                            ? "border-sky-500 bg-sky-500/15 text-sky-200"
+                            ? "border-primary-500 bg-primary-500/15 text-primary-200"
                             : "border-zinc-700 text-zinc-300 hover:bg-zinc-800",
                         )}
                       >
@@ -883,7 +883,7 @@ export const EffectForm = ({
                     className={cx(
                       "rounded border px-2 py-1 text-left text-xs",
                       zone === i
-                        ? "border-sky-500 bg-sky-500/15 text-sky-200"
+                        ? "border-primary-500 bg-primary-500/15 text-primary-200"
                         : "border-zinc-800 text-zinc-300 hover:bg-zinc-800",
                     )}
                   >
@@ -934,7 +934,7 @@ export const EffectForm = ({
                       className={cx(
                         "rounded border px-2 py-1 text-xs capitalize",
                         on
-                          ? "border-sky-500 bg-sky-500/15 text-sky-200"
+                          ? "border-primary-500 bg-primary-500/15 text-primary-200"
                           : "border-zinc-700 text-zinc-300 hover:bg-zinc-800",
                       )}
                     >

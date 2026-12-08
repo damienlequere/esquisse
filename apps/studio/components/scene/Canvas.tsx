@@ -398,7 +398,7 @@ export const Canvas = ({
             className={cx(
               "pointer-events-auto",
               picked
-                ? "fill-sky-400/10 stroke-sky-400"
+                ? "fill-primary/10 stroke-primary"
                 : on
                   ? "fill-fuchsia-400/10 stroke-fuchsia-400"
                   : "fill-fuchsia-400/5 stroke-fuchsia-400/70 hover:fill-fuchsia-400/15",
@@ -470,7 +470,7 @@ export const Canvas = ({
         {/* Where the generator was asked to put the selected object. */}
         {selectedObject && (
           <div
-            className="pointer-events-none absolute border border-dashed border-sky-300/70"
+            className="pointer-events-none absolute border border-dashed border-primary-300/70"
             style={place(selectedObject.zone)}
           />
         )}
@@ -532,7 +532,7 @@ export const Canvas = ({
                 className={cx(
                   "pointer-events-auto",
                   on
-                    ? "fill-sky-400/10 stroke-sky-400"
+                    ? "fill-primary/10 stroke-primary"
                     : exit
                       ? "fill-emerald-400/5 stroke-emerald-400/80 hover:fill-emerald-400/15"
                       : "fill-white/5 stroke-white/80 hover:fill-white/15",
@@ -580,7 +580,7 @@ export const Canvas = ({
               key={object.id}
               className={cx(
                 "pointer-events-none absolute -translate-y-full rounded-sm px-1 text-[11px] leading-4 font-semibold whitespace-nowrap text-black",
-                on ? "z-30 bg-sky-400" : "z-20",
+                on ? "z-30 bg-primary" : "z-20",
                 !on && (exit ? "bg-emerald-400" : "bg-white/90"),
               )}
               style={{ left: pct(box.x0), top: `calc(${pct(box.y0)} - 2px)` }}
@@ -608,7 +608,7 @@ export const Canvas = ({
                       from: at(e),
                     })
                   }
-                  className="pointer-events-auto absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-sm border border-sky-900 bg-sky-300"
+                  className="pointer-events-auto absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-sm border border-primary-900 bg-primary-300"
                   style={handlePlace[h]}
                 />
               ))}
@@ -642,7 +642,7 @@ export const Canvas = ({
                           });
                           onChange(withBox(doc, target, box), `gesture-${gesture.current}`);
                         }}
-                        className="absolute z-30 size-2 -translate-x-1/2 -translate-y-1/2 cursor-copy rounded-full border border-sky-300 bg-sky-950/80"
+                        className="absolute z-30 size-2 -translate-x-1/2 -translate-y-1/2 cursor-copy rounded-full border border-primary-300 bg-primary-950/80"
                         style={{ left: pct((p.x + q.x) / 2), top: pct((p.y + q.y) / 2) }}
                       />
                     );
@@ -677,7 +677,7 @@ export const Canvas = ({
                           from: at(e),
                         });
                       }}
-                      className="absolute z-30 size-2.5 -translate-x-1/2 -translate-y-1/2 cursor-move rounded-sm border border-sky-900 bg-sky-300"
+                      className="absolute z-30 size-2.5 -translate-x-1/2 -translate-y-1/2 cursor-move rounded-sm border border-primary-900 bg-primary-300"
                       style={{ left: pct(p.x), top: pct(p.y) }}
                     />
                   ))}
@@ -705,7 +705,7 @@ export const Canvas = ({
               className={cx(
                 "absolute z-10 cursor-move",
                 on
-                  ? "z-20 outline-2 outline-sky-400"
+                  ? "z-20 outline-2 outline-primary"
                   : "outline-2 outline-violet-400/80 hover:outline-violet-300",
                 !layer && "border-2 border-dashed border-violet-300/60 bg-violet-400/10",
               )}
@@ -715,7 +715,7 @@ export const Canvas = ({
               <span
                 className={cx(
                   "pointer-events-none absolute -top-5 left-0 rounded-sm px-1 text-[11px] leading-4 font-semibold whitespace-nowrap text-black",
-                  on ? "bg-sky-400" : "bg-violet-300",
+                  on ? "bg-primary" : "bg-violet-300",
                 )}
               >
                 {character.name || character.id}
@@ -732,7 +732,7 @@ export const Canvas = ({
                       from: at(e),
                     })
                   }
-                  className="absolute top-0 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 cursor-ns-resize rounded-sm border border-sky-900 bg-sky-300"
+                  className="absolute top-0 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 cursor-ns-resize rounded-sm border border-primary-900 bg-primary-300"
                 />
               )}
             </div>
@@ -741,7 +741,7 @@ export const Canvas = ({
 
         {drawn && (
           <div
-            className="pointer-events-none absolute z-30 border-2 border-sky-300 bg-sky-300/15"
+            className="pointer-events-none absolute z-30 border-2 border-primary-300 bg-primary-300/15"
             style={place(drawn)}
           />
         )}
