@@ -1,0 +1,803 @@
+{
+  "brief": "Le port d'Innsmouth au petit matin. D'après \"Le Cauchemar d'Innsmouth\".",
+  "title": "Les Brumes d'Innsmouth",
+  "start": "quai-de-water-street",
+  "links": {
+    "quai-de-water-street": {
+      "vase-du-bassin": "vase-du-bassin",
+      "entrepot-eventre": "entrepot-eventre",
+      "place-aux-poissons": "place-aux-poissons"
+    },
+    "vase-du-bassin": {
+      "quai-de-water-street": "quai-de-water-street",
+      "digue-du-phare": "digue-du-phare"
+    },
+    "digue-du-phare": {
+      "vase-du-bassin": "vase-du-bassin"
+    },
+    "entrepot-eventre": {
+      "quai-de-water-street": "quai-de-water-street"
+    },
+    "place-aux-poissons": {
+      "quai-de-water-street": "quai-de-water-street"
+    }
+  },
+  "generation": {
+    "command": "generate-world",
+    "date": "2026-12-08",
+    "textModel": "claude-opus-5-5",
+    "imageModel": "gemini-nano-banana-2.1",
+    "world": {
+      "setting": "Innsmouth, petit port de pêche à demi déserté de la côte du Massachusetts, en juillet 1927, au petit matin : l'aube se lève à l'est sur la mer, soleil pâle encore bas derrière un épais banc de brume qui monte du large et noie les rues basses, sans vent, la marée descendante découvrant la vase. La Manuxet traverse la ville d'ouest en est, dévale en chutes près de la vieille raffinerie au cœur de la ville, puis se jette dans le port. Le port s'ouvre à l'est, fermé au nord par une longue digue de granit, avec ses quais pourris et ses entrepôts effondrés le long de Water Street ; au large, à près de trois kilomètres, affleure le récif du Diable. Vers l'ouest, la ville monte en pente douce : maisons géorgiennes aux toits en croupe effondrés, ruelles de pavés, clochers, jusqu'à New Church Green et aux demeures des grandes familles sur les hauteurs. Partout le même bois gris délavé, la brique rongée, le granit couvert de sel, les fenêtres condamnées et les toits crevés.",
+      "landmarks": [
+        {
+          "id": "recif-du-diable",
+          "description": "Une longue ligne basse de roches noires et déchiquetées qui affleure à peine au-dessus de la mer grise, frangée d'écume blanche, sinistre et isolée au milieu des eaux.",
+          "where": "à l'est, au large, à près de trois kilomètres au-delà de l'entrée du port"
+        },
+        {
+          "id": "phare-de-la-digue",
+          "description": "Le moignon d'un vieux phare de pierre grise, tronqué et sans lanterne, au bout d'une longue digue de granit couverte d'algues.",
+          "where": "au nord-est, au bout de la digue qui ferme le port au nord"
+        },
+        {
+          "id": "clocher-georgien",
+          "description": "Un haut clocher blanc de style géorgien, écaillé et penché, dont l'horloge a perdu ses aiguilles, qui domine les toits effondrés de la ville.",
+          "where": "à l'ouest, sur les hauteurs, au bord de New Church Green"
+        },
+        {
+          "id": "raffinerie-marsh",
+          "description": "Une grande bâtisse de brique sombre à la cheminée unique et aux fenêtres en arc, au bord des chutes écumantes de la Manuxet, d'où monte un mince filet de fumée.",
+          "where": "au centre de la ville, sur la rive de la Manuxet, à l'ouest du port"
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "quai-de-water-street",
+        "orientation": "landscape",
+        "opening": true,
+        "brief": "Le port d'Innsmouth à l'aube brumeuse de 1927, vu depuis un quai de planches pourries : à gauche le bassin vaseux à marée basse et la longue digue de granit qui file vers le large, au loin la mer grise et le soleil pâle voilé de brouillard, à droite une rangée d'entrepôts de bois effondrés et sans personne, ni bateau en mer ni fumée aux toits. Trois seuils bien visibles : au premier plan un escalier de bois glissant qui descend vers un ponton flottant, à droite la porte béante d'un entrepôt, et entre deux entrepôts une ruelle pavée qui monte vers la ville dans la brume.",
+        "viewpoint": "sur le vieux quai de bois de Water Street, à l'embouchure de la Manuxet, face à l'est et au large",
+        "landmarks": [
+          {
+            "id": "recif-du-diable",
+            "where": "au fond, au centre, sur l'horizon, ligne noire à peine visible dans la brume sous le soleil levant"
+          },
+          {
+            "id": "phare-de-la-digue",
+            "where": "au fond à gauche, au bout de la digue qui s'avance dans la mer"
+          }
+        ],
+        "title": "Le quai de Water Street",
+        "intro": "Tu te tiens sur les planches pourries du vieux quai, face au large, dans une aube grise qui sent la vase et le poisson mort. Rien ne bouge sur l'eau ni dans les entrepôts éventrés, et pourtant la brume semble retenir son souffle.",
+        "style": "Matte painting numérique de cinéma, réaliste et très détaillé, à la manière des décors peints d'un film d'épouvante d'époque : perspective exacte, proportions justes, profondeur atmosphérique marquée par la brume marine qui avale les lointains. Les matières sont rendues avec soin et toujours rongées par le sel et l'abandon : planches grisées et fendues, bardeaux pourris, briques salpêtrées, granit couvert d'algues et de bernacles, fer rouillé coulant en traînées brunes, vitres crevées ou ternies de sel, cordages moisis, vase luisante. Palette froide et éteinte de gris perle, verts glauques, bleus ardoise et bruns de rouille, à peine réchauffée par un or pâle et maladif là où perce la lumière ; lumière diffuse et crédible, filtrée par le brouillard, avec un clair-obscur doux et des ombres humides. Atmosphère oppressante de déclin et de menace silencieuse : odeur de poisson presque visible, silence de ville morte, sentiment d'être observé. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+        "light": "Aube brumeuse : soleil pâle et bas à l'est, droit devant au centre, voilé de brouillard, en contre-jour doux ; lumière diffuse gris perle teintée d'or pâle maladif, reflets argentés sur la vase, ombres humides et longues tombant vers le spectateur, sans source chaude ailleurs.",
+        "background": "Décor seul, vu de face à hauteur d'homme, entièrement vide de toute personne et de tout animal : le vieux quai de bois de Water Street à Innsmouth, à l'aube brumeuse de juillet 1927, regardant vers l'est et le large. La moitié inférieure de l'image est occupée par le plancher du quai, large et dégagé, fait de longues planches grisées par le sel, fendues, gondolées, certaines pourries ou manquantes laissant voir l'eau noire entre les pilotis, avec des clous rouillés en traînées brunes, des taches de vase séchée, des écailles de poisson et des flaques luisantes ; la surface reste libre de tout objet. Dans la moitié basse, un peu à gauche du centre et loin des bords, le bord du quai s'interrompt pour former l'ouverture d'un escalier de bois raide et glissant, aux marches verdies d'algues et luisantes d'humidité, bordé d'une rampe vermoulue, qui descend vers un ponton flottant de planches noircies, à demi échoué sur la vase, retenu par des chaînes rouillées et des cordages moisis ; l'escalier est bien visible et dégagé. À gauche, au-delà du bord du quai, le bassin du port à marée basse : une étendue de vase grise et luisante creusée de rigoles d'eau stagnante, hérissée de pilotis rompus, de carcasses de doris pourries enlisées et d'ancres rouillées, avec l'embouchure de la Manuxet qui s'y étale en filets argentés. Derrière, la longue digue de granit couverte d'algues brunes et de bernacles file en ligne droite vers le large et se perd dans la brume ; à son extrémité, au fond à gauche, le moignon d'un vieux phare de pierre grise, tronqué et sans lanterne, silhouette pâle dans le brouillard. Au fond, au centre, la mer grise et plate, sans aucun bateau, se fond dans un épais banc de brume ; un soleil pâle et bas, disque blanchâtre voilé, perce le brouillard au-dessus de l'horizon et jette un sillage d'or terne sur l'eau ; juste sous lui, sur l'horizon, la ligne basse et noire du récif du Diable, roches déchiquetées à peine visibles, frangées d'écume blanche, sinistre et isolée. À droite, une rangée d'entrepôts de bois effondrés le long du quai, aux bardeaux pourris, aux toits crevés et affaissés sans aucune fumée, aux poutres apparentes comme des côtes, aux fenêtres condamnées de planches ou aux vitres crevées et ternies de sel, aux poulies rouillées pendant des pignons, aux traces de goudron et de moisissure verte. Sur le premier entrepôt à droite, assez loin du bord de l'image, une grande porte de chargement béante, un vantail arraché pendant de travers sur un gond rouillé, ouvrant sur une obscurité humide où l'on devine des tonneaux défoncés et des filets moisis ; le seuil est dégagé, bien visible. Entre deux entrepôts, un peu à droite du centre, une ruelle étroite pavée de pierres luisantes et disjointes, envahie d'herbes, monte en pente vers la ville et disparaît dans la brume, laissant deviner des façades géorgiennes grises aux fenêtres aveugles ; l'entrée de la ruelle est bien lisible et dégagée. Détails secondaires : bittes d'amarrage de fer rouillé, casiers à homards éventrés empilés contre les murs, filets déchirés accrochés aux façades, un vieux réverbère tordu sans verre, des mouettes absentes, aucune trace de vie, une brume basse qui rampe sur les planches et noie les lointains.",
+        "exits": [
+          {
+            "id": "vase-du-bassin",
+            "label": "Descendre",
+            "to": "vase-du-bassin",
+            "threshold": "l'escalier de bois raide aux marches verdies d'algues et luisantes, bordé d'une rampe vermoulue, qui descend du bord du quai vers le ponton flottant de planches noircies retenu par des chaînes rouillées",
+            "zone": {
+              "x": "center",
+              "y": "bottom"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "entrepot-eventre",
+            "label": "Entrer",
+            "to": "entrepot-eventre",
+            "threshold": "la grande porte de chargement béante du premier entrepôt de bois à bardeaux pourris, un vantail arraché pendant de travers sur un gond rouillé, sous une poulie rouillée, ouvrant sur l'obscurité où l'on devine des tonneaux défoncés",
+            "zone": {
+              "x": "right",
+              "y": "middle"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "place-aux-poissons",
+            "label": "Suivre la ruelle",
+            "to": "place-aux-poissons",
+            "threshold": "l'entrée de la ruelle étroite pavée de pierres luisantes et disjointes, envahie d'herbes, entre deux entrepôts de bois gris, qui file dans la brume près d'un réverbère tordu",
+            "zone": {
+              "x": "center",
+              "y": "middle"
+            },
+            "oneWay": false
+          }
+        ]
+      },
+      {
+        "id": "vase-du-bassin",
+        "orientation": "landscape",
+        "opening": false,
+        "brief": "Le bassin du port d'Innsmouth à marée basse, à l'aube brumeuse de juillet 1927, vu depuis un ponton de planches noircies à demi échoué : une étendue de vase grise et luisante creusée de rigoles argentées où s'étale la Manuxet, hérissée de pilotis rompus, de doris pourris enlisés et d'ancres rouillées, fermée au fond par la longue digue de granit couverte d'algues brunes. Aucune personne, aucun oiseau, aucun bateau à flot ; la lumière pâle du soleil bas vient de la droite, de l'est, à travers la brume.",
+        "viewpoint": "sur le ponton échoué au pied de l'escalier du quai, l'escalier à sa gauche, face au nord vers la digue",
+        "landmarks": [
+          {
+            "id": "phare-de-la-digue",
+            "where": "au fond, à droite, à mi-hauteur (à 164 m)"
+          }
+        ],
+        "exits": [
+          {
+            "id": "quai-de-water-street",
+            "label": "Remonter",
+            "to": "quai-de-water-street",
+            "threshold": "l'escalier de bois raide aux marches verdies d'algues et luisantes, bordé d'une rampe vermoulue, qui monte du ponton flottant de planches noircies, retenu par des chaînes rouillées, jusqu'au bord du quai",
+            "zone": {
+              "x": "left",
+              "y": "bottom"
+            },
+            "oneWay": false
+          },
+          {
+            "id": "digue-du-phare",
+            "label": "Monter",
+            "to": "digue-du-phare",
+            "threshold": "une rampe de granit en pente, gluante d'algues brunes et constellée de bernacles, qui monte de la vase jusqu'au sommet de la digue",
+            "zone": {
+              "x": "center",
+              "y": "middle"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "quai-de-water-street",
+        "title": "Le bassin à marée basse",
+        "intro": "Tu te tiens sur un ponton de planches noircies, à demi échoué dans la vase du port, et la marée basse a mis à nu le fond du bassin jusqu'au pied de la grande digue. Dans la brume de l'aube, rien ne bouge ; seule la Manuxet glisse en filets d'argent sur la boue, avec un bruit de succion qui ressemble à une respiration.",
+        "style": "Matte painting numérique de cinéma, réaliste et très détaillé, à la manière des décors peints d'un film d'épouvante d'époque : perspective exacte, proportions justes, profondeur atmosphérique marquée par la brume marine qui avale les lointains. Les matières sont rendues avec soin et toujours rongées par le sel et l'abandon : planches grisées et fendues, bardeaux pourris, briques salpêtrées, granit couvert d'algues et de bernacles, fer rouillé coulant en traînées brunes, vitres crevées ou ternies de sel, cordages moisis, vase luisante. Palette froide et éteinte de gris perle, verts glauques, bleus ardoise et bruns de rouille, à peine réchauffée par un or pâle et maladif là où perce la lumière ; lumière diffuse et crédible, filtrée par le brouillard, avec un clair-obscur doux et des ombres humides. Atmosphère oppressante de déclin et de menace silencieuse : odeur de poisson presque visible, silence de ville morte, sentiment d'être observé. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+        "light": "Aube brumeuse : soleil pâle et très bas à l'est, hors champ à droite et légèrement en avant, voilé de brouillard ; lumière rasante gris perle teintée d'or pâle maladif venant de la droite, reflets argentés sur la vase et l'eau, ombres longues et humides s'allongeant vers la gauche, sans aucune source chaude ailleurs.",
+        "background": "Décor seul, vu de face à hauteur d'homme, entièrement vide de toute personne, de tout animal, de tout oiseau et de tout bateau à flot : le bassin du port d'Innsmouth à marée basse, à l'aube brumeuse de juillet 1927, vu depuis un ponton de planches noircies à demi échoué, en regardant vers le nord-est. La moitié inférieure de l'image est le fond du bassin découvert par la marée : au tout premier plan, en bas, le bord du ponton flottant, quelques longues planches noircies, gorgées d'eau, fendues et luisantes, puis une vaste étendue plate de vase grise et luisante sur laquelle la Manuxet s'étale en une large nappe peu profonde d'eau bleu ardoise, au centre et sur une grande part du bas de l'image, creusée de rigoles argentées qui reflètent le ciel pâle ; ce premier plan reste plat, lisse et dégagé, libre de tout objet. En bas à gauche, assez loin du bord de l'image, le ponton de planches noircies est retenu par de grosses chaînes rouillées et des cordages moisis tendus vers le quai, et de lui part un escalier de bois raide aux marches verdies d'algues et luisantes d'humidité, bordé d'une rampe vermoulue, qui monte vers la gauche jusqu'au bord du quai de Water Street ; l'escalier est bien visible, dégagé, reconnaissable. À gauche et sur toute la largeur à mi-hauteur, au premier plan, la longue digue de granit : un haut mur massif de gros blocs de granit gris taillés, aux joints rongés par le sel, dont la face est couverte jusqu'à la ligne de marée haute d'un épais manteau d'algues brunes pendantes et de croûtes de bernacles et de moules, avec des anneaux d'amarrage de fer rouillé coulant en traînées brunes, des coulures vertes et des flaques au pied ; son sommet file en perspective depuis le bord gauche de l'image, haut et proche, en s'abaissant vers la droite jusqu'au fond. Au centre, à mi-hauteur, au pied de la digue, une rampe de granit en pente, gluante d'algues brunes et constellée de bernacles, aux dalles usées et disjointes, monte en diagonale depuis la vase jusqu'au sommet de la digue ; son départ dans la vase est bien visible, dégagé et reconnaissable. Au fond à droite, à l'extrémité de la digue, se dresse le moignon d'un vieux phare de pierre grise, tronqué et sans lanterne, couronné de pierres éboulées, silhouette pâle à demi noyée dans le brouillard. À droite, à mi-distance, au-delà du bout de la digue, le chenal du port, eau grise et immobile qui luit faiblement sous la lumière rasante, et derrière lui, au fond, l'Atlantique gris et plat qui se fond dans un épais banc de brume, sans aucun bateau. Le soleil est hors champ à droite : sa lumière pâle et dorée frappe la vase et l'eau de reflets argentés venant de la droite, et les ombres humides des pilotis et des blocs s'allongent vers la gauche. Détails secondaires, à mi-distance et sur les côtés, loin du premier plan : des pilotis rompus et noircis hérissant la vase, des carcasses de doris pourris enlisées jusqu'aux bancs, une vieille ancre rouillée à demi engloutie, des chaînes qui serpentent dans la boue, des casiers à homards éventrés, des touffes d'algues échouées, des coquillages brisés et des bulles qui crèvent à la surface de la vase. Ciel bas, laiteux, gris perle, blanchissant vers l'est à droite ; brume basse qui rampe sur la vase et avale les lointains ; aucune trace de vie, silence de ville morte."
+      },
+      {
+        "id": "digue-du-phare",
+        "orientation": "portrait",
+        "opening": false,
+        "brief": "La longue digue de granit d'Innsmouth à l'aube brumeuse de juillet 1927 : un chemin de gros blocs couverts d'algues brunes, de bernacles et de sel qui file tout droit vers le large, la mer grise et plate à gauche, le bassin de vase à droite, et à son extrémité le moignon d'un phare de pierre tronqué, sans lanterne. Personne, aucun bateau ; le soleil pâle et bas perce le brouillard droit devant, à l'est, et jette un sillage d'or terne sur l'eau.",
+        "viewpoint": "au sommet de la digue, en haut de la rampe venue du bassin, face à l'est vers le phare et le large",
+        "landmarks": [
+          {
+            "id": "recif-du-diable",
+            "where": "au fond, à droite, en bas (à 1214 m)"
+          },
+          {
+            "id": "phare-de-la-digue",
+            "where": "au fond, au centre, à mi-hauteur (à 168 m)"
+          }
+        ],
+        "exits": [
+          {
+            "id": "vase-du-bassin",
+            "label": "Descendre",
+            "to": "vase-du-bassin",
+            "threshold": "la rampe de granit en pente, gluante d'algues brunes et constellée de bernacles, qui descend du bord de la digue jusqu'à la vase du bassin",
+            "zone": {
+              "x": "right",
+              "y": "bottom"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "vase-du-bassin",
+        "title": "La digue du phare",
+        "intro": "Tu te tiens au sommet de la longue digue de granit, les pieds sur des blocs gluants de sel et d'algues, face au soleil pâle qui perce la brume au-dessus du large. Tout au bout, le moignon du vieux phare attend dans le silence, et la mer grise ne fait pas le moindre bruit.",
+        "style": "Matte painting numérique de cinéma, réaliste et très détaillé, à la manière des décors peints d'un film d'épouvante d'époque : perspective exacte, proportions justes, profondeur atmosphérique marquée par la brume marine qui avale les lointains. Les matières sont rendues avec soin et toujours rongées par le sel et l'abandon : planches grisées et fendues, bardeaux pourris, briques salpêtrées, granit couvert d'algues et de bernacles, fer rouillé coulant en traînées brunes, vitres crevées ou ternies de sel, cordages moisis, vase luisante. Palette froide et éteinte de gris perle, verts glauques, bleus ardoise et bruns de rouille, à peine réchauffée par un or pâle et maladif là où perce la lumière ; lumière diffuse et crédible, filtrée par le brouillard, avec un clair-obscur doux et des ombres humides. Atmosphère oppressante de déclin et de menace silencieuse : odeur de poisson presque visible, silence de ville morte, sentiment d'être observé. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+        "light": "Aube brumeuse : soleil pâle et très bas à l'est, droit devant, juste à droite du phare, voilé de brouillard ; contre-jour gris perle teinté d'or pâle maladif, sillage d'or terne sur l'eau, silhouettes assombries et ombres longues et humides qui viennent vers le spectateur, sans aucune source chaude ailleurs.",
+        "background": "Décor seul, vu de face à hauteur d'homme, entièrement vide de toute personne, de tout animal, de tout oiseau et de tout bateau : le sommet de la longue digue de granit d'Innsmouth à l'aube brumeuse de juillet 1927, en regardant droit vers l'est, vers le large. Au premier plan, au centre et sur toute la largeur du bas de l'image, le dessus plat de la digue : un large chemin de gros blocs de granit gris taillés, aux joints rongés par le sel, qui file tout droit en perspective vers le centre de l'image en se rétrécissant jusqu'au fond ; sa surface est grisée de sel, tachée de plaques d'algues brunes séchées, de croûtes de bernacles blanches et de petites flaques d'eau de mer qui reflètent le ciel pâle ; ce premier plan, qui occupe le tiers inférieur de l'image, reste plat, dégagé et libre de tout objet. Les bords de la digue sont des arêtes de blocs usés et disjoints, dont les flancs plongent vers l'eau, couverts d'un épais manteau d'algues brunes pendantes, de bernacles et de moules, avec çà et là un anneau d'amarrage de fer rouillé coulant en traînées brunes. À droite, en bas, nettement à l'intérieur de l'image et loin de son bord, une rampe de granit en pente, gluante d'algues brunes et constellée de bernacles, aux dalles usées et disjointes, part du bord droit du sommet de la digue et descend vers l'arrière et vers la droite jusqu'à la vase du bassin du port ; son départ en haut de la digue est bien visible, dégagé et reconnaissable. À gauche, à mi-distance, la mer au nord de la digue, grise, plate et immobile, d'un bleu ardoise terne ; à droite, à mi-distance, le chenal du port, eau grise et lisse qui luit faiblement sous la lumière rasante. Au fond, au centre, à mi-hauteur, au bout de la digue, se dresse le moignon d'un vieux phare de pierre grise, tronqué et sans lanterne, couronné de pierres éboulées, tour trapue sombre à contre-jour, à demi noyée dans le brouillard. Juste à droite du phare, au-dessus de l'horizon, le soleil pâle et bas perce la brume comme un disque blanc doré et voilé, et jette sur l'Atlantique gris et plat, au fond, un sillage d'or terne qui vient vers la digue. Au fond à droite, très loin sur l'horizon, le récif du Diable : une longue ligne basse de roches noires et déchiquetées qui affleure à peine au-dessus de la mer grise, frangée d'écume blanche, sinistre et isolée au milieu des eaux. Détails secondaires, sur les côtés et au loin, jamais au premier plan : des pilotis rompus et noircis émergeant de l'eau près des flancs de la digue, une vieille bitte d'amarrage de fer rongée par la rouille au bord droit du chemin, loin devant, un bout de chaîne rouillée pendant le long du flanc, des touffes de goémon accrochées aux joints, des blocs descellés et effondrés dans l'eau près du phare, des traînées de sel blanc sur la pierre. Ciel bas, laiteux, gris perle, blanchissant autour du soleil à l'est ; épais banc de brume qui monte du large, avale l'horizon et estompe le phare ; contre-jour doux, ombres humides des blocs et des arêtes qui s'allongent vers le spectateur ; aucune trace de vie, silence de ville morte."
+      },
+      {
+        "id": "entrepot-eventre",
+        "orientation": "portrait",
+        "opening": false,
+        "brief": "L'intérieur d'un entrepôt de pêche abandonné d'Innsmouth à l'aube de juillet 1927 : une halle de bois gris aux poutres apparentes, le toit crevé laissant tomber des rais de lumière pâle et de brume, des tonneaux défoncés, des filets moisis, des casiers à homards éventrés, un plancher humide taché de goudron et d'écailles. Personne, aucun animal ; la lumière froide de l'aube entre par la grande porte ouverte sur le quai, à droite, et par les trous du toit.",
+        "viewpoint": "à l'intérieur de l'entrepôt, juste passé la porte de chargement, la porte à sa droite, face à l'ouest vers le fond",
+        "landmarks": [],
+        "exits": [
+          {
+            "id": "quai-de-water-street",
+            "label": "Sortir",
+            "to": "quai-de-water-street",
+            "threshold": "la grande porte de chargement béante, un vantail arraché pendant de travers sur un gond rouillé, ouvrant sur les planches grises du quai noyées de brume",
+            "zone": {
+              "x": "right",
+              "y": "middle"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "quai-de-water-street",
+        "title": "L'entrepôt éventré",
+        "intro": "Tu passes le seuil de la grande porte et l'odeur te prend à la gorge : saumure, goudron, poisson pourri. Dans la halle grise et silencieuse, la brume de l'aube tombe du toit crevé en rais pâles, et chaque craquement du bois semble venir de quelqu'un qui retient son souffle.",
+        "style": "Matte painting numérique de cinéma, réaliste et très détaillé, à la manière des décors peints d'un film d'épouvante d'époque : perspective exacte, proportions justes, profondeur atmosphérique marquée par la brume marine qui avale les lointains. Les matières sont rendues avec soin et toujours rongées par le sel et l'abandon : planches grisées et fendues, bardeaux pourris, briques salpêtrées, granit couvert d'algues et de bernacles, fer rouillé coulant en traînées brunes, vitres crevées ou ternies de sel, cordages moisis, vase luisante. Palette froide et éteinte de gris perle, verts glauques, bleus ardoise et bruns de rouille, à peine réchauffée par un or pâle et maladif là où perce la lumière ; lumière diffuse et crédible, filtrée par le brouillard, avec un clair-obscur doux et des ombres humides. Atmosphère oppressante de déclin et de menace silencieuse : odeur de poisson presque visible, silence de ville morte, sentiment d'être observé. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+        "light": "Aube brumeuse de juillet : soleil très bas à l'est, dans le dos du spectateur, qui filtre en minces rais d'or pâle et maladif entre les planches disjointes du mur derrière lui et éclaire la halle de face ; lumière froide gris perle entrant par la grande porte de chargement à droite et tombant des trous du toit en colonnes de brume ; ombres longues et humides qui s'étirent vers le fond de la halle, sans aucune source chaude intérieure.",
+        "background": "Décor seul, vu de face à hauteur d'homme, entièrement vide de toute personne et de tout animal : l'intérieur d'un vieil entrepôt de pêche abandonné d'Innsmouth, à l'aube brumeuse de juillet 1927, regardant vers le fond de la halle. Une longue halle de bois gris délavé, profonde, aux murs de planches verticales fendues et grisées par le sel, aux poutres et aux fermes de charpente apparentes, noircies et vermoulues, d'où pendent des lambeaux de cordage moisi, des crochets rouillés et une vieille poulie de fer. Le toit est crevé en plusieurs endroits : des bardeaux pourris et des chevrons rompus pendent dans le vide, et par ces trous tombent des colonnes de lumière pâle et de brume qui flottent lentement dans l'air humide. Le tiers inférieur de l'image est occupé par le plancher, large et dégagé, libre de tout objet : de longues planches gondolées, humides et luisantes, certaines pourries ou affaissées, maculées de grandes taches noires de goudron, constellées d'écailles de poisson argentées, de flaques où se reflète la lumière grise et de traînées brunes de clous rouillés ; de minces rais d'or pâle, venus du dos du spectateur par les planches disjointes du mur est, traversent ce plancher et y projettent des ombres longues qui filent vers le fond. Sur la droite, à mi-hauteur et assez loin du bord de l'image, s'ouvre dans le mur de planches la grande porte de chargement béante : un vantail de bois gris arraché pend de travers sur un gond rouillé coulant en traînées brunes, sous une poutre de linteau fendue ; l'ouverture donne sur les longues planches grises et fendues du quai de Water Street, noyées d'une brume blanche et froide, où l'on devine une bitte d'amarrage de fer rouillé et, au-delà du bord du quai, la vase grise et luisante du port à marée basse qui se perd dans le brouillard ; le seuil est dégagé, bien visible, et la lumière grise du dehors entre par là en nappe diffuse sur le plancher. Le long des murs, loin au fond et sur les côtés, sans encombrer le sol au premier plan : des piles de tonneaux défoncés aux cercles de fer rouillés, des tas de filets moisis verdâtres affaissés contre les planches, des casiers à homards éventrés empilés de travers, des avirons brisés, des bouées de liège pourries, des caisses à poisson moisies. Au fond, le mur pignon de planches grises se perd dans la pénombre humide ; tout en haut, une petite fenêtre aux vitres crevées et ternies de sel laisse voir la brume du dehors et, très loin et très pâle sur les hauteurs de la ville, la silhouette d'un haut clocher blanc de style géorgien, écaillé et penché, à l'horloge sans aiguilles. Détails secondaires : une ancienne balance à poisson rouillée accrochée à une poutre, des traces de moisissure verte et de salpêtre au pied des murs, des algues séchées collées aux planches, des ciré noirs déchirés pendus à des clous, un établi effondré dans un coin d'ombre, des toiles d'araignée chargées de gouttelettes, de vieilles marques d'eau sur les murs témoignant des marées, un silence pesant de lieu déserté depuis longtemps."
+      },
+      {
+        "id": "place-aux-poissons",
+        "orientation": "landscape",
+        "opening": false,
+        "brief": "Une petite place pavée d'Innsmouth au pied de la ville, à l'aube brumeuse de juillet 1927 : pavés disjoints envahis d'herbes, étals de poissonniers effondrés, une pompe de fonte rouillée, et devant, des rues grises qui montent en pente douce entre des maisons géorgiennes aux toits en croupe effondrés et aux fenêtres condamnées, noyées de brouillard. Personne, aucun animal, aucune fumée aux cheminées des maisons ; le soleil bas, dans le dos, à l'est, allonge les ombres vers la ville.",
+        "viewpoint": "au débouché de la ruelle pavée sur la petite place, la ruelle à sa droite, face à l'ouest et à la ville qui monte",
+        "landmarks": [
+          {
+            "id": "clocher-georgien",
+            "where": "au fond, au centre, à mi-hauteur (à 251 m)"
+          },
+          {
+            "id": "raffinerie-marsh",
+            "where": "au fond, à droite, à mi-hauteur (à 192 m)"
+          }
+        ],
+        "exits": [
+          {
+            "id": "quai-de-water-street",
+            "label": "Redescendre",
+            "to": "quai-de-water-street",
+            "threshold": "l'entrée de la ruelle étroite pavée de pierres luisantes et disjointes, envahie d'herbes, entre deux entrepôts de bois gris, qui ramène vers le quai dans la brume",
+            "zone": {
+              "x": "right",
+              "y": "bottom"
+            },
+            "oneWay": false
+          }
+        ],
+        "back": "quai-de-water-street",
+        "title": "La place aux poissons",
+        "intro": "Tu débouches de la ruelle sur une petite place pavée, déserte et silencieuse, où flotte encore l'odeur aigre du poisson. Devant toi, la rue Federal monte vers la ville morte, entre des maisons aux fenêtres condamnées que la brume de l'aube avale peu à peu.",
+        "style": "Matte painting numérique de cinéma, réaliste et très détaillé, à la manière des décors peints d'un film d'épouvante d'époque : perspective exacte, proportions justes, profondeur atmosphérique marquée par la brume marine qui avale les lointains. Les matières sont rendues avec soin et toujours rongées par le sel et l'abandon : planches grisées et fendues, bardeaux pourris, briques salpêtrées, granit couvert d'algues et de bernacles, fer rouillé coulant en traînées brunes, vitres crevées ou ternies de sel, cordages moisis, vase luisante. Palette froide et éteinte de gris perle, verts glauques, bleus ardoise et bruns de rouille, à peine réchauffée par un or pâle et maladif là où perce la lumière ; lumière diffuse et crédible, filtrée par le brouillard, avec un clair-obscur doux et des ombres humides. Atmosphère oppressante de déclin et de menace silencieuse : odeur de poisson presque visible, silence de ville morte, sentiment d'être observé. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+        "light": "Aube brumeuse : soleil pâle très bas à l'est, dans le dos du spectateur, voilé de brouillard ; lumière rasante gris perle teintée d'or pâle maladif qui éclaire les façades de face, ombres humides longues et étirées partant vers le fond et la ville, sans source chaude ailleurs.",
+        "background": "Décor seul, vu de face à hauteur d'homme, entièrement vide de toute personne et de tout animal : une petite place pavée au pied de la ville d'Innsmouth, à l'aube brumeuse de juillet 1927, regardant vers l'ouest et la ville qui monte en pente douce. La moitié inférieure de l'image est occupée par la place, large, plate et dégagée : de vieux pavés de granit gris arrondis et disjoints, luisants d'humidité, soulevés par endroits, aux joints envahis d'herbes folles, de mousse et de chiendent, tachés de vase séchée, d'écailles de poisson ternies et de flaques sombres où se reflète le ciel pâle ; la surface reste libre de tout objet. Les ombres longues et humides, venues d'un soleil bas situé dans le dos du spectateur, s'étirent sur les pavés vers le fond. Au centre, la rue Federal, pavée elle aussi, part de la place et monte droit en pente douce vers l'ouest, s'amenuisant dans la brume, bordée de part et d'autre de deux rangées de maisons géorgiennes à mi-distance : à gauche du centre la rangée sud, à droite du centre la rangée nord, façades de bois gris délavé aux bardeaux pourris et de brique rongée de salpêtre, toits en croupe effondrés et crevés, cheminées de brique froides sans aucune fumée, fenêtres condamnées de planches clouées ou aux vitres crevées et ternies de sel, portes à fronton écaillé, impostes en éventail brisées, perrons de granit fendus, gouttières rouillées coulant en traînées brunes. Au fond, au centre, dans l'axe exact de la rue, au sommet de la pente sur New Church Green, la masse grise d'une église de bois noyée de brume, et au-dessus d'elle un haut clocher blanc de style géorgien, écaillé et légèrement penché, dont l'horloge a perdu ses aiguilles, qui domine les toits effondrés de la ville, flèche pâle se découpant dans le brouillard. À droite, à mi-distance, une grande maison de bois gris sur pilotis, longue et massive, aux planches fendues, au toit affaissé et aux fenêtres aveugles, et plus loin derrière, au fond à droite sur les hauteurs, les silhouettes estompées des demeures des grandes familles et les maisons de la rive nord. Au fond à droite, au-delà, une grande bâtisse de brique sombre aux fenêtres en arc, la raffinerie Marsh, au bord des chutes écumantes de la Manuxet, avec sa haute cheminée unique d'où monte un mince filet de fumée pâle dans la brume ; plus loin encore, la ligne basse et grise de la digue de granit couverte d'algues se perd dans le brouillard. Tout à droite, près du bord, le pignon d'un entrepôt de bois gris de Water Street, bardeaux pourris, poulie rouillée pendant sous le toit. Dans la moitié basse, à droite, assez loin du bord de l'image, s'ouvre l'entrée d'une ruelle étroite pavée de pierres luisantes et disjointes, envahie d'herbes, entre deux entrepôts de bois gris aux planches fendues et aux fenêtres condamnées, qui redescend vers le quai et file dans la brume, avec près d'elle un vieux réverbère de fonte tordu et sans verre ; l'entrée de la ruelle est bien visible, lisible et dégagée. À gauche, au-delà des pavés de la place, un terrain bas et vague de ruines arasées, de murets de pierre effondrés et d'herbes folles, entièrement avalé par un épais banc de brume blanchâtre qui efface l'horizon. Détails secondaires : filets déchirés et casiers à homards éventrés accrochés aux façades, volets pendant sur un gond, enseignes arrachées dont il ne reste que les potences rouillées, lichens et moisissure verte au pied des murs, traînées de sel sur la brique, ciel bas gris perle et laiteux, brume qui rampe dans la rue et noie les lointains, silence de ville morte, aucune trace de vie."
+      }
+    ],
+    "map": {
+      "prompt": "Carte illustrée du port d'Innsmouth et de sa ville basse, vue de dessus, le nord en haut, en matte painting numérique de cinéma réaliste et très détaillé, à l'aube brumeuse de juillet 1927. La palette est celle de la première scène : gris argentés et bleu-gris délavés, bois gris décoloré par le sel, vase luisante, granit verdi d'algues brunes, et un or terne et pâle là où le soleil bas, à l'est, perce la brume. Un épais banc de brouillard monte de la mer à l'est et noie en partie les rues basses, sans masquer les lieux. Toute la moitié est de la carte est la mer grise et plate, sans aucun bateau. Au large à l'est, bien en retrait du bord, la longue ligne basse de roches noires et déchiquetées du récif du Diable, frangée d'écume blanche, isolée au milieu des eaux. Au centre-est, le port s'ouvre vers l'est : un bassin à marée basse, étendue de vase grise creusée de rigoles d'eau argentée, hérissée de pilotis rompus, de doris pourris enlisés et d'ancres rouillées. Au nord-est, la longue digue droite de granit couverte d'algues ferme le port au nord et file vers le large, avec à son pied, côté bassin, une rampe de pierre qui descend dans la vase ; à son extrémité, le moignon rond d'un vieux phare de pierre grise, tronqué et sans lanterne. La Manuxet traverse la ville d'ouest en est en ruban sombre, dévale en chutes écumantes blanches au cœur de la ville, puis s'étale en filets argentés dans la vase du bassin. Au fond ouest du port, sur la rive sud de l'embouchure, le vieux quai de planches grises de Water Street, avec un escalier de bois et un ponton flottant noirci à demi échoué sur la vase juste à l'est du quai. Juste au sud du quai, une rangée d'entrepôts de bois effondrés aux toits crevés montrant leurs poutres comme des côtes, dont un grand entrepôt à la porte de chargement béante. Entre ces entrepôts, une ruelle pavée étroite file vers le sud jusqu'à une petite place pavée envahie d'herbes, au pied de la ville, au sud-est du centre de la carte. Vers l'ouest, la ville monte en pente douce : maisons géorgiennes grises aux toits en croupe effondrés, ruelles de pavés, cheminées froides. Au centre de la ville, sur la rive de la Manuxet au bord des chutes, la grande bâtisse de brique sombre de la raffinerie Marsh, à la cheminée unique d'où monte un mince filet de fumée. À l'ouest, sur les hauteurs, New Church Green, pelouse rase entourée de grandes demeures, dominée par un haut clocher blanc géorgien écaillé et penché. Lumière rasante venue de l'est, ombres longues portées vers l'ouest. Aucun texte, aucune lettre, aucun chiffre, aucun pictogramme, ni rose des vents ni légende : seulement le lieu peint, les lieux répartis sur toute la carte sans toucher ses bords.",
+      "places": {
+        "quai-de-water-street": {
+          "name": "Le quai de Water Street",
+          "where": "au centre-est, au fond ouest du port, sur la rive sud de l'embouchure de la Manuxet",
+          "x": 0.243,
+          "y": 0.463
+        },
+        "vase-du-bassin": {
+          "name": "La vase du bassin",
+          "where": "au centre-est, dans le bassin vaseux du port, juste à l'est du quai de Water Street",
+          "x": 0.305,
+          "y": 0.439
+        },
+        "digue-du-phare": {
+          "name": "La digue du phare",
+          "where": "au nord-est, la longue digue de granit qui ferme le port au nord et file vers le large",
+          "x": 0.381,
+          "y": 0.366
+        },
+        "entrepot-eventre": {
+          "name": "L'entrepôt éventré",
+          "where": "au centre-est, juste au sud du quai de Water Street, dans la rangée d'entrepôts",
+          "x": 0.261,
+          "y": 0.501
+        },
+        "place-aux-poissons": {
+          "name": "La place aux poissons",
+          "where": "au sud-est du centre, derrière les entrepôts de Water Street, au pied de la ville qui monte vers l'ouest",
+          "x": 0.668,
+          "y": 0.638
+        }
+      }
+    },
+    "layout": {
+      "side": 400,
+      "ground": [
+        {
+          "kind": "slope",
+          "from": {
+            "x": 119.5,
+            "y": 223.3
+          },
+          "to": {
+            "x": 118.5,
+            "y": 220
+          },
+          "height": 2.5
+        },
+        {
+          "kind": "slope",
+          "from": {
+            "x": 90,
+            "y": 170
+          },
+          "to": {
+            "x": 10,
+            "y": 170
+          },
+          "height": 14
+        }
+      ],
+      "buildings": [
+        {
+          "id": "digue",
+          "name": "la digue de granit",
+          "at": {
+            "x": 206.5,
+            "y": 255.55
+          },
+          "width": 243.2,
+          "depth": 8,
+          "height": 5,
+          "turn": 357.9
+        },
+        {
+          "id": "entrepot-eventre",
+          "name": "l'entrepôt éventré",
+          "at": {
+            "x": 100.7,
+            "y": 198.5
+          },
+          "width": 24,
+          "depth": 14,
+          "height": 9,
+          "turn": 17.4
+        },
+        {
+          "id": "rangee-entrepots",
+          "name": "la rangée d'entrepôts de Water Street",
+          "at": {
+            "x": 141.1,
+            "y": 190.5
+          },
+          "width": 40,
+          "depth": 12,
+          "height": 9,
+          "turn": 17.4
+        },
+        {
+          "id": "entrepot-effondre",
+          "name": "l'entrepôt effondré",
+          "at": {
+            "x": 179.3,
+            "y": 178.5
+          },
+          "width": 20,
+          "depth": 12,
+          "height": 7,
+          "turn": 17.4
+        },
+        {
+          "id": "entrepots-est",
+          "name": "les entrepôts est de Water Street",
+          "at": {
+            "x": 205.5,
+            "y": 170.2
+          },
+          "width": 25,
+          "depth": 12,
+          "height": 8,
+          "turn": 17.4
+        },
+        {
+          "id": "entrepot-pointe",
+          "name": "l'entrepôt de la pointe",
+          "at": {
+            "x": 265,
+            "y": 170
+          },
+          "width": 18,
+          "depth": 12,
+          "height": 8,
+          "turn": 17.4
+        },
+        {
+          "id": "maison-pilotis",
+          "name": "la grande maison sur pilotis",
+          "at": {
+            "x": 214.5,
+            "y": 190.4
+          },
+          "width": 12,
+          "depth": 10,
+          "height": 12,
+          "turn": 17.4
+        },
+        {
+          "id": "maisons-nord-federal",
+          "name": "la rangée de maisons nord de la rue Federal",
+          "at": {
+            "x": 135,
+            "y": 158
+          },
+          "width": 90,
+          "depth": 10,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "maisons-sud-federal",
+          "name": "la rangée de maisons sud de la rue Federal",
+          "at": {
+            "x": 130,
+            "y": 134
+          },
+          "width": 100,
+          "depth": 10,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "maisons-sud-place",
+          "name": "les maisons au sud de la place",
+          "at": {
+            "x": 266,
+            "y": 120
+          },
+          "width": 30,
+          "depth": 10,
+          "height": 7,
+          "turn": 0
+        },
+        {
+          "id": "eglise",
+          "name": "l'église de New Church Green",
+          "at": {
+            "x": 12,
+            "y": 130
+          },
+          "width": 14,
+          "depth": 24,
+          "height": 14,
+          "turn": 0
+        },
+        {
+          "id": "demeures",
+          "name": "les demeures des grandes familles",
+          "at": {
+            "x": 35,
+            "y": 195
+          },
+          "width": 40,
+          "depth": 14,
+          "height": 12,
+          "turn": 0
+        },
+        {
+          "id": "maisons-rive-nord",
+          "name": "les maisons de la rive nord",
+          "at": {
+            "x": 35,
+            "y": 295
+          },
+          "width": 50,
+          "depth": 20,
+          "height": 8,
+          "turn": 0
+        },
+        {
+          "id": "maisons-bas-water",
+          "name": "les maisons du bas de Water Street",
+          "at": {
+            "x": 70,
+            "y": 208
+          },
+          "width": 30,
+          "depth": 12,
+          "height": 8,
+          "turn": 0
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "recif-du-diable",
+          "shape": "box",
+          "at": {
+            "x": 1395.2,
+            "y": 147
+          },
+          "width": 40,
+          "depth": 260,
+          "height": 4,
+          "turn": 0,
+          "base": 0
+        },
+        {
+          "id": "phare-de-la-digue",
+          "shape": "cylinder",
+          "at": {
+            "x": 324.5,
+            "y": 260
+          },
+          "width": 9,
+          "depth": 9,
+          "height": 17,
+          "turn": 0,
+          "base": 5
+        },
+        {
+          "id": "clocher-georgien",
+          "shape": "box",
+          "at": {
+            "x": 12,
+            "y": 146
+          },
+          "width": 8,
+          "depth": 8,
+          "height": 24,
+          "turn": 0,
+          "base": 0
+        },
+        {
+          "id": "clocher-georgien",
+          "shape": "cone",
+          "at": {
+            "x": 12,
+            "y": 146
+          },
+          "width": 7,
+          "depth": 7,
+          "height": 16,
+          "turn": 0,
+          "base": 24
+        },
+        {
+          "id": "raffinerie-marsh",
+          "shape": "box",
+          "at": {
+            "x": 60,
+            "y": 263
+          },
+          "width": 30,
+          "depth": 16,
+          "height": 16,
+          "turn": 0,
+          "base": 0
+        },
+        {
+          "id": "raffinerie-marsh",
+          "shape": "cylinder",
+          "at": {
+            "x": 70,
+            "y": 263
+          },
+          "width": 4,
+          "depth": 4,
+          "height": 38,
+          "turn": 0,
+          "base": 0
+        }
+      ],
+      "roads": [
+        {
+          "id": "water-street",
+          "name": "Water Street",
+          "width": 8,
+          "points": [
+            {
+              "x": 60,
+              "y": 222
+            },
+            {
+              "x": 97,
+              "y": 217
+            },
+            {
+              "x": 235,
+              "y": 173.5
+            }
+          ]
+        },
+        {
+          "id": "ruelle-des-entrepots",
+          "name": "la ruelle des entrepôts",
+          "width": 4,
+          "points": [
+            {
+              "x": 235,
+              "y": 173.5
+            },
+            {
+              "x": 252,
+              "y": 157
+            },
+            {
+              "x": 264,
+              "y": 146
+            }
+          ]
+        },
+        {
+          "id": "place-aux-poissons",
+          "name": "la place aux poissons",
+          "width": 20,
+          "points": [
+            {
+              "x": 252,
+              "y": 145
+            },
+            {
+              "x": 280,
+              "y": 145
+            }
+          ]
+        },
+        {
+          "id": "rue-federal",
+          "name": "la rue Federal",
+          "width": 6,
+          "points": [
+            {
+              "x": 252,
+              "y": 145
+            },
+            {
+              "x": 30,
+              "y": 146
+            }
+          ]
+        },
+        {
+          "id": "new-church-green",
+          "name": "New Church Green",
+          "width": 24,
+          "points": [
+            {
+              "x": 10,
+              "y": 170
+            },
+            {
+              "x": 55,
+              "y": 170
+            }
+          ]
+        },
+        {
+          "id": "rampe-de-granit",
+          "name": "la rampe de granit",
+          "width": 4,
+          "points": [
+            {
+              "x": 147,
+              "y": 237
+            },
+            {
+              "x": 151,
+              "y": 249
+            }
+          ]
+        },
+        {
+          "id": "escalier-du-quai",
+          "name": "l'escalier du quai",
+          "width": 2,
+          "points": [
+            {
+              "x": 110,
+              "y": 218
+            },
+            {
+              "x": 120,
+              "y": 223
+            }
+          ]
+        }
+      ],
+      "water": [
+        {
+          "id": "manuxet",
+          "name": "la Manuxet",
+          "width": 12,
+          "points": [
+            {
+              "x": -40,
+              "y": 250
+            },
+            {
+              "x": 60,
+              "y": 245
+            },
+            {
+              "x": 97,
+              "y": 232
+            },
+            {
+              "x": 132,
+              "y": 232
+            }
+          ]
+        },
+        {
+          "id": "chenal-du-port",
+          "name": "le chenal du port",
+          "width": 36,
+          "points": [
+            {
+              "x": 200,
+              "y": 232
+            },
+            {
+              "x": 300,
+              "y": 232
+            }
+          ]
+        },
+        {
+          "id": "atlantique",
+          "name": "l'Atlantique",
+          "width": 3100,
+          "points": [
+            {
+              "x": 1850,
+              "y": -630
+            },
+            {
+              "x": 1850,
+              "y": 1570
+            }
+          ]
+        },
+        {
+          "id": "mer-nord",
+          "name": "la mer au nord de la digue",
+          "width": 140,
+          "points": [
+            {
+              "x": 160,
+              "y": 330
+            },
+            {
+              "x": 380,
+              "y": 330
+            }
+          ]
+        }
+      ],
+      "sun": {
+        "azimuth": 93,
+        "elevation": 6
+      },
+      "moon": {
+        "azimuth": 250,
+        "elevation": 15
+      },
+      "views": {
+        "quai-de-water-street": {
+          "at": {
+            "x": 97,
+            "y": 215
+          },
+          "heading": 100
+        },
+        "vase-du-bassin": {
+          "at": {
+            "x": 122,
+            "y": 224.5
+          },
+          "heading": 45
+        },
+        "digue-du-phare": {
+          "at": {
+            "x": 152.5,
+            "y": 253.5
+          },
+          "heading": 88,
+          "up": 5
+        },
+        "entrepot-eventre": {
+          "at": {
+            "x": 104.2,
+            "y": 199.5
+          },
+          "heading": 288,
+          "inside": "entrepot-eventre"
+        },
+        "place-aux-poissons": {
+          "at": {
+            "x": 267,
+            "y": 145
+          },
+          "heading": 270
+        }
+      }
+    }
+  }
+}

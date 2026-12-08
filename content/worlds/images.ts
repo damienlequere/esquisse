@@ -1,5 +1,11 @@
 // Written by packages/generator/src/generate-scene.ts: do not edit by hand.
 
+import innsmouthMap from "./innsmouth/carte.webp";
+import innsmouthSceneDigueDuPhareFond from "./innsmouth/scenes/digue-du-phare/fond.webp";
+import innsmouthSceneEntrepotEventreFond from "./innsmouth/scenes/entrepot-eventre/fond.webp";
+import innsmouthScenePlaceAuxPoissonsFond from "./innsmouth/scenes/place-aux-poissons/fond.webp";
+import innsmouthSceneQuaiDeWaterStreetFond from "./innsmouth/scenes/quai-de-water-street/fond.webp";
+import innsmouthSceneVaseDuBassinFond from "./innsmouth/scenes/vase-du-bassin/fond.webp";
 import villageMap from "./village/carte.webp";
 import villageSceneCheminDeLaCreteFond from "./village/scenes/chemin-de-la-crete/fond.webp";
 import villageSceneCourDesGrangesFond from "./village/scenes/cour-des-granges/fond.webp";
@@ -26,6 +32,36 @@ export type GameImages<Image> = {
 };
 
 export const gameImages = {
+  innsmouth: {
+    map: innsmouthMap,
+    scenes: {
+      "digue-du-phare": {
+        background: innsmouthSceneDigueDuPhareFond,
+        characters: {},
+        effects: {},
+      },
+      "entrepot-eventre": {
+        background: innsmouthSceneEntrepotEventreFond,
+        characters: {},
+        effects: {},
+      },
+      "place-aux-poissons": {
+        background: innsmouthScenePlaceAuxPoissonsFond,
+        characters: {},
+        effects: {},
+      },
+      "quai-de-water-street": {
+        background: innsmouthSceneQuaiDeWaterStreetFond,
+        characters: {},
+        effects: {},
+      },
+      "vase-du-bassin": {
+        background: innsmouthSceneVaseDuBassinFond,
+        characters: {},
+        effects: {},
+      },
+    },
+  },
   village: {
     map: villageMap,
     scenes: {

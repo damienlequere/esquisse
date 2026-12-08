@@ -1,0 +1,77 @@
+{
+  "brief": "Le port d'Innsmouth à l'aube brumeuse de 1927, vu depuis un quai de planches pourries : à gauche le bassin vaseux à marée basse et la longue digue de granit qui file vers le large, au loin la mer grise et le soleil pâle voilé de brouillard, à droite une rangée d'entrepôts de bois effondrés et sans personne, ni bateau en mer ni fumée aux toits. Trois seuils bien visibles : au premier plan un escalier de bois glissant qui descend vers un ponton flottant, à droite la porte béante d'un entrepôt, et entre deux entrepôts une ruelle pavée qui monte vers la ville dans la brume.",
+  "title": "Le quai de Water Street",
+  "intro": "Tu te tiens sur les planches pourries du vieux quai, face au large, dans une aube grise qui sent la vase et le poisson mort. Rien ne bouge sur l'eau ni dans les entrepôts éventrés, et pourtant la brume semble retenir son souffle.",
+  "imageRatio": "16:9",
+  "safe": {
+    "x0": 0.14,
+    "y0": 0.14,
+    "x1": 0.86,
+    "y1": 0.86
+  },
+  "style": "Matte painting numérique de cinéma, réaliste et très détaillé, à la manière des décors peints d'un film d'épouvante d'époque : perspective exacte, proportions justes, profondeur atmosphérique marquée par la brume marine qui avale les lointains. Les matières sont rendues avec soin et toujours rongées par le sel et l'abandon : planches grisées et fendues, bardeaux pourris, briques salpêtrées, granit couvert d'algues et de bernacles, fer rouillé coulant en traînées brunes, vitres crevées ou ternies de sel, cordages moisis, vase luisante. Palette froide et éteinte de gris perle, verts glauques, bleus ardoise et bruns de rouille, à peine réchauffée par un or pâle et maladif là où perce la lumière ; lumière diffuse et crédible, filtrée par le brouillard, avec un clair-obscur doux et des ombres humides. Atmosphère oppressante de déclin et de menace silencieuse : odeur de poisson presque visible, silence de ville morte, sentiment d'être observé. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+  "light": "Aube brumeuse : soleil pâle et bas à l'est, droit devant au centre, voilé de brouillard, en contre-jour doux ; lumière diffuse gris perle teintée d'or pâle maladif, reflets argentés sur la vase, ombres humides et longues tombant vers le spectateur, sans source chaude ailleurs.",
+  "background": {
+    "prompt": "Décor seul, vu de face à hauteur d'homme, entièrement vide de toute personne et de tout animal : le vieux quai de bois de Water Street à Innsmouth, à l'aube brumeuse de juillet 1927, regardant vers l'est et le large. La moitié inférieure de l'image est occupée par le plancher du quai, large et dégagé, fait de longues planches grisées par le sel, fendues, gondolées, certaines pourries ou manquantes laissant voir l'eau noire entre les pilotis, avec des clous rouillés en traînées brunes, des taches de vase séchée, des écailles de poisson et des flaques luisantes ; la surface reste libre de tout objet. Dans la moitié basse, un peu à gauche du centre et loin des bords, le bord du quai s'interrompt pour former l'ouverture d'un escalier de bois raide et glissant, aux marches verdies d'algues et luisantes d'humidité, bordé d'une rampe vermoulue, qui descend vers un ponton flottant de planches noircies, à demi échoué sur la vase, retenu par des chaînes rouillées et des cordages moisis ; l'escalier est bien visible et dégagé. À gauche, au-delà du bord du quai, le bassin du port à marée basse : une étendue de vase grise et luisante creusée de rigoles d'eau stagnante, hérissée de pilotis rompus, de carcasses de doris pourries enlisées et d'ancres rouillées, avec l'embouchure de la Manuxet qui s'y étale en filets argentés. Derrière, la longue digue de granit couverte d'algues brunes et de bernacles file en ligne droite vers le large et se perd dans la brume ; à son extrémité, au fond à gauche, le moignon d'un vieux phare de pierre grise, tronqué et sans lanterne, silhouette pâle dans le brouillard. Au fond, au centre, la mer grise et plate, sans aucun bateau, se fond dans un épais banc de brume ; un soleil pâle et bas, disque blanchâtre voilé, perce le brouillard au-dessus de l'horizon et jette un sillage d'or terne sur l'eau ; juste sous lui, sur l'horizon, la ligne basse et noire du récif du Diable, roches déchiquetées à peine visibles, frangées d'écume blanche, sinistre et isolée. À droite, une rangée d'entrepôts de bois effondrés le long du quai, aux bardeaux pourris, aux toits crevés et affaissés sans aucune fumée, aux poutres apparentes comme des côtes, aux fenêtres condamnées de planches ou aux vitres crevées et ternies de sel, aux poulies rouillées pendant des pignons, aux traces de goudron et de moisissure verte. Sur le premier entrepôt à droite, assez loin du bord de l'image, une grande porte de chargement béante, un vantail arraché pendant de travers sur un gond rouillé, ouvrant sur une obscurité humide où l'on devine des tonneaux défoncés et des filets moisis ; le seuil est dégagé, bien visible. Entre deux entrepôts, un peu à droite du centre, une ruelle étroite pavée de pierres luisantes et disjointes, envahie d'herbes, monte en pente vers la ville et disparaît dans la brume, laissant deviner des façades géorgiennes grises aux fenêtres aveugles ; l'entrée de la ruelle est bien lisible et dégagée. Détails secondaires : bittes d'amarrage de fer rouillé, casiers à homards éventrés empilés contre les murs, filets déchirés accrochés aux façades, un vieux réverbère tordu sans verre, des mouettes absentes, aucune trace de vie, une brume basse qui rampe sur les planches et noie les lointains."
+  },
+  "objects": [
+    {
+      "id": "vase-du-bassin",
+      "zone": {
+        "x0": 0.388,
+        "y0": 0.486,
+        "x1": 0.518,
+        "y1": 0.837
+      },
+      "paint": "l'escalier de bois raide aux marches verdies d'algues et luisantes, bordé d'une rampe vermoulue, qui descend du bord du quai vers le ponton flottant de planches noircies retenu par des chaînes rouillées",
+      "detect": "the steep wooden staircase with moss-green steps and railings in the center, descending from the pier edge toward the dark floating pontoon",
+      "label": "L'escalier du ponton",
+      "actions": [
+        {
+          "label": "Descendre",
+          "exit": "vase-du-bassin",
+          "text": "Les marches verdies d'algues luisent sous la brume et plongent raides vers le ponton noirci, que ses chaînes rouillées retiennent sur la vase. La rampe vermoulue cède un peu sous ta main, et d'en bas monte l'odeur froide de la mer qui se retire."
+        }
+      ]
+    },
+    {
+      "id": "entrepot-eventre",
+      "zone": {
+        "x0": 0.847,
+        "y0": 0.306,
+        "x1": 0.971,
+        "y1": 0.699
+      },
+      "paint": "la grande porte de chargement béante du premier entrepôt de bois à bardeaux pourris, un vantail arraché pendant de travers sur un gond rouillé, sous une poulie rouillée, ouvrant sur l'obscurité où l'on devine des tonneaux défoncés",
+      "detect": "the gaping loading door of the shingled warehouse on the right, with a broken door leaf hanging askew and dark interior with barrels, under the rusty pulley",
+      "label": "La porte de l'entrepôt",
+      "actions": [
+        {
+          "label": "Entrer",
+          "exit": "entrepot-eventre",
+          "text": "La grande porte de chargement bâille sur une obscurité moite, son vantail arraché pendu de travers à un gond rongé de rouille. Au fond, des tonneaux défoncés et des filets pourrissent dans l'ombre, et l'odeur de saumure rance qui s'en échappe te serre la gorge."
+        }
+      ]
+    },
+    {
+      "id": "place-aux-poissons",
+      "zone": {
+        "x0": 0.564,
+        "y0": 0.371,
+        "x1": 0.759,
+        "y1": 0.566
+      },
+      "paint": "l'entrée de la ruelle étroite pavée de pierres luisantes et disjointes, envahie d'herbes, entre deux entrepôts de bois gris, qui file dans la brume près d'un réverbère tordu",
+      "detect": "the narrow wet cobblestone alley with grass between the stones, running into the fog between the grey wooden warehouses on the right, past the bent street lamp, just above the boardwalk",
+      "label": "La ruelle pavée",
+      "actions": [
+        {
+          "label": "Suivre la ruelle",
+          "exit": "place-aux-poissons",
+          "text": "Les pavés luisants et disjoints filent entre les entrepôts gris, mangés d'herbes, jusqu'à se dissoudre dans la brume sous le réverbère tordu. Au-delà, il n'y a plus que du blanc, et le silence épais de façades aux fenêtres mortes."
+        }
+      ]
+    }
+  ],
+  "characters": []
+}

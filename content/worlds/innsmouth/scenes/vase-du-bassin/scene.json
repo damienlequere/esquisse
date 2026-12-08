@@ -1,0 +1,60 @@
+{
+  "brief": "Le bassin du port d'Innsmouth à marée basse, à l'aube brumeuse de juillet 1927, vu depuis un ponton de planches noircies à demi échoué : une étendue de vase grise et luisante creusée de rigoles argentées où s'étale la Manuxet, hérissée de pilotis rompus, de doris pourris enlisés et d'ancres rouillées, fermée au fond par la longue digue de granit couverte d'algues brunes. Aucune personne, aucun oiseau, aucun bateau à flot ; la lumière pâle du soleil bas vient de la droite, de l'est, à travers la brume.",
+  "title": "Le bassin à marée basse",
+  "intro": "Tu te tiens sur un ponton de planches noircies, à demi échoué dans la vase du port, et la marée basse a mis à nu le fond du bassin jusqu'au pied de la grande digue. Dans la brume de l'aube, rien ne bouge ; seule la Manuxet glisse en filets d'argent sur la boue, avec un bruit de succion qui ressemble à une respiration.",
+  "imageRatio": "16:9",
+  "opening": false,
+  "safe": {
+    "x0": 0.14,
+    "y0": 0.14,
+    "x1": 0.86,
+    "y1": 0.86
+  },
+  "style": "Matte painting numérique de cinéma, réaliste et très détaillé, à la manière des décors peints d'un film d'épouvante d'époque : perspective exacte, proportions justes, profondeur atmosphérique marquée par la brume marine qui avale les lointains. Les matières sont rendues avec soin et toujours rongées par le sel et l'abandon : planches grisées et fendues, bardeaux pourris, briques salpêtrées, granit couvert d'algues et de bernacles, fer rouillé coulant en traînées brunes, vitres crevées ou ternies de sel, cordages moisis, vase luisante. Palette froide et éteinte de gris perle, verts glauques, bleus ardoise et bruns de rouille, à peine réchauffée par un or pâle et maladif là où perce la lumière ; lumière diffuse et crédible, filtrée par le brouillard, avec un clair-obscur doux et des ombres humides. Atmosphère oppressante de déclin et de menace silencieuse : odeur de poisson presque visible, silence de ville morte, sentiment d'être observé. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+  "light": "Aube brumeuse : soleil pâle et très bas à l'est, hors champ à droite et légèrement en avant, voilé de brouillard ; lumière rasante gris perle teintée d'or pâle maladif venant de la droite, reflets argentés sur la vase et l'eau, ombres longues et humides s'allongeant vers la gauche, sans aucune source chaude ailleurs.",
+  "background": {
+    "prompt": "Décor seul, vu de face à hauteur d'homme, entièrement vide de toute personne, de tout animal, de tout oiseau et de tout bateau à flot : le bassin du port d'Innsmouth à marée basse, à l'aube brumeuse de juillet 1927, vu depuis un ponton de planches noircies à demi échoué, en regardant vers le nord-est. La moitié inférieure de l'image est le fond du bassin découvert par la marée : au tout premier plan, en bas, le bord du ponton flottant, quelques longues planches noircies, gorgées d'eau, fendues et luisantes, puis une vaste étendue plate de vase grise et luisante sur laquelle la Manuxet s'étale en une large nappe peu profonde d'eau bleu ardoise, au centre et sur une grande part du bas de l'image, creusée de rigoles argentées qui reflètent le ciel pâle ; ce premier plan reste plat, lisse et dégagé, libre de tout objet. En bas à gauche, assez loin du bord de l'image, le ponton de planches noircies est retenu par de grosses chaînes rouillées et des cordages moisis tendus vers le quai, et de lui part un escalier de bois raide aux marches verdies d'algues et luisantes d'humidité, bordé d'une rampe vermoulue, qui monte vers la gauche jusqu'au bord du quai de Water Street ; l'escalier est bien visible, dégagé, reconnaissable. À gauche et sur toute la largeur à mi-hauteur, au premier plan, la longue digue de granit : un haut mur massif de gros blocs de granit gris taillés, aux joints rongés par le sel, dont la face est couverte jusqu'à la ligne de marée haute d'un épais manteau d'algues brunes pendantes et de croûtes de bernacles et de moules, avec des anneaux d'amarrage de fer rouillé coulant en traînées brunes, des coulures vertes et des flaques au pied ; son sommet file en perspective depuis le bord gauche de l'image, haut et proche, en s'abaissant vers la droite jusqu'au fond. Au centre, à mi-hauteur, au pied de la digue, une rampe de granit en pente, gluante d'algues brunes et constellée de bernacles, aux dalles usées et disjointes, monte en diagonale depuis la vase jusqu'au sommet de la digue ; son départ dans la vase est bien visible, dégagé et reconnaissable. Au fond à droite, à l'extrémité de la digue, se dresse le moignon d'un vieux phare de pierre grise, tronqué et sans lanterne, couronné de pierres éboulées, silhouette pâle à demi noyée dans le brouillard. À droite, à mi-distance, au-delà du bout de la digue, le chenal du port, eau grise et immobile qui luit faiblement sous la lumière rasante, et derrière lui, au fond, l'Atlantique gris et plat qui se fond dans un épais banc de brume, sans aucun bateau. Le soleil est hors champ à droite : sa lumière pâle et dorée frappe la vase et l'eau de reflets argentés venant de la droite, et les ombres humides des pilotis et des blocs s'allongent vers la gauche. Détails secondaires, à mi-distance et sur les côtés, loin du premier plan : des pilotis rompus et noircis hérissant la vase, des carcasses de doris pourris enlisées jusqu'aux bancs, une vieille ancre rouillée à demi engloutie, des chaînes qui serpentent dans la boue, des casiers à homards éventrés, des touffes d'algues échouées, des coquillages brisés et des bulles qui crèvent à la surface de la vase. Ciel bas, laiteux, gris perle, blanchissant vers l'est à droite ; brume basse qui rampe sur la vase et avale les lointains ; aucune trace de vie, silence de ville morte."
+  },
+  "objects": [
+    {
+      "id": "quai-de-water-street",
+      "zone": {
+        "x0": 0,
+        "y0": 0.2,
+        "x1": 0.242,
+        "y1": 0.821
+      },
+      "paint": "l'escalier de bois raide aux marches verdies d'algues et luisantes, bordé d'une rampe vermoulue, qui monte du ponton flottant de planches noircies, retenu par des chaînes rouillées, jusqu'au bord du quai",
+      "detect": "the steep green-slimed wooden staircase with a rotting handrail on the left, rising from the black plank pontoon up toward the top of the stone quay wall",
+      "label": "L'escalier du quai",
+      "actions": [
+        {
+          "label": "Remonter",
+          "exit": "quai-de-water-street",
+          "text": "Les marches verdies d'algues luisent d'humidité et la rampe vermoulue cède un peu sous la main ; tout là-haut, au bord du quai, la brume efface la ville endormie. Le bois grince doucement, comme s'il retenait son souffle avec le reste du port."
+        }
+      ]
+    },
+    {
+      "id": "digue-du-phare",
+      "zone": {
+        "x0": 0.429,
+        "y0": 0.394,
+        "x1": 0.708,
+        "y1": 0.597
+      },
+      "paint": "une rampe de granit en pente, gluante d'algues brunes et constellée de bernacles, qui monte de la vase jusqu'au sommet de la digue",
+      "detect": "the sloping granite ramp in the center, rising diagonally from the mud up to the top of the seawall, covered in brown seaweed",
+      "label": "La rampe de granit",
+      "actions": [
+        {
+          "label": "Monter",
+          "exit": "digue-du-phare",
+          "text": "La rampe de granit monte en biais le long de la digue, ses dalles luisantes d'algues brunes et hérissées de bernacles. Tout là-haut, le sommet du môle se perd dans la brume pâle de l'aube, et l'on n'entend que le souffle lent de la vase."
+        }
+      ]
+    }
+  ],
+  "characters": [],
+  "back": "quai-de-water-street"
+}

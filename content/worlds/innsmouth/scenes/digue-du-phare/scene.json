@@ -1,0 +1,41 @@
+{
+  "brief": "La longue digue de granit d'Innsmouth à l'aube brumeuse de juillet 1927 : un chemin de gros blocs couverts d'algues brunes, de bernacles et de sel qui file tout droit vers le large, la mer grise et plate à gauche, le bassin de vase à droite, et à son extrémité le moignon d'un phare de pierre tronqué, sans lanterne. Personne, aucun bateau ; le soleil pâle et bas perce le brouillard droit devant, à l'est, et jette un sillage d'or terne sur l'eau.",
+  "title": "La digue du phare",
+  "intro": "Tu te tiens au sommet de la longue digue de granit, les pieds sur des blocs gluants de sel et d'algues, face au soleil pâle qui perce la brume au-dessus du large. Tout au bout, le moignon du vieux phare attend dans le silence, et la mer grise ne fait pas le moindre bruit.",
+  "imageRatio": "9:16",
+  "opening": false,
+  "safe": {
+    "x0": 0.09,
+    "y0": 0.14,
+    "x1": 0.91,
+    "y1": 0.86
+  },
+  "style": "Matte painting numérique de cinéma, réaliste et très détaillé, à la manière des décors peints d'un film d'épouvante d'époque : perspective exacte, proportions justes, profondeur atmosphérique marquée par la brume marine qui avale les lointains. Les matières sont rendues avec soin et toujours rongées par le sel et l'abandon : planches grisées et fendues, bardeaux pourris, briques salpêtrées, granit couvert d'algues et de bernacles, fer rouillé coulant en traînées brunes, vitres crevées ou ternies de sel, cordages moisis, vase luisante. Palette froide et éteinte de gris perle, verts glauques, bleus ardoise et bruns de rouille, à peine réchauffée par un or pâle et maladif là où perce la lumière ; lumière diffuse et crédible, filtrée par le brouillard, avec un clair-obscur doux et des ombres humides. Atmosphère oppressante de déclin et de menace silencieuse : odeur de poisson presque visible, silence de ville morte, sentiment d'être observé. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+  "light": "Aube brumeuse : soleil pâle et très bas à l'est, droit devant, juste à droite du phare, voilé de brouillard ; contre-jour gris perle teinté d'or pâle maladif, sillage d'or terne sur l'eau, silhouettes assombries et ombres longues et humides qui viennent vers le spectateur, sans aucune source chaude ailleurs.",
+  "background": {
+    "prompt": "Décor seul, vu de face à hauteur d'homme, entièrement vide de toute personne, de tout animal, de tout oiseau et de tout bateau : le sommet de la longue digue de granit d'Innsmouth à l'aube brumeuse de juillet 1927, en regardant droit vers l'est, vers le large. Au premier plan, au centre et sur toute la largeur du bas de l'image, le dessus plat de la digue : un large chemin de gros blocs de granit gris taillés, aux joints rongés par le sel, qui file tout droit en perspective vers le centre de l'image en se rétrécissant jusqu'au fond ; sa surface est grisée de sel, tachée de plaques d'algues brunes séchées, de croûtes de bernacles blanches et de petites flaques d'eau de mer qui reflètent le ciel pâle ; ce premier plan, qui occupe le tiers inférieur de l'image, reste plat, dégagé et libre de tout objet. Les bords de la digue sont des arêtes de blocs usés et disjoints, dont les flancs plongent vers l'eau, couverts d'un épais manteau d'algues brunes pendantes, de bernacles et de moules, avec çà et là un anneau d'amarrage de fer rouillé coulant en traînées brunes. À droite, en bas, nettement à l'intérieur de l'image et loin de son bord, une rampe de granit en pente, gluante d'algues brunes et constellée de bernacles, aux dalles usées et disjointes, part du bord droit du sommet de la digue et descend vers l'arrière et vers la droite jusqu'à la vase du bassin du port ; son départ en haut de la digue est bien visible, dégagé et reconnaissable. À gauche, à mi-distance, la mer au nord de la digue, grise, plate et immobile, d'un bleu ardoise terne ; à droite, à mi-distance, le chenal du port, eau grise et lisse qui luit faiblement sous la lumière rasante. Au fond, au centre, à mi-hauteur, au bout de la digue, se dresse le moignon d'un vieux phare de pierre grise, tronqué et sans lanterne, couronné de pierres éboulées, tour trapue sombre à contre-jour, à demi noyée dans le brouillard. Juste à droite du phare, au-dessus de l'horizon, le soleil pâle et bas perce la brume comme un disque blanc doré et voilé, et jette sur l'Atlantique gris et plat, au fond, un sillage d'or terne qui vient vers la digue. Au fond à droite, très loin sur l'horizon, le récif du Diable : une longue ligne basse de roches noires et déchiquetées qui affleure à peine au-dessus de la mer grise, frangée d'écume blanche, sinistre et isolée au milieu des eaux. Détails secondaires, sur les côtés et au loin, jamais au premier plan : des pilotis rompus et noircis émergeant de l'eau près des flancs de la digue, une vieille bitte d'amarrage de fer rongée par la rouille au bord droit du chemin, loin devant, un bout de chaîne rouillée pendant le long du flanc, des touffes de goémon accrochées aux joints, des blocs descellés et effondrés dans l'eau près du phare, des traînées de sel blanc sur la pierre. Ciel bas, laiteux, gris perle, blanchissant autour du soleil à l'est ; épais banc de brume qui monte du large, avale l'horizon et estompe le phare ; contre-jour doux, ombres humides des blocs et des arêtes qui s'allongent vers le spectateur ; aucune trace de vie, silence de ville morte."
+  },
+  "objects": [
+    {
+      "id": "vase-du-bassin",
+      "zone": {
+        "x0": 0.686,
+        "y0": 0.631,
+        "x1": 1,
+        "y1": 1
+      },
+      "paint": "la rampe de granit en pente, gluante d'algues brunes et constellée de bernacles, qui descend du bord de la digue jusqu'à la vase du bassin",
+      "detect": "the sloping granite ramp on the lower right, beyond the raised stone curb, covered in brown seaweed and barnacles, descending toward the water",
+      "label": "La rampe de granit",
+      "actions": [
+        {
+          "label": "Descendre",
+          "exit": "vase-du-bassin",
+          "text": "Sur ta droite, la rampe de granit plonge en pente douce, luisante d'algues brunes et hérissée de bernacles, vers la vase grise du bassin. En bas, l'eau immobile lèche la pierre sans un clapotis."
+        }
+      ]
+    }
+  ],
+  "characters": [],
+  "back": "vase-du-bassin"
+}

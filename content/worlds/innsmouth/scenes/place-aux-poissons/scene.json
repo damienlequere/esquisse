@@ -1,0 +1,41 @@
+{
+  "brief": "Une petite place pavée d'Innsmouth au pied de la ville, à l'aube brumeuse de juillet 1927 : pavés disjoints envahis d'herbes, étals de poissonniers effondrés, une pompe de fonte rouillée, et devant, des rues grises qui montent en pente douce entre des maisons géorgiennes aux toits en croupe effondrés et aux fenêtres condamnées, noyées de brouillard. Personne, aucun animal, aucune fumée aux cheminées des maisons ; le soleil bas, dans le dos, à l'est, allonge les ombres vers la ville.",
+  "title": "La place aux poissons",
+  "intro": "Tu débouches de la ruelle sur une petite place pavée, déserte et silencieuse, où flotte encore l'odeur aigre du poisson. Devant toi, la rue Federal monte vers la ville morte, entre des maisons aux fenêtres condamnées que la brume de l'aube avale peu à peu.",
+  "imageRatio": "16:9",
+  "opening": false,
+  "safe": {
+    "x0": 0.14,
+    "y0": 0.14,
+    "x1": 0.86,
+    "y1": 0.86
+  },
+  "style": "Matte painting numérique de cinéma, réaliste et très détaillé, à la manière des décors peints d'un film d'épouvante d'époque : perspective exacte, proportions justes, profondeur atmosphérique marquée par la brume marine qui avale les lointains. Les matières sont rendues avec soin et toujours rongées par le sel et l'abandon : planches grisées et fendues, bardeaux pourris, briques salpêtrées, granit couvert d'algues et de bernacles, fer rouillé coulant en traînées brunes, vitres crevées ou ternies de sel, cordages moisis, vase luisante. Palette froide et éteinte de gris perle, verts glauques, bleus ardoise et bruns de rouille, à peine réchauffée par un or pâle et maladif là où perce la lumière ; lumière diffuse et crédible, filtrée par le brouillard, avec un clair-obscur doux et des ombres humides. Atmosphère oppressante de déclin et de menace silencieuse : odeur de poisson presque visible, silence de ville morte, sentiment d'être observé. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+  "light": "Aube brumeuse : soleil pâle très bas à l'est, dans le dos du spectateur, voilé de brouillard ; lumière rasante gris perle teintée d'or pâle maladif qui éclaire les façades de face, ombres humides longues et étirées partant vers le fond et la ville, sans source chaude ailleurs.",
+  "background": {
+    "prompt": "Décor seul, vu de face à hauteur d'homme, entièrement vide de toute personne et de tout animal : une petite place pavée au pied de la ville d'Innsmouth, à l'aube brumeuse de juillet 1927, regardant vers l'ouest et la ville qui monte en pente douce. La moitié inférieure de l'image est occupée par la place, large, plate et dégagée : de vieux pavés de granit gris arrondis et disjoints, luisants d'humidité, soulevés par endroits, aux joints envahis d'herbes folles, de mousse et de chiendent, tachés de vase séchée, d'écailles de poisson ternies et de flaques sombres où se reflète le ciel pâle ; la surface reste libre de tout objet. Les ombres longues et humides, venues d'un soleil bas situé dans le dos du spectateur, s'étirent sur les pavés vers le fond. Au centre, la rue Federal, pavée elle aussi, part de la place et monte droit en pente douce vers l'ouest, s'amenuisant dans la brume, bordée de part et d'autre de deux rangées de maisons géorgiennes à mi-distance : à gauche du centre la rangée sud, à droite du centre la rangée nord, façades de bois gris délavé aux bardeaux pourris et de brique rongée de salpêtre, toits en croupe effondrés et crevés, cheminées de brique froides sans aucune fumée, fenêtres condamnées de planches clouées ou aux vitres crevées et ternies de sel, portes à fronton écaillé, impostes en éventail brisées, perrons de granit fendus, gouttières rouillées coulant en traînées brunes. Au fond, au centre, dans l'axe exact de la rue, au sommet de la pente sur New Church Green, la masse grise d'une église de bois noyée de brume, et au-dessus d'elle un haut clocher blanc de style géorgien, écaillé et légèrement penché, dont l'horloge a perdu ses aiguilles, qui domine les toits effondrés de la ville, flèche pâle se découpant dans le brouillard. À droite, à mi-distance, une grande maison de bois gris sur pilotis, longue et massive, aux planches fendues, au toit affaissé et aux fenêtres aveugles, et plus loin derrière, au fond à droite sur les hauteurs, les silhouettes estompées des demeures des grandes familles et les maisons de la rive nord. Au fond à droite, au-delà, une grande bâtisse de brique sombre aux fenêtres en arc, la raffinerie Marsh, au bord des chutes écumantes de la Manuxet, avec sa haute cheminée unique d'où monte un mince filet de fumée pâle dans la brume ; plus loin encore, la ligne basse et grise de la digue de granit couverte d'algues se perd dans le brouillard. Tout à droite, près du bord, le pignon d'un entrepôt de bois gris de Water Street, bardeaux pourris, poulie rouillée pendant sous le toit. Dans la moitié basse, à droite, assez loin du bord de l'image, s'ouvre l'entrée d'une ruelle étroite pavée de pierres luisantes et disjointes, envahie d'herbes, entre deux entrepôts de bois gris aux planches fendues et aux fenêtres condamnées, qui redescend vers le quai et file dans la brume, avec près d'elle un vieux réverbère de fonte tordu et sans verre ; l'entrée de la ruelle est bien visible, lisible et dégagée. À gauche, au-delà des pavés de la place, un terrain bas et vague de ruines arasées, de murets de pierre effondrés et d'herbes folles, entièrement avalé par un épais banc de brume blanchâtre qui efface l'horizon. Détails secondaires : filets déchirés et casiers à homards éventrés accrochés aux façades, volets pendant sur un gond, enseignes arrachées dont il ne reste que les potences rouillées, lichens et moisissure verte au pied des murs, traînées de sel sur la brique, ciel bas gris perle et laiteux, brume qui rampe dans la rue et noie les lointains, silence de ville morte, aucune trace de vie."
+  },
+  "objects": [
+    {
+      "id": "quai-de-water-street",
+      "zone": {
+        "x0": 0.851,
+        "y0": 0.52,
+        "x1": 0.941,
+        "y1": 0.64
+      },
+      "paint": "l'entrée de la ruelle étroite pavée de pierres luisantes et disjointes, envahie d'herbes, entre deux entrepôts de bois gris, qui ramène vers le quai dans la brume",
+      "detect": "the narrow cobbled lane on the right, between the long grey wooden warehouse and the weathered barn at the right edge, behind the iron street lamp",
+      "label": "La ruelle du quai",
+      "actions": [
+        {
+          "label": "Redescendre",
+          "exit": "quai-de-water-street",
+          "text": "Entre deux entrepôts de bois gris, la ruelle étroite s'enfonce dans la brume, ses pavés luisants et disjoints envahis d'herbes. Tout au bout, tu devines le quai, d'où remonte le clapotis sourd de l'eau et l'odeur du poisson."
+        }
+      ]
+    }
+  ],
+  "characters": [],
+  "back": "quai-de-water-street"
+}

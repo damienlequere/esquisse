@@ -1,0 +1,41 @@
+{
+  "brief": "L'intérieur d'un entrepôt de pêche abandonné d'Innsmouth à l'aube de juillet 1927 : une halle de bois gris aux poutres apparentes, le toit crevé laissant tomber des rais de lumière pâle et de brume, des tonneaux défoncés, des filets moisis, des casiers à homards éventrés, un plancher humide taché de goudron et d'écailles. Personne, aucun animal ; la lumière froide de l'aube entre par la grande porte ouverte sur le quai, à droite, et par les trous du toit.",
+  "title": "L'entrepôt éventré",
+  "intro": "Tu passes le seuil de la grande porte et l'odeur te prend à la gorge : saumure, goudron, poisson pourri. Dans la halle grise et silencieuse, la brume de l'aube tombe du toit crevé en rais pâles, et chaque craquement du bois semble venir de quelqu'un qui retient son souffle.",
+  "imageRatio": "9:16",
+  "opening": false,
+  "safe": {
+    "x0": 0.09,
+    "y0": 0.14,
+    "x1": 0.91,
+    "y1": 0.86
+  },
+  "style": "Matte painting numérique de cinéma, réaliste et très détaillé, à la manière des décors peints d'un film d'épouvante d'époque : perspective exacte, proportions justes, profondeur atmosphérique marquée par la brume marine qui avale les lointains. Les matières sont rendues avec soin et toujours rongées par le sel et l'abandon : planches grisées et fendues, bardeaux pourris, briques salpêtrées, granit couvert d'algues et de bernacles, fer rouillé coulant en traînées brunes, vitres crevées ou ternies de sel, cordages moisis, vase luisante. Palette froide et éteinte de gris perle, verts glauques, bleus ardoise et bruns de rouille, à peine réchauffée par un or pâle et maladif là où perce la lumière ; lumière diffuse et crédible, filtrée par le brouillard, avec un clair-obscur doux et des ombres humides. Atmosphère oppressante de déclin et de menace silencieuse : odeur de poisson presque visible, silence de ville morte, sentiment d'être observé. Aucun texte, lettre, chiffre, signature ni logo ; pas de style cartoon, bande dessinée, anime ni caricature, pas de contours encrés ni d'aplats ; pas de photographie ni de rendu 3D lisse ; pas de cadre ni de bordure.",
+  "light": "Aube brumeuse de juillet : soleil très bas à l'est, dans le dos du spectateur, qui filtre en minces rais d'or pâle et maladif entre les planches disjointes du mur derrière lui et éclaire la halle de face ; lumière froide gris perle entrant par la grande porte de chargement à droite et tombant des trous du toit en colonnes de brume ; ombres longues et humides qui s'étirent vers le fond de la halle, sans aucune source chaude intérieure.",
+  "background": {
+    "prompt": "Décor seul, vu de face à hauteur d'homme, entièrement vide de toute personne et de tout animal : l'intérieur d'un vieil entrepôt de pêche abandonné d'Innsmouth, à l'aube brumeuse de juillet 1927, regardant vers le fond de la halle. Une longue halle de bois gris délavé, profonde, aux murs de planches verticales fendues et grisées par le sel, aux poutres et aux fermes de charpente apparentes, noircies et vermoulues, d'où pendent des lambeaux de cordage moisi, des crochets rouillés et une vieille poulie de fer. Le toit est crevé en plusieurs endroits : des bardeaux pourris et des chevrons rompus pendent dans le vide, et par ces trous tombent des colonnes de lumière pâle et de brume qui flottent lentement dans l'air humide. Le tiers inférieur de l'image est occupé par le plancher, large et dégagé, libre de tout objet : de longues planches gondolées, humides et luisantes, certaines pourries ou affaissées, maculées de grandes taches noires de goudron, constellées d'écailles de poisson argentées, de flaques où se reflète la lumière grise et de traînées brunes de clous rouillés ; de minces rais d'or pâle, venus du dos du spectateur par les planches disjointes du mur est, traversent ce plancher et y projettent des ombres longues qui filent vers le fond. Sur la droite, à mi-hauteur et assez loin du bord de l'image, s'ouvre dans le mur de planches la grande porte de chargement béante : un vantail de bois gris arraché pend de travers sur un gond rouillé coulant en traînées brunes, sous une poutre de linteau fendue ; l'ouverture donne sur les longues planches grises et fendues du quai de Water Street, noyées d'une brume blanche et froide, où l'on devine une bitte d'amarrage de fer rouillé et, au-delà du bord du quai, la vase grise et luisante du port à marée basse qui se perd dans le brouillard ; le seuil est dégagé, bien visible, et la lumière grise du dehors entre par là en nappe diffuse sur le plancher. Le long des murs, loin au fond et sur les côtés, sans encombrer le sol au premier plan : des piles de tonneaux défoncés aux cercles de fer rouillés, des tas de filets moisis verdâtres affaissés contre les planches, des casiers à homards éventrés empilés de travers, des avirons brisés, des bouées de liège pourries, des caisses à poisson moisies. Au fond, le mur pignon de planches grises se perd dans la pénombre humide ; tout en haut, une petite fenêtre aux vitres crevées et ternies de sel laisse voir la brume du dehors et, très loin et très pâle sur les hauteurs de la ville, la silhouette d'un haut clocher blanc de style géorgien, écaillé et penché, à l'horloge sans aiguilles. Détails secondaires : une ancienne balance à poisson rouillée accrochée à une poutre, des traces de moisissure verte et de salpêtre au pied des murs, des algues séchées collées aux planches, des ciré noirs déchirés pendus à des clous, un établi effondré dans un coin d'ombre, des toiles d'araignée chargées de gouttelettes, de vieilles marques d'eau sur les murs témoignant des marées, un silence pesant de lieu déserté depuis longtemps."
+  },
+  "objects": [
+    {
+      "id": "quai-de-water-street",
+      "zone": {
+        "x0": 0.594,
+        "y0": 0.376,
+        "x1": 0.949,
+        "y1": 0.679
+      },
+      "paint": "la grande porte de chargement béante, un vantail arraché pendant de travers sur un gond rouillé, ouvrant sur les planches grises du quai noyées de brume",
+      "detect": "the wide open loading doorway on the right wall, with a broken wooden door leaf hanging askew, opening onto a foggy grey dock",
+      "label": "La grande porte de chargement",
+      "actions": [
+        {
+          "label": "Sortir",
+          "exit": "quai-de-water-street",
+          "text": "Le vantail arraché pend de travers sur son gond rouillé, et par la gueule béante de la porte, les planches grises du quai s'enfoncent dans la brume. Au-delà, un bollard solitaire émerge du blanc, et l'eau clapote quelque part, invisible."
+        }
+      ]
+    }
+  ],
+  "characters": [],
+  "back": "quai-de-water-street"
+}
