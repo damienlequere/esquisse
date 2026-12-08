@@ -197,9 +197,6 @@ export const GameWorkspace = ({ id }: { id: string }) => {
           </Button>
         </header>
         <div className={cx(PAGE, "flex items-center gap-2 px-6 pb-2")}>
-          <Button onClick={() => setDialog("scene")} disabled={running !== undefined}>
-            + New scene
-          </Button>
           <span className="flex-1" />
           <Button
             onClick={() => setDialog("check")}
@@ -258,6 +255,8 @@ export const GameWorkspace = ({ id }: { id: string }) => {
               reachable={new Set(nextScenes(studio).map((s) => s.id))}
               playing={playing}
               selected={selected}
+              onNew={() => setDialog("scene")}
+              busy={running !== undefined}
             />
           </section>
         </div>

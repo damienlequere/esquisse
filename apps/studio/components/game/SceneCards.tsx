@@ -7,7 +7,7 @@
 // one led by its select to a scene of the game or left closed, and the scenes
 // that lead to it, and, but on the start's, a flag to start the game there. A
 // click on a card's picture or title opens the scene's editor. The scene selected on the map has its card outlined in the primary color, its
-// size unchanged.
+// size unchanged. Last, a card to paint a new scene.
 
 import { type Game, sceneExits } from "@esquisse/engine";
 import Link from "next/link";
@@ -38,6 +38,8 @@ export const SceneCards = ({
   reachable,
   playing,
   selected,
+  onNew,
+  busy,
 }: {
   studio: StudioGame;
   game: Game;
@@ -52,6 +54,10 @@ export const SceneCards = ({
   playing?: string;
   // The scene selected on the map: its card outlined in the primary color.
   selected?: string;
+  // Opens the dialog of a new scene.
+  onNew(): void;
+  // A command runs on the game: no new scene.
+  busy: boolean;
 }) => {
   const painted = Object.keys(studio.scenes);
   const planned = (studio.game.generation?.scenes ?? []).filter((s) => !painted.includes(s.id));
@@ -74,9 +80,6 @@ export const SceneCards = ({
     if (Object.keys(links[scene] ?? {}).length === 0) delete links[scene];
     onChange({ ...game, links });
   };
-
-  if (painted.length === 0 && planned.length === 0)
-    return <p className="text-sm text-zinc-500">No scene yet: + New scene paints one.</p>;
 
   return (
     <div className="grid grid-flow-dense grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] items-start gap-4">
@@ -218,6 +221,18 @@ export const SceneCards = ({
           </div>
         </div>
       ))}
+      <button
+        type="button"
+        onClick={onNew}
+        disabled={busy}
+        title="Paint a new scene for this game"
+        className="group col-span-2 flex flex-col overflow-hidden rounded-lg border border-dashed border-zinc-700 text-zinc-400 transition-transform duration-200 ease-out enabled:hover:z-10 enabled:hover:scale-105 enabled:hover:border-zinc-500 enabled:hover:text-zinc-100 disabled:opacity-40 motion-reduce:transition-none"
+      >
+        <span className="flex aspect-video w-full items-center justify-center text-4xl font-light">
+          +
+        </span>
+        <span className="px-3 py-2 text-left text-sm font-medium">New scene</span>
+      </button>
     </div>
   );
 };
