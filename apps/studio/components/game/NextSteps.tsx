@@ -80,6 +80,7 @@ export const NextSteps = ({
   onPaint,
   paintingAll,
   onPaintAll,
+  onStopPainting,
 }: {
   studio: StudioGame;
   // A command runs on the game: nothing else starts.
@@ -91,6 +92,8 @@ export const NextSteps = ({
   // Every scene of the plan not painted yet is being painted, one after another.
   paintingAll: boolean;
   onPaintAll(): void;
+  // Ends the chain: the scene being painted is still finished.
+  onStopPainting(): void;
 }) => {
   const unlinked = unlinkedScenes(studio);
   const toPaint = unpainted(studio);
@@ -120,14 +123,16 @@ export const NextSteps = ({
               ? `Painting every scene of the plan, one after another: ${toPaint.length} left.`
               : `${toPaint.length} scene${toPaint.length > 1 ? "s" : ""} of the plan not painted yet: ${list(toPaint.map((s) => s.id))}.`
           }
-          action={paintingAll ? "Painting…" : "Paint all scenes"}
+          action={paintingAll ? "Stop" : "Paint all scenes"}
           title={
-            dirty
-              ? "Save first: each scene painted rewrites world.json"
-              : "Paints each scene of the plan not painted yet, one after another, those the player can reach first: each one asks to be validated"
+            paintingAll
+              ? "Paints no other scene after this one: the scene being painted is still finished, or cancelled from its console"
+              : dirty
+                ? "Save first: each scene painted rewrites world.json"
+                : "Paints each scene of the plan not painted yet, one after another, those the player can reach first: each one asks to be validated"
           }
-          disabled={busy || dirty || paintingAll}
-          onClick={onPaintAll}
+          disabled={!paintingAll && (busy || dirty)}
+          onClick={paintingAll ? onStopPainting : onPaintAll}
         />
       )}
       {nights.length > 0 && (

@@ -273,6 +273,10 @@ export const GameWorkspace = ({ id }: { id: string }) => {
               onPaint={paintPlanned}
               paintingAll={paintingAll}
               onPaintAll={paintAll}
+              onStopPainting={() => {
+                setPaintingAll(false);
+                setAwaiting(false);
+              }}
             />
           </section>
           <section className="flex flex-col gap-2">
