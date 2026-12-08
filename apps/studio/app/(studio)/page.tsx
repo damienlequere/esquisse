@@ -100,19 +100,22 @@ export default function Home() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[40rem] bg-gradient-to-b from-zinc-950/30 via-zinc-950/80 to-zinc-950"
       />
       <main className={cx(PAGE, "relative px-6 pt-16 pb-20 sm:px-8 sm:pt-20")}>
-        <header className="flex flex-wrap items-end justify-between gap-6">
+        <header className="flex flex-wrap items-start justify-between gap-6">
           <div className="max-w-xl">
-            <p className="text-xs font-medium tracking-[0.3em] text-zinc-400 uppercase">
-              {games ? `${games.length} ${games.length === 1 ? "world" : "worlds"}` : "Worlds"}
-            </p>
-            <h1 className="mt-3 font-serif text-5xl font-semibold tracking-tight text-white">
+            <h1 className="font-serif text-5xl font-semibold tracking-tight text-white">
               Esquisse Studio
             </h1>
-            <p className="mt-3 text-sm text-zinc-400">
-              content/worlds, edited in place. Commit as usual when you are done.
-            </p>
+            {games && (
+              <p className="mt-3 text-xs font-medium tracking-[0.3em] text-zinc-400 uppercase">
+                {games.length} {games.length === 1 ? "world" : "worlds"}
+              </p>
+            )}
           </div>
-          <Button variant="primary" onClick={() => setCreating(true)}>
+          <Button
+            variant="primary"
+            className="sm:px-3.5 sm:py-1.5 lg:px-4 lg:py-2 lg:text-base"
+            onClick={() => setCreating(true)}
+          >
             Generate a world
           </Button>
         </header>
