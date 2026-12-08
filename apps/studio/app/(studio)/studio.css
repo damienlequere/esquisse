@@ -4,6 +4,8 @@
    (an exit, a character, an error). */
 @theme {
   --font-sans: ui-sans-serif, system-ui, sans-serif;
+  /* The primary color: what is selected (outline-primary, bg-primary…). */
+  --color-primary: var(--color-sky-400);
 }
 
 html,

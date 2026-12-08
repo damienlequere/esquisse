@@ -224,7 +224,7 @@ export const WorldMap = ({
                   className={cx(
                     "block rounded-full shadow-[0_0_0_2px_rgba(0,0,0,0.6)]",
                     painted && "size-3.5 bg-white",
-                    painted && selected === s.id && "outline-2 outline-offset-2 outline-white",
+                    painted && selected === s.id && "outline-2 outline-offset-2 outline-primary",
                     isNext && "size-4 animate-pulse border-[3px] border-emerald-300 bg-black/30",
                     !painted && !isNext && "size-2.5 bg-zinc-400/60",
                   )}

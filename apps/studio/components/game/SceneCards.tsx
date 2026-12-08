@@ -6,7 +6,7 @@
 // them: see WorldMap). Each card has its picture, its title, its exits, each
 // one led by its select to a scene of the game or left closed, and the scenes
 // that lead to it. A click on a card's picture or title opens the scene's
-// editor. The scene selected on the map has its card outlined in white, its
+// editor. The scene selected on the map has its card outlined in the primary color, its
 // size unchanged.
 
 import { type Game, sceneExits } from "@esquisse/engine";
@@ -50,7 +50,7 @@ export const SceneCards = ({
   // painted: the others wait (see WorldMap).
   reachable: Set<string>;
   playing?: string;
-  // The scene selected on the map: its card outlined in white.
+  // The scene selected on the map: its card outlined in the primary color.
   selected?: string;
 }) => {
   const painted = Object.keys(studio.scenes);
@@ -89,11 +89,11 @@ export const SceneCards = ({
           <div
             key={id}
             className={cx(
-              // Two columns of the grid; selected, a white outline, the same size.
+              // Two columns of the grid; selected, outlined in the primary color, the same size.
               // Hovered, it grows a little, smoothly, above its neighbours.
               "relative col-span-2 overflow-hidden rounded-lg border bg-zinc-900 transition-transform duration-200 ease-out hover:z-10 hover:scale-105 motion-reduce:transition-none",
               playing === id ? "border-zinc-300" : "border-zinc-800",
-              on && "outline-[0.5rem] outline-offset-2 outline-white/75",
+              on && "outline-[0.5rem] outline-offset-2 outline-primary",
             )}
           >
             <Link
