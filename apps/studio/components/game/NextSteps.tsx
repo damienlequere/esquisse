@@ -92,7 +92,7 @@ export const NextSteps = ({
   // Every scene of the plan not painted yet is being painted, one after another.
   paintingAll: boolean;
   onPaintAll(): void;
-  // Ends the chain: the scene being painted is still finished.
+  // Ends the chain, and cancels the scene being painted.
   onStopPainting(): void;
 }) => {
   const unlinked = unlinkedScenes(studio);
@@ -126,7 +126,7 @@ export const NextSteps = ({
           action={paintingAll ? "Stop" : "Paint all scenes"}
           title={
             paintingAll
-              ? "Paints no other scene after this one: the scene being painted is still finished, or cancelled from its console"
+              ? "Cancels the scene being painted and paints no other"
               : dirty
                 ? "Save first: each scene painted rewrites world.json"
                 : "Paints each scene of the plan not painted yet, one after another, those the player can reach first: each one asks to be validated"

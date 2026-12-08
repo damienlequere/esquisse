@@ -8,7 +8,7 @@ import type { Game } from "@esquisse/engine";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { send } from "../../lib/client/api.ts";
+import { api, send } from "../../lib/client/api.ts";
 import { useGame } from "../../lib/client/useGame.ts";
 import type { StudioGame } from "../../lib/types.ts";
 import { useJobs } from "../jobs/Jobs.tsx";
@@ -276,6 +276,11 @@ export const GameWorkspace = ({ id }: { id: string }) => {
               onStopPainting={() => {
                 setPaintingAll(false);
                 setAwaiting(false);
+                // The scene being painted is cancelled too.
+                if (running?.command === "generate-scene")
+                  api(`/api/jobs/${running.id}`, { method: "DELETE" }).catch((e: Error) =>
+                    setSaveError(e.message),
+                  );
               }}
             />
           </section>
