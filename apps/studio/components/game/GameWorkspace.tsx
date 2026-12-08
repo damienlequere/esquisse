@@ -14,7 +14,7 @@ import type { StudioGame } from "../../lib/types.ts";
 import { useJobs } from "../jobs/Jobs.tsx";
 import { draftGame, usePlayWindow } from "../Preview.tsx";
 import { Button, cx, Dialog, Field, PAGE, TextArea } from "../ui.tsx";
-import { CheckReport, useCheck } from "./CheckReport.tsx";
+import { CheckReport, checkLabel, useCheck } from "./CheckReport.tsx";
 import { GameGeneration } from "./Generation.tsx";
 import { NextSteps, unpainted } from "./NextSteps.tsx";
 import { SceneCards } from "./SceneCards.tsx";
@@ -32,8 +32,8 @@ export const GameWorkspace = ({ id }: { id: string }) => {
   const [playing, setPlaying] = useState<string>();
   // The selected scene: its card grows, with a button to edit it.
   const [selected, setSelected] = useState<string>();
-  const [dialog, setDialog] = useState<"scene" | "remove">();
-  // The right panel's tab: what to do next and the check, or the game's prompts.
+  const [dialog, setDialog] = useState<"scene" | "remove" | "check">();
+  // The right panel's tab: what to do next, or the game's prompts.
   const [panel, setPanel] = useState<"next" | "prompts">("next");
   const jobs = useJobs();
   const running = jobs.running(id);
@@ -217,6 +217,19 @@ export const GameWorkspace = ({ id }: { id: string }) => {
           </Button>
           <span className="flex-1" />
           <Button
+            onClick={() => setDialog("check")}
+            title="The game checked as pnpm check-world checks it, on what is being edited"
+            className={cx(
+              report.errors.length > 0
+                ? "text-red-300"
+                : report.warnings.length > 0
+                  ? "text-zinc-300"
+                  : "text-emerald-400",
+            )}
+          >
+            Check {checkLabel(report)}
+          </Button>
+          <Button
             onClick={() =>
               player.playing && playing === undefined ? player.restart() : play(undefined)
             }
@@ -263,7 +276,7 @@ export const GameWorkspace = ({ id }: { id: string }) => {
             />
           </section>
         </div>
-        {/* On the right, kept in view below the bars, in two tabs: what to do next and the check, or the game's prompts. */}
+        {/* On the right, kept in view below the bars, in two tabs: what to do next, or the game's prompts. */}
         <aside className="flex shrink-0 flex-col gap-6 lg:sticky lg:top-[6.75rem] lg:max-h-[calc(100dvh-8.25rem)] lg:w-[26rem] lg:overflow-y-auto lg:border-l lg:border-zinc-800 lg:pl-6">
           <div role="tablist" className="flex gap-1">
             {PANELS.map(({ panel: p, label }) => (
@@ -280,33 +293,27 @@ export const GameWorkspace = ({ id }: { id: string }) => {
             ))}
           </div>
           {panel === "next" && (
-            <>
-              <section className="flex flex-col gap-2">
-                <Heading>Next steps</Heading>
-                <NextSteps
-                  studio={studio}
-                  busy={running !== undefined}
-                  dirty={dirty}
-                  onRun={(command) => start({ command, game: id })}
-                  onPaint={paintPlanned}
-                  paintingAll={paintingAll}
-                  onPaintAll={paintAll}
-                  onStopPainting={() => {
-                    setPaintingAll(false);
-                    setAwaiting(false);
-                    // The scene being painted is cancelled too.
-                    if (running?.command === "generate-scene")
-                      api(`/api/jobs/${running.id}`, { method: "DELETE" }).catch((e: Error) =>
-                        setSaveError(e.message),
-                      );
-                  }}
-                />
-              </section>
-              <section className="flex flex-col gap-2">
-                <Heading>Check{dirty ? " (unsaved)" : ""}</Heading>
-                <CheckReport report={report} />
-              </section>
-            </>
+            <section className="flex flex-col gap-2">
+              <Heading>Next steps</Heading>
+              <NextSteps
+                studio={studio}
+                busy={running !== undefined}
+                dirty={dirty}
+                onRun={(command) => start({ command, game: id })}
+                onPaint={paintPlanned}
+                paintingAll={paintingAll}
+                onPaintAll={paintAll}
+                onStopPainting={() => {
+                  setPaintingAll(false);
+                  setAwaiting(false);
+                  // The scene being painted is cancelled too.
+                  if (running?.command === "generate-scene")
+                    api(`/api/jobs/${running.id}`, { method: "DELETE" }).catch((e: Error) =>
+                      setSaveError(e.message),
+                    );
+                }}
+              />
+            </section>
           )}
           {panel === "prompts" && <GameGeneration game={studio.game} />}
         </aside>
@@ -319,6 +326,12 @@ export const GameWorkspace = ({ id }: { id: string }) => {
             start({ command: "generate-scene", game: id, scene, orientation, brief });
           }}
         />
+      </Dialog>
+      <Dialog open={dialog === "check"} onClose={() => setDialog(undefined)}>
+        <div className="flex flex-col gap-3">
+          <Heading>Check{dirty ? " (unsaved)" : ""}</Heading>
+          <CheckReport report={report} />
+        </div>
       </Dialog>
       <Dialog open={dialog === "remove"} onClose={() => setDialog(undefined)}>
         <p className="text-sm font-medium text-zinc-100">Are you sure?</p>
