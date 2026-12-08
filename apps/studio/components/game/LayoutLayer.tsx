@@ -37,8 +37,8 @@ const COLORS = {
   landmark: "#f4f1ea",
   outline: "#18181b",
   view: "#ffffff",
-  // What the pointer is on, as the scene editor's selection.
-  hot: "#38bdf8",
+  // What the pointer is on: highlighted in white.
+  hot: "#ffffff",
 };
 
 const sky = (name: string, body: SkyBody) =>
