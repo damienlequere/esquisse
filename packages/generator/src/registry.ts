@@ -1,7 +1,7 @@
 // Writes the lists of the games that Next and Metro need spelled out, one
 // import per file: content/worlds/index.ts, and content/worlds/images.ts, which
 // both apps share. A game is listed once its first scene is; a scene
-// once all its files are there; an item once its image is.
+// once all its files are there.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -26,11 +26,10 @@ const camel = (id: string) => id.replace(/-(.)/g, (_, c: string) => c.toUpperCas
 const pascal = (id: string) => camel(id).replace(/^./, (c) => c.toUpperCase());
 const key = (id: string) => (/^[a-z][a-zA-Z0-9]*$/.test(id) ? id : JSON.stringify(id));
 
-// The names of the imports: a game's, one of its scenes', one of its items';
-// the words between keep them apart whatever the ids.
+// The names of the imports: a game's, one of its scenes'; the words between
+// keep them apart whatever the ids.
 const gameName = (game: string) => `${camel(game)}Game`;
 const sceneName = (game: string, scene: string) => `${camel(game)}Scene${pascal(scene)}`;
-const itemName = (game: string, item: string) => `${camel(game)}Item${pascal(item)}`;
 
 // An effect's images, by its id (see effectFiles).
 type ListedScene = {
@@ -40,13 +39,10 @@ type ListedScene = {
   characters: string[];
   effects: { id: string; files: string[] }[];
 };
-// items: those with an image; catalog: whether items/index.ts lists them; map:
-// whether it has its map (carte.webp).
+// map: whether it has its map (carte.webp).
 type ListedGame = {
   id: string;
   scenes: ListedScene[];
-  items: string[];
-  catalog: boolean;
   map: boolean;
 };
 
@@ -95,18 +91,10 @@ export const listGames = (): ListedGame[] =>
     const game: Game = JSON.parse(readFileSync(file, "utf8"));
     const scenes = listScenes(id);
     if (!scenes.some((s) => s.id === game.start)) return [];
-    const items = join(gameDir(id), "items");
     return [
       {
         id,
         scenes,
-        items: existsSync(items)
-          ? readdirSync(items)
-              .filter((f) => f.endsWith(".webp"))
-              .map((f) => f.slice(0, -".webp".length))
-              .sort()
-          : [],
-        catalog: existsSync(join(items, "index.ts")),
         map: existsSync(join(gameDir(id), "carte.webp")),
       },
     ];
@@ -123,16 +111,8 @@ const content = (games: ListedGame[]) => `${HEADER}
 
 import type { GameData } from "@esquisse/engine";
 ${imports(
-  games.flatMap(({ id, scenes, catalog }) => [
+  games.flatMap(({ id, scenes }) => [
     [`./${id}/world.json`, `import ${gameName(id)} from "./${id}/world.json";`],
-    ...(catalog
-      ? ([
-          [
-            `./${id}/items/index.ts`,
-            `import { ITEMS as ${camel(id)}Items } from "./${id}/items/index.ts";`,
-          ],
-        ] as [string, string][])
-      : []),
     ...scenes.flatMap(({ id: s }) =>
       (
         [
@@ -148,17 +128,17 @@ ${imports(
   ]),
 )}
 
-// The games, by id: each one with all its scenes, by id, and its items.
+// The games, by id: each one with all its scenes, by id.
 export const games = {
 ${games
   .map(
-    ({ id, scenes, catalog }) =>
+    ({ id, scenes }) =>
       `  ${key(id)}: {\n    game: ${gameName(id)},\n    scenes: {\n${scenes
         .map(({ id: s }) => {
           const n = sceneName(id, s);
           return `      ${key(s)}: { scene: ${n}Scene, objects: ${n}Objects, aspects: ${n}Aspects },`;
         })
-        .join("\n")}\n    },\n    items: ${catalog ? `${camel(id)}Items` : "{}"},\n  },`,
+        .join("\n")}\n    },\n  },`,
   )
   .join("\n")}
 } satisfies Record<string, GameData>;
@@ -170,7 +150,6 @@ export const isGameId = (id: string): id is GameId => Object.hasOwn(games, id);
 
 const sceneAsset = (game: string, scene: string, file: string) =>
   `./${game}/scenes/${scene}/${file}.webp`;
-const itemAsset = (game: string, item: string) => `./${game}/items/${item}.webp`;
 const mapAsset = (game: string) => `./${game}/carte.webp`;
 
 const sceneFiles = ({ night, characters, effects }: ListedScene) => [
@@ -182,11 +161,7 @@ const sceneFiles = ({ night, characters, effects }: ListedScene) => [
 
 // A game's images, as an object literal, from how each one is written (its
 // import's name).
-const gameImages = (
-  { id, scenes, items, map }: ListedGame,
-  scene: (s: string, file: string) => string,
-  item: (i: string) => string,
-) =>
+const gameImages = ({ id, scenes, map }: ListedGame, scene: (s: string, file: string) => string) =>
   `  ${key(id)}: {\n${map ? `    map: ${camel(id)}Map,\n` : ""}    scenes: {\n${scenes
     .map(
       ({ id: s, night, characters, effects }) =>
@@ -196,8 +171,6 @@ const gameImages = (
           .map((e) => `          ${key(e.id)}: [${e.files.map((f) => scene(s, f)).join(", ")}],`)
           .join("\n")}\n        },\n      },`,
     )
-    .join("\n")}\n    },\n    items: {\n${items
-    .map((i) => `      ${key(i)}: ${item(i)},`)
     .join("\n")}\n    },\n  },`;
 
 const images = (games: ListedGame[]) => `${HEADER}
@@ -210,10 +183,6 @@ ${imports(
         return [path, `import ${sceneName(g.id, s.id)}${pascal(file)} from "${path}";`];
       }),
     ),
-    ...g.items.map((i): [string, string] => {
-      const path = itemAsset(g.id, i);
-      return [path, `import ${itemName(g.id, i)} from "${path}";`];
-    }),
     ...(g.map
       ? [[mapAsset(g.id), `import ${camel(g.id)}Map from "${mapAsset(g.id)}";`] as [string, string]]
       : []),
@@ -223,7 +192,7 @@ ${imports(
 // The games' images, for both apps: its map if it has one (carte.webp), opened
 // from the ring menu; each scene's background, its night if it
 // has one, its characters' layers, and the images of its background's
-// animations, by effect (see effectFiles); and the items', by id. Each app's bundler makes each import
+// animations, by effect (see effectFiles). Each app's bundler makes each import
 // what it shows: Next a StaticImageData, Metro an ImageSourcePropType. Each
 // app gives that type as Image, and its own declaration of *.webp checks it
 // (next/image-types/global, apps/mobile/webp.d.ts).
@@ -236,19 +205,10 @@ export type SceneImages<Image> = {
 export type GameImages<Image> = {
   map?: Image;
   scenes: Record<string, SceneImages<Image>>;
-  items: Record<string, Image>;
 };
 
 export const gameImages = {
-${games
-  .map((g) =>
-    gameImages(
-      g,
-      (s, file) => `${sceneName(g.id, s)}${pascal(file)}`,
-      (i) => itemName(g.id, i),
-    ),
-  )
-  .join("\n")}
+${games.map((g) => gameImages(g, (s, file) => `${sceneName(g.id, s)}${pascal(file)}`)).join("\n")}
 };
 `;
 

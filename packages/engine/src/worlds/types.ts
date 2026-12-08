@@ -1,4 +1,3 @@
-import type { Items } from "../scenes/items.ts";
 import type { SceneData } from "../scenes/types.ts";
 
 // A game, as written in content/worlds/<id>/world.json: its scenes, in its
@@ -188,5 +187,5 @@ export type GeneratedScene = {
   background?: string;
 };
 
-// A game, its scenes, by id, and what the player can carry in it.
-export type GameData = { game: Game; scenes: Record<string, SceneData>; items: Items };
+// A game, and its scenes, by id.
+export type GameData = { game: Game; scenes: Record<string, SceneData> };

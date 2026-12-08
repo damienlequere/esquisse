@@ -24,7 +24,6 @@ import type {
   CharacterAspects,
   Game,
   GeneratedScene,
-  Items,
   ObjectBoxes,
   PlannedExit,
   Scene,
@@ -244,14 +243,12 @@ const scenes = Object.fromEntries(
     .filter((s) => onDisk(s.id))
     .map((s) => [s.id, read<Scene>(join(sceneDir(game, s.id), "scene.json"))]),
 );
-const catalog = join(gameDir(game), "items/index.ts");
-const items: Items = existsSync(catalog) ? (await import(catalog)).ITEMS : {};
 const listed = new Set(
   listGames()
     .find((g) => g.id === game)
     ?.scenes.map((s) => s.id) ?? [],
 );
-const { errors, warnings } = checkGame(read(GAME), scenes, listed, items);
+const { errors, warnings } = checkGame(read(GAME), scenes, listed);
 console.log(`${errors.length > 0 ? "✗" : "✓"} ${game}`);
 for (const e of errors) console.log(`  ✗ ${e}`);
 for (const w of warnings) console.log(`  ⚠ ${w}`);

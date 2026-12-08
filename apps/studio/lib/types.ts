@@ -1,6 +1,6 @@
 // What the studio's server sends its pages: the games as they are on disk.
 
-import type { Game, GameData, Items, SceneData } from "@esquisse/engine";
+import type { Game, GameData, SceneData } from "@esquisse/engine";
 
 // A scene's images, by URL (see media in lib/server/content.ts), as
 // content/worlds/images.ts lists them for the apps.
@@ -23,9 +23,6 @@ export type StudioGame = {
   id: string;
   game: Game;
   scenes: Record<string, StudioScene>;
-  items: Items;
-  // Each item's image, by its id.
-  itemImages: Record<string, string>;
   // Its map (carte.webp), if it has one.
   map?: string;
 };
@@ -38,7 +35,6 @@ export type PreviewMessage = {
   id: string;
   game: GameData;
   images: Record<string, StudioImages>;
-  itemImages: Record<string, string>;
   scene?: string;
   restart: number;
 };

@@ -14,7 +14,6 @@ content/     The games (@esquisse/content)
   games/<game>/
     world.json      its title, its first scene, where each scene's exits lead
     scenes/<id>/   a scene: its JSON, its images, their originals in sources/
-    items/         its items (ITEMS) and their images, their originals in sources/
 ```
 
 The code never names a game nor a scene: the content is data that the apps
@@ -49,7 +48,7 @@ pnpm link-world <game>  # links a game made by pnpm generate-world, from its pla
 pnpm generate-night <game> [<scene>…]  # each scene's night, painted from its background (see A game's night)
 pnpm animate-scene <game> <id> "request" ["change"…] [--from <file>]  # a custom animation of a scene, written by Claude, printed (see Animating a scene)
 pnpm remove-scene <game> <id> # removes a scene, its texts, its images, its links and its place in the plan
-pnpm remove-world <game> # removes a game, all its scenes and its items
+pnpm remove-world <game> # removes a game and all its scenes
 pnpm show-scene <game> <id> # the scene's background with what is clickable outlined, in the image viewer
 pnpm check-world [<id>] # checks a game's links, exits and flags against its scenes (every game without an id)
 pnpm loc             # lines of code per app and package (source / tests)
@@ -120,8 +119,7 @@ saves a scene. Commit as usual once done (see Committing).
   feet (C), their height dragged, their layer uploaded (a PNG with its
   transparency: `<id>.webp`, its original in `sources/`, its proportions in
   `characters.json`); and in fields, each object's label, actions (`exit`,
-  `sets`, `requires`, `search`), what it holds from the game's items, each
-  character's dialogue, and the scene's title, intro, opening and back button.
+  `sets`, `requires`), each character's dialogue, and the scene's title, intro, opening and back button.
   Its **animations** too (see Animating a scene): + Animation lists them.
   ▶ Play scene, before Remove, plays it alone in its own window, the size of
   a phone, as it is edited, saved or not (↺ Play again once it plays). Remove
@@ -243,9 +241,7 @@ clickable scene, ported from protagonist's `prototypes/scene-cliquable`: the
 place's image fills the frame, each object is a clickable part of the image,
 which opens a menu of its actions next to where it was clicked, and is slightly
 overexposed while it is open (not when pointed at) (`actions` in `scene.json`; without them, its
-`label` and `text` are its only action; an action with `search` shows
-instead what the object holds, `contents`, up to nine items listed in its game's `ITEMS`
-(`content/worlds/<game>/items`), each of which goes to the inventory when pressed), and the characters, clickable too, open
+`label` and `text` are its only action), and the characters, clickable too, open
 a dialogue. An action's text goes to the text panel, which it does not open. On the web, the frame adapts to the screen (see The device frame); in the mobile app, the scene takes the whole screen. A scene opens
 on its title, in the middle, on black; its intro fades in under it, and once it
 has had time to be read (35 ms per character), an arrow to enter fades in, in
@@ -287,9 +283,8 @@ plays on a scene's first visit only. A scene with `"opening": false` in its
 | `content/worlds/<game>/scenes/<id>/objects.json`, `characters.json` | The objects' boxes, the layers' proportions |
 | `content/worlds/<game>/scenes/<id>/*.webp` | Converted images, for both apps |
 | `content/worlds/<game>/scenes/<id>/sources/` | Original images, never bundled |
-| `content/worlds/<game>/items/index.ts`, `items/<id>.webp` | The game's items (`ITEMS`): their names, their images |
 | `content/worlds/<game>/carte.webp`, `sources/carte.jpg` | The game's map, opened from the ring menu, and its original, never bundled (`sources/carte.svg` for a map drawn by hand) |
-| `content/worlds/index.ts` | The games, with their scenes and items, for both apps (generated) |
+| `content/worlds/index.ts` | The games, with their scenes, for both apps (generated) |
 | `content/worlds/images.ts` | The games' images, for both apps (generated): Next and Metro each need every import spelled out, and each makes it what it shows |
 | `apps/web/components/Scene.tsx`, `apps/mobile/src/components/Scene.tsx` | The scene, in each app |
 | `content/worlds/<game>/world.json` | A game: its first scene, and its scenes' links (written by `pnpm generate-world` and `pnpm link-world`, or by hand) |
@@ -321,16 +316,15 @@ bottom left corner of the frame, shown only where the game links it.
 
 An exit the game does not link, as every exit of a scene played alone at
 `/game/<game>/scene/<id>`, stays closed: the action does what it would without
-`exit` (its text, or a search). A game is played at `/game/<game>` on the web
+`exit` (its text). A game is played at `/game/<game>` on the web
 site, and from the home screen in both apps, which lists each game as a card,
 its first scene's background as its cover, with its title and the start of
 that scene's intro (its scenes are not listed there). It is listed once its
 first scene is.
 
 What the player keeps from scene to scene is the game's (`GameProgress` in
-`play.ts`): the inventory, the logbook (each scene's intro, on its first
-visit), the **flags**, and each visited scene as it was left (what its objects
-still hold). An action with `sets` raises a flag; one with `requires` is offered
+`play.ts`): the logbook (each scene's intro, on its first visit), the
+**flags**, and the scenes visited. An action with `sets` raises a flag; one with `requires` is offered
 only once it is raised, and an object left with no action is not clickable. A
 scene comes back without its opening.
 
@@ -358,7 +352,7 @@ without calling an API (`packages/generator/src/check-world.ts`). Errors, which
 make it fail (and stop a deploy): a `world.json` badly shaped, a scene it names
 that is not in its `scenes/` or not complete (so the apps do not list it), a
 link from an exit its scene does not have, a flag required that nothing in the
-game raises, an item an object holds that the game's items do not list.
+game raises.
 Warnings: an exit left closed, a scene no exit leads to from the first, a scene
 no link names (only played alone), a flag raised that nothing requires. Run it after writing a
 `world.json`, and after changing or removing a scene a game goes through.
@@ -852,8 +846,8 @@ closed: `pnpm check-world <game>` says where.
 pnpm remove-world <game>
 ```
 
-It deletes the game's folder (`content/worlds/<game>/`), with all its scenes and
-its items, after asking (`--yes` skips the question), then lists the remaining
+It deletes the game's folder (`content/worlds/<game>/`), with all its scenes,
+after asking (`--yes` skips the question), then lists the remaining
 games for both apps.
 
 ### Committing

@@ -23,7 +23,7 @@ export const useCheck = (
         .filter((s) => s.missing.length === 0)
         .map((s) => s.id),
     );
-    return checkGame(game, all, listed, studio.items);
+    return checkGame(game, all, listed);
   }, [studio, game, scenes]);
 
 export const CheckReport = ({ report }: { report: { errors: string[]; warnings: string[] } }) => {

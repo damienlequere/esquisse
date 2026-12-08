@@ -50,8 +50,6 @@ export const Game = ({
         state={state}
         dispatch={dispatch}
         onBack={onBack}
-        items={game.items}
-        itemImages={IMAGES[id]?.items ?? {}}
         map={IMAGES[id]?.map}
       />
     </SceneFrame>

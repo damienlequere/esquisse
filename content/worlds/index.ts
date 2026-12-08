@@ -1,16 +1,6 @@
 // Written by packages/generator/src/generate-scene.ts: do not edit by hand.
 
 import type { GameData } from "@esquisse/engine";
-import newWorld2SceneAtelierDesYeuxAspects from "./new-world2/scenes/atelier-des-yeux/characters.json";
-import newWorld2SceneAtelierDesYeuxObjects from "./new-world2/scenes/atelier-des-yeux/objects.json";
-import newWorld2SceneAtelierDesYeuxScene from "./new-world2/scenes/atelier-des-yeux/scene.json";
-import newWorld2SceneMarcheDesRuellesAspects from "./new-world2/scenes/marche-des-ruelles/characters.json";
-import newWorld2SceneMarcheDesRuellesObjects from "./new-world2/scenes/marche-des-ruelles/objects.json";
-import newWorld2SceneMarcheDesRuellesScene from "./new-world2/scenes/marche-des-ruelles/scene.json";
-import newWorld2SceneRuelleRougeAspects from "./new-world2/scenes/ruelle-rouge/characters.json";
-import newWorld2SceneRuelleRougeObjects from "./new-world2/scenes/ruelle-rouge/objects.json";
-import newWorld2SceneRuelleRougeScene from "./new-world2/scenes/ruelle-rouge/scene.json";
-import newWorld2Game from "./new-world2/world.json";
 import villageSceneCheminDeLaCreteAspects from "./village/scenes/chemin-de-la-crete/characters.json";
 import villageSceneCheminDeLaCreteObjects from "./village/scenes/chemin-de-la-crete/objects.json";
 import villageSceneCheminDeLaCreteScene from "./village/scenes/chemin-de-la-crete/scene.json";
@@ -28,29 +18,8 @@ import villageScenePlaceDuVillageObjects from "./village/scenes/place-du-village
 import villageScenePlaceDuVillageScene from "./village/scenes/place-du-village/scene.json";
 import villageGame from "./village/world.json";
 
-// The games, by id: each one with all its scenes, by id, and its items.
+// The games, by id: each one with all its scenes, by id.
 export const games = {
-  "new-world2": {
-    game: newWorld2Game,
-    scenes: {
-      "atelier-des-yeux": {
-        scene: newWorld2SceneAtelierDesYeuxScene,
-        objects: newWorld2SceneAtelierDesYeuxObjects,
-        aspects: newWorld2SceneAtelierDesYeuxAspects,
-      },
-      "marche-des-ruelles": {
-        scene: newWorld2SceneMarcheDesRuellesScene,
-        objects: newWorld2SceneMarcheDesRuellesObjects,
-        aspects: newWorld2SceneMarcheDesRuellesAspects,
-      },
-      "ruelle-rouge": {
-        scene: newWorld2SceneRuelleRougeScene,
-        objects: newWorld2SceneRuelleRougeObjects,
-        aspects: newWorld2SceneRuelleRougeAspects,
-      },
-    },
-    items: {},
-  },
   village: {
     game: villageGame,
     scenes: {
@@ -80,7 +49,6 @@ export const games = {
         aspects: villageScenePlaceDuVillageAspects,
       },
     },
-    items: {},
   },
 } satisfies Record<string, GameData>;
 

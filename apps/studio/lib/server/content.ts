@@ -19,7 +19,6 @@ import {
   type CharacterAspects,
   effectFiles,
   type Game,
-  type Items,
   type ObjectBoxes,
   type Scene,
 } from "@esquisse/engine";
@@ -82,22 +81,6 @@ const media = (path: string) =>
   existsSync(path)
     ? `/api/media/${path.slice(GAMES.length + 1)}?v=${Math.round(statSync(path).mtimeMs)}`
     : undefined;
-
-// The items a game lists, from its items/index.ts, without running it: each
-// entry's id, its name, and whether it is feminine. Only shown in the studio,
-// which does not write that file.
-const readItems = (game: string): Items => {
-  const file = join(gameDir(game), "items/index.ts");
-  if (!existsSync(file)) return {};
-  const items: Items = {};
-  const entry = /(?:^|[\s{,])(["']?)([a-z][a-z0-9-]*)\1\s*:\s*\{([^}]*)\}/g;
-  for (const [, , id, body] of readFileSync(file, "utf8").matchAll(entry)) {
-    const name = /name:\s*(["'])(.*?)\1/.exec(body ?? "")?.[2];
-    if (id === undefined || name === undefined) continue;
-    items[id] = { name, ...(/feminine:\s*true/.test(body ?? "") ? { feminine: true } : {}) };
-  }
-  return items;
-};
 
 const readScene = (game: string, id: string): StudioScene => {
   const dir = sceneDir(game, id);
@@ -172,17 +155,6 @@ export const readGame = (game: string): StudioGame => {
     id: game,
     game: readJson<Game>(file),
     scenes,
-    items: readItems(game),
-    itemImages: Object.fromEntries(
-      existsSync(join(gameDir(game), "items"))
-        ? readdirSync(join(gameDir(game), "items"))
-            .filter((f) => f.endsWith(".webp"))
-            .flatMap((f) => {
-              const url = media(join(gameDir(game), "items", f));
-              return url === undefined ? [] : [[f.slice(0, -".webp".length), url]];
-            })
-        : [],
-    ),
     map: media(join(gameDir(game), "carte.webp")),
   };
 };

@@ -8,4 +8,4 @@ export const TAGLINE = "Clickable illustrated scenes.";
 export * from "./scenes/index.ts";
 export * from "./worlds/index.ts";
 
-// The scenes, the items and the games themselves are in @esquisse/content.
+// The scenes and the games themselves are in @esquisse/content.

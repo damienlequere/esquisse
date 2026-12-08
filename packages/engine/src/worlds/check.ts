@@ -3,7 +3,6 @@
 // would break it is an error, what is only odd a warning. Plain data in, plain
 // data out: the scenes are read by whoever calls it.
 
-import type { Items } from "../scenes/items.ts";
 import type { Scene } from "../scenes/types.ts";
 import type { Game } from "./types.ts";
 
@@ -55,12 +54,11 @@ const flagsOf = (id: string, scene: Scene) => {
 };
 
 // The checks of one game, from its world.json as read, its scenes as they are on
-// disk (by id, those that exist), those the apps list, and its items.
+// disk (by id, those that exist), and those the apps list.
 export const checkGame = (
   raw: unknown,
   scenes: Record<string, Scene>,
   listed: Set<string>,
-  items: Items,
 ): Report => {
   const errors = shapeErrors(raw);
   const warnings: string[] = [];
@@ -80,13 +78,6 @@ export const checkGame = (
   }
   for (const id of Object.keys(scenes))
     if (!named.has(id)) warnings.push(`« ${id} » is in no link: it is only played alone`);
-
-  // What the objects hold is in the game's items.
-  for (const [id, scene] of Object.entries(scenes))
-    for (const object of scene.objects)
-      for (const item of object.contents ?? [])
-        if (!Object.hasOwn(items, item))
-          errors.push(`${id}: ${object.id} holds « ${item} », not in the game's items`);
 
   // Each link leaves from an exit its scene has.
   for (const [from, links] of Object.entries(game.links)) {

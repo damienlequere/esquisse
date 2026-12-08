@@ -251,8 +251,8 @@ export const GameWorkspace = ({ id }: { id: string }) => {
         <p className="text-sm font-medium text-zinc-100">Are you sure?</p>
         <p className="mt-2 text-sm text-zinc-400">
           <b className="text-zinc-200">{studio.game.title}</b> will be removed entirely: its
-          world.json, its items, and its {painted.length} scene(s) with their images and originals.
-          Only git can bring it back.
+          world.json and its {painted.length} scene(s) with their images and originals. Only git can
+          bring it back.
         </p>
         <div className="mt-4 flex justify-end gap-2">
           <Button autoFocus onClick={() => setDialog(undefined)}>

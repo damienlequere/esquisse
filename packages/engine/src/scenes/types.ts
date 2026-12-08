@@ -6,8 +6,7 @@ export type Box = { x0: number; y0: number; x1: number; y1: number };
 export type Topic = { ask: string; answer: string };
 
 // What can be done with an object, offered in its menu: the action's label, and
-// what the player then finds out; with search, it shows what the object holds
-// instead (see contents). With exit, it leaves the scene, for wherever the game
+// what the player then finds out. With exit, it leaves the scene, for wherever the game
 // links that exit (see Game); not linked, as when the scene is played alone, it
 // does what it would without it. With sets, it raises that flag; with
 // requires, it is offered only once that flag is raised. The flags are the
@@ -15,7 +14,6 @@ export type Topic = { ask: string; answer: string };
 export type ObjectAction = {
   label: string;
   text?: string;
-  search?: boolean;
   exit?: string;
   sets?: string;
   requires?: string;
@@ -32,9 +30,6 @@ export type SceneObject = {
   label: string;
   text?: string;
   actions?: ObjectAction[];
-  // What it holds, by item (see its game's items), up to CONTAINER_SLOTS: shown by an
-  // action with search, taken one by one into the inventory.
-  contents?: string[];
 };
 
 // A detail for realism, retouched into the background, never clickable.

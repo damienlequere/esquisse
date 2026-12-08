@@ -1,4 +1,4 @@
-// Removes a game entirely: its world.json, its items, and all its scenes with
+// Removes a game entirely: its world.json and all its scenes with
 // their texts, their images and their originals, then lists the remaining games
 // for both apps (see registry.ts).
 //

@@ -27,8 +27,8 @@ const sceneImages = (urls: StudioImages): SceneImages<StaticImageData> => ({
 
 // What the studio sends, played as the web site's Game plays it
 // (apps/web/components/Game.tsx), with its images by URL. The game it plays
-// changes as it is edited: the player stays where it is, with what it holds,
-// unless it is played again from the start (restart).
+// changes as it is edited: the player stays where it is, with what it has
+// found out, unless it is played again from the start (restart).
 export const Player = () => {
   const [message, setMessage] = useState<PreviewMessage>();
   useEffect(() => {
@@ -55,10 +55,6 @@ const Played = ({ game, message }: { game: GameData; message: PreviewMessage }) 
   const data = game.scenes[state.at];
   const urls = message.images[state.at];
   const images = useMemo(() => (urls ? sceneImages(urls) : undefined), [urls]);
-  const itemImages = useMemo(
-    () => Object.fromEntries(Object.entries(message.itemImages).map(([k, v]) => [k, image(v)])),
-    [message.itemImages],
-  );
   if (data === undefined || images === undefined)
     return <p className="p-6 text-sm text-stone-500">No scene « {state.at} » any more.</p>;
   const { back } = data.scene;
@@ -68,15 +64,7 @@ const Played = ({ game, message }: { game: GameData; message: PreviewMessage }) 
       : undefined;
   return (
     <SceneFrame key={state.at} images={images} landscape={isLandscape(data.scene)}>
-      <Scene
-        data={data}
-        images={images}
-        state={state}
-        dispatch={dispatch}
-        onBack={onBack}
-        items={game.items}
-        itemImages={itemImages}
-      />
+      <Scene data={data} images={images} state={state} dispatch={dispatch} onBack={onBack} />
     </SceneFrame>
   );
 };

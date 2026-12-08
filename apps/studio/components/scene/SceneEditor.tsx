@@ -743,7 +743,6 @@ export const SceneEditor = ({ gameId, sceneId }: { gameId: string; sceneId: stri
                   key={selectedObject.id}
                   doc={doc}
                   object={selectedObject}
-                  items={studio.items}
                   flags={flags}
                   links={studio.game.links[sceneId] ?? {}}
                   onChange={change}

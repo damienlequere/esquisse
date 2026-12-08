@@ -10,7 +10,7 @@
 // its scenes/ folder, or not complete, so the apps do not list it (see
 // registry.ts); a link from an exit its scene does not have (an object's
 // action's exit, or its back); a flag required in the game that nothing in it
-// raises; an item an object holds that the game's items do not list.
+// raises.
 // Warnings: an exit the game does not link (it stays closed: the action does
 // what it would without it, the back button is not shown); a scene no exit
 // leads to from the first; a scene of the game that no link names (it is only
@@ -18,7 +18,7 @@
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { checkGame, type Items, type Scene } from "@esquisse/engine";
+import { checkGame, type Scene } from "@esquisse/engine";
 import { GAMES, gameDir, ID, listGames, sceneDir } from "./registry.ts";
 
 // The checks themselves are in packages/engine (worlds/check.ts), shared with
@@ -58,10 +58,8 @@ if (isMain) {
         .filter((s) => existsSync(join(sceneDir(id, s), "scene.json")))
         .map((s) => [s, read(join(sceneDir(id, s), "scene.json")) as Scene]),
     );
-    const catalog = join(gameDir(id), "items/index.ts");
-    const items: Items = existsSync(catalog) ? (await import(catalog)).ITEMS : {};
     const raw = read(file);
-    const { errors, warnings } = checkGame(raw, scenes, listed.get(id) ?? new Set(), items);
+    const { errors, warnings } = checkGame(raw, scenes, listed.get(id) ?? new Set());
     if (!listed.has(id) && errors.length === 0)
       errors.push("The apps do not list it: its first scene is not complete");
     failed ||= errors.length > 0;

@@ -1,7 +1,7 @@
 "use client";
 
-// What is selected in a scene, in fields: an object (its name, its actions,
-// what it holds), a character (its place, its dialogue, its layer), an
+// What is selected in a scene, in fields: an object (its name, its actions),
+// a character (its place, its dialogue, its layer), an
 // animation (what it does, its zones), or the scene itself (its texts, its
 // back button, what it was generated from).
 
@@ -9,9 +9,7 @@ import {
   type Box,
   boxPoints,
   type Character,
-  CONTAINER_SLOTS,
   type Effect,
-  type Items,
   type ObjectAction,
   type ObjectBox,
   type SceneData,
@@ -124,7 +122,6 @@ const reframe = (box: ObjectBox, sides: Box): ObjectBox => {
 export const ObjectForm = ({
   doc,
   object,
-  items,
   flags,
   links,
   onChange,
@@ -132,7 +129,6 @@ export const ObjectForm = ({
 }: {
   doc: SceneData;
   object: SceneObject;
-  items: Items;
   // The game's flags, raised or required anywhere, to pick from.
   flags: string[];
   // Where the game links this scene's exits (world.json).
@@ -173,8 +169,6 @@ export const ObjectForm = ({
       `action:${i}:${field}`,
     );
   const box = objects[object.id];
-  const searchable = actions.some((a) => a.search) || (object.contents ?? []).length > 0;
-  const contents = object.contents ?? [];
   const exits = [...sceneExits(scene).keys()];
 
   return (
@@ -331,11 +325,7 @@ export const ObjectForm = ({
               </div>
               <TextArea
                 value={action.text ?? ""}
-                placeholder={
-                  action.search
-                    ? "Shown with what it holds (optional)"
-                    : "What the player finds out"
-                }
+                placeholder="What the player finds out"
                 onChange={(text) =>
                   setAction(i, text === "" ? omit(action, "text") : { ...action, text }, "text")
                 }
@@ -390,20 +380,6 @@ export const ObjectForm = ({
                   )}
                 </p>
               )}
-              <label className="flex items-center gap-2 text-xs text-zinc-400">
-                <input
-                  type="checkbox"
-                  checked={action.search === true}
-                  onChange={(e) =>
-                    setAction(
-                      i,
-                      e.target.checked ? { ...action, search: true } : omit(action, "search"),
-                      "search",
-                    )
-                  }
-                />
-                Search: shows what it holds
-              </label>
             </div>
           ))}
         </div>
@@ -418,56 +394,6 @@ export const ObjectForm = ({
           ))}
         </datalist>
       </Section>
-
-      {searchable && (
-        <Section title={`Holds (${contents.length}/${CONTAINER_SLOTS.length})`}>
-          <div className="flex flex-wrap gap-1.5">
-            {contents.map((item, i) => (
-              <span
-                key={i}
-                className="flex items-center gap-1 rounded-full border border-zinc-700 bg-zinc-800 py-0.5 pr-1 pl-2 text-xs"
-              >
-                <span className={items[item] ? "" : "text-red-300"}>
-                  {items[item]?.name ?? item}
-                </span>
-                <button
-                  type="button"
-                  className="rounded-full px-1 text-zinc-500 hover:text-white"
-                  onClick={() => {
-                    const next = contents.filter((_, j) => j !== i);
-                    update(
-                      next.length === 0 ? omit(object, "contents") : { ...object, contents: next },
-                      "contents",
-                    );
-                  }}
-                >
-                  ✕
-                </button>
-              </span>
-            ))}
-            {contents.length < CONTAINER_SLOTS.length && (
-              <select
-                value=""
-                onChange={(e) =>
-                  e.target.value &&
-                  update({ ...object, contents: [...contents, e.target.value] }, "contents")
-                }
-                className="py-0 text-xs"
-              >
-                <option value="">+ item</option>
-                {Object.entries(items).map(([id, item]) => (
-                  <option key={id} value={id}>
-                    {item.name}
-                  </option>
-                ))}
-              </select>
-            )}
-          </div>
-          {Object.keys(items).length === 0 && (
-            <p className="mt-1 text-xs text-zinc-500">The game lists no item (items/index.ts).</p>
-          )}
-        </Section>
-      )}
 
       <Section title="Box">
         {box ? (

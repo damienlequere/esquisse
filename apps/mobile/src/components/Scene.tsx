@@ -2,20 +2,13 @@ import type { SceneImages } from "@esquisse/content/worlds/images.ts";
 import {
   BACK_ARROW,
   type Box,
-  CONTAINER_COLUMNS,
-  CONTAINER_SLOTS,
   ENTER_ARROW,
   type GameAction,
   type GameState,
-  heldBy,
   INTRO,
   INTRO_HOLD,
-  INVENTORY_COLUMNS,
-  INVENTORY_SLOTS,
-  type Items,
   inObjectBox,
   isNight,
-  itemName,
   NIGHT_FADE,
   nightEffects,
   type ObjectAction,
@@ -71,12 +64,6 @@ import { Toast } from "./Toast.tsx";
 // In landscape, a conversation is a panel on the right, 256 wide but never more
 // than 30% of the screen (the web's Scene.module.css has the same).
 
-// A slot of a window (see SlotsWindow), and the room between two (the web's
-// Scene.module.css has the same).
-const SLOT = 72;
-const SLOT_GAP = 8;
-const SLOT_LOOK = "rounded-[10px] border border-stone-100/15 bg-black/25";
-
 // The look of every box over the scene (the tip, the windows, the dialogue, an
 // object's menu), as the ring menu's: a thin pale stroke on a dark, slightly
 // translucent ground (the web's Scene.module.css has the same).
@@ -89,15 +76,6 @@ const BOX_STYLE = {
   borderColor: "rgba(245,245,244,0.3)",
   backgroundColor: "rgba(12,10,9,0.85)",
 };
-
-// An item in a slot, the whole slot (the web's Scene.module.css has the same).
-const ItemImage = ({ source }: { source: ImageSourcePropType | undefined }) => (
-  <Image
-    source={source}
-    resizeMode="contain"
-    style={{ width: "76%", height: "76%", margin: "12%" }}
-  />
-);
 
 const panelWidth = (screenWidth: number) => Math.min(256, screenWidth * 0.3);
 
@@ -137,15 +115,10 @@ export const Scene = ({
   state,
   dispatch,
   onBack,
-  items,
-  itemImages,
   map,
 }: {
   data: SceneData;
   images: SceneImages<ImageSourcePropType>;
-  // The game's items, and their images, by id.
-  items: Items;
-  itemImages: Record<string, ImageSourcePropType>;
   // The game's map, where it has one (carte.webp), opened by the ring menu.
   map?: ImageSourcePropType;
   state: GameState;
@@ -165,7 +138,7 @@ export const Scene = ({
     height: Math.max(screen.height, screen.width / layout.ratio),
   };
 
-  const { conversation, inventory, flags, searching, toast, logbook } = state;
+  const { conversation, flags, toast, logbook } = state;
   // Whether it shows its night (see isNight).
   const night = isNight(data, state);
   const nightShown = night && images.night !== undefined;
@@ -207,16 +180,13 @@ export const Scene = ({
     return () => sub.remove();
   }, [inConversation, dispatch]);
 
-  // The inventory's window, opened by the ring menu's pouch, the logbook's,
-  // opened by its book, the map's, opened by its map, the general menu's, opened by its cogwheel, and the
-  // one of what an object searched holds: under them, the scene is hidden
-  // from screen readers.
-  const [inventoryOpen, setInventoryOpen] = useState(false);
+  // The logbook's window, opened by the ring menu's book, the map's, opened by
+  // its map, and the general menu's, opened by its cogwheel: under them, the
+  // scene is hidden from screen readers.
   const [logbookOpen, setLogbookOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
-  const inWindow =
-    inventoryOpen || logbookOpen || mapOpen || gameMenuOpen || searching !== undefined;
+  const inWindow = logbookOpen || mapOpen || gameMenuOpen;
 
   const panel = screen ? panelWidth(screen.width) : 0;
 
@@ -352,14 +322,12 @@ export const Scene = ({
         />
       )}
 
-      {/* The ring menu, in the bottom right corner: its pouch opens the
-          inventory, its book the logbook, where the game has a map its map the
-          map, where the scene has its night its moon lets night fall and its sun the day break, its cogwheel the
+      {/* The ring menu, in the bottom right corner: its book opens the
+          logbook, where the game has a map its map the map, where the scene has its night its moon lets night fall and its sun the day break, its cogwheel the
           general menu (the web's has the same). */}
       <RingMenu
         frame={screen}
         items={[
-          { id: "inventory", label: sceneText.inventory, icon: RING_ICONS.inventory },
           { id: "logbook", label: sceneText.logbook, icon: RING_ICONS.logbook },
           ...(map ? [{ id: "map" as const, label: sceneText.map, icon: RING_ICONS.map }] : []),
           ...(images.night && scene.night
@@ -374,7 +342,6 @@ export const Scene = ({
           { id: "gameMenu", label: sceneText.gameMenu, icon: RING_ICONS.gameMenu },
         ]}
         onChoose={(item) => {
-          if (item === "inventory") setInventoryOpen(true);
           if (item === "wait") dispatch({ type: "wait" });
           if (item === "logbook") setLogbookOpen(true);
           if (item === "map") setMapOpen(true);
@@ -391,37 +358,10 @@ export const Scene = ({
           screen={screen}
           onClose={() => setMenu(undefined)}
           onAction={(action) => {
-            dispatch({ type: "use", object: menu.object, action });
+            dispatch({ type: "use", action });
             setMenu(undefined);
           }}
         />
-      )}
-
-      {/* The inventory, opened by the ring menu's pouch: the items carried. */}
-      {inventoryOpen && (
-        <SlotsWindow
-          label={sceneText.inventory}
-          titled
-          columns={INVENTORY_COLUMNS}
-          onClose={() => setInventoryOpen(false)}
-        >
-          {INVENTORY_SLOTS.map((slot, i) => {
-            const item = inventory[i];
-            return (
-              <View
-                key={slot}
-                accessible
-                accessibilityLabel={
-                  item === undefined ? sceneText.emptySlot : itemName(items, item)
-                }
-                className={SLOT_LOOK}
-                style={{ width: SLOT, height: SLOT }}
-              >
-                {item !== undefined && <ItemImage source={itemImages[item]} />}
-              </View>
-            );
-          })}
-        </SlotsWindow>
       )}
 
       {/* The logbook, opened by the ring menu's book: its entries, oldest
@@ -463,40 +403,6 @@ export const Scene = ({
             <Choice label={sceneText.quit} onPress={quit} />
           </View>
         </Window>
-      )}
-
-      {/* What the object searched holds: a press on an item puts it in the
-          inventory. */}
-      {searching && (
-        <SlotsWindow
-          label={searching.label}
-          columns={CONTAINER_COLUMNS}
-          onClose={() => dispatch({ type: "stopSearching" })}
-        >
-          {CONTAINER_SLOTS.map((slot, i) => {
-            const item = heldBy(state, searching)[i];
-            return item === undefined ? (
-              <View
-                key={slot}
-                accessible
-                accessibilityLabel={sceneText.emptySlot}
-                className={SLOT_LOOK}
-                style={{ width: SLOT, height: SLOT }}
-              />
-            ) : (
-              <Pressable
-                key={slot}
-                accessibilityRole="button"
-                accessibilityLabel={sceneText.take(itemName(items, item))}
-                onPress={() => dispatch({ type: "take", item })}
-                className={`${SLOT_LOOK} active:border-white/80`}
-                style={{ width: SLOT, height: SLOT }}
-              >
-                <ItemImage source={itemImages[item]} />
-              </Pressable>
-            );
-          })}
-        </SlotsWindow>
       )}
 
       {/* Dialogue: an open conversation takes the scene, the background waits. */}
@@ -556,7 +462,7 @@ export const Scene = ({
         </Animated.View>
       )}
 
-      {/* What was just done, as taking an item: over the rest. */}
+      {/* What was just done: over the rest. */}
       <Toast message={toast} />
 
       {state.intro && (
@@ -797,29 +703,6 @@ const MapImage = ({ source, screen }: { source: ImageSourcePropType; screen: Lay
     />
   );
 };
-
-// A window of slots, `columns` to a row: the inventory, or what an object
-// searched holds (`children`) (the web's SlotsWindow has the same).
-const SlotsWindow = ({
-  columns,
-  children,
-  ...window
-}: {
-  label: string;
-  titled?: boolean;
-  columns: number;
-  onClose(): void;
-  children: ReactNode;
-}) => (
-  <Window {...window}>
-    <View
-      className="flex-row flex-wrap"
-      style={{ gap: SLOT_GAP, width: columns * SLOT + (columns - 1) * SLOT_GAP }}
-    >
-      {children}
-    </View>
-  </Window>
-);
 
 // An object's actions, in a menu to the right of where it was pressed, or to
 // its left (see objectMenuPlace; the web's ObjectMenu has the same). A touch out of it closes it.

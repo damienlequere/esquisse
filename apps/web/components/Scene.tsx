@@ -4,20 +4,13 @@ import type { SceneImages } from "@esquisse/content/worlds/images.ts";
 import {
   BACK_ARROW,
   type Character,
-  CONTAINER_COLUMNS,
-  CONTAINER_SLOTS,
   clipPathStyle,
   ENTER_ARROW,
   type GameAction,
   type GameState,
-  heldBy,
   INTRO,
   INTRO_HOLD,
-  INVENTORY_COLUMNS,
-  INVENTORY_SLOTS,
-  type Items,
   isNight,
-  itemName,
   NIGHT_FADE,
   nightEffects,
   type ObjectAction,
@@ -86,8 +79,6 @@ export const Scene = ({
   state,
   dispatch,
   onBack,
-  items,
-  itemImages,
   map,
 }: {
   // On another site: its icon instead of the ring menu, and it never asks to turn
@@ -95,9 +86,6 @@ export const Scene = ({
   capsule?: CapsuleView;
   data: SceneData;
   images: SceneImages<StaticImageData>;
-  // The game's items, and their images, by id.
-  items: Items;
-  itemImages: Record<string, StaticImageData>;
   // The game's map, where it has one (carte.webp), opened by the ring menu.
   map?: StaticImageData;
   state: GameState;
@@ -114,14 +102,11 @@ export const Scene = ({
     () => (nightShown ? nightEffects(scene.effects ?? []) : (scene.effects ?? [])),
     [nightShown, scene.effects],
   );
-  const { conversation, inventory, flags, searching, toast, logbook } = state;
+  const { conversation, flags, toast, logbook } = state;
   const router = useRouter();
 
   // The general menu's window, opened by the ring menu's cogwheel.
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
-
-  // The inventory's window, opened by the ring menu's pouch.
-  const [inventoryOpen, setInventoryOpen] = useState(false);
 
   // The logbook's window, opened by the ring menu's book.
   const [logbookOpen, setLogbookOpen] = useState(false);
@@ -287,8 +272,7 @@ export const Scene = ({
           way back. */}
       {onBack && <BackButton onPress={onBack} />}
 
-      {/* The ring menu, in the bottom right corner: its pouch opens the
-          inventory, its book the logbook, where the game has a map its map
+      {/* The ring menu, in the bottom right corner: its book opens the logbook, where the game has a map its map
           the map, where the scene has its night its
           moon lets night fall and its sun the day break, its cogwheel the
           general menu. */}
@@ -297,7 +281,6 @@ export const Scene = ({
       {!capsule && (
         <RingMenu
           items={[
-            { id: "inventory", label: sceneText.inventory, icon: RING_ICONS.inventory },
             { id: "logbook", label: sceneText.logbook, icon: RING_ICONS.logbook },
             ...(map ? [{ id: "map" as const, label: sceneText.map, icon: RING_ICONS.map }] : []),
             ...(images.night && scene.night
@@ -312,7 +295,6 @@ export const Scene = ({
             { id: "gameMenu", label: sceneText.gameMenu, icon: RING_ICONS.gameMenu },
           ]}
           onChoose={(item) => {
-            if (item === "inventory") setInventoryOpen(true);
             if (item === "wait") dispatch({ type: "wait" });
             if (item === "logbook") setLogbookOpen(true);
             if (item === "map") setMapOpen(true);
@@ -329,7 +311,7 @@ export const Scene = ({
           y={menu.y}
           onClose={closeMenu}
           onAction={(action) => {
-            dispatch({ type: "use", object: menu.object, action });
+            dispatch({ type: "use", action });
             closeMenu();
           }}
         />
@@ -347,27 +329,6 @@ export const Scene = ({
           </span>
           <p>{layout.landscape ? sceneText.turnLandscape : sceneText.turnPortrait}</p>
         </div>
-      )}
-
-      {/* The inventory, opened by the ring menu's pouch: the items carried. */}
-      {inventoryOpen && (
-        <SlotsWindow
-          label={sceneText.inventory}
-          titled
-          columns={INVENTORY_COLUMNS}
-          onClose={() => setInventoryOpen(false)}
-        >
-          {INVENTORY_SLOTS.map((slot, i) => {
-            const item = inventory[i];
-            return item === undefined ? (
-              <li key={slot} aria-label={sceneText.emptySlot} />
-            ) : (
-              <li key={slot} aria-label={itemName(items, item)}>
-                <img src={itemImages[item]?.src} alt="" draggable={false} />
-              </li>
-            );
-          })}
-        </SlotsWindow>
       )}
 
       {/* The logbook, opened by the ring menu's book: its entries, oldest
@@ -415,34 +376,6 @@ export const Scene = ({
         </Window>
       )}
 
-      {/* What the object searched holds: a press on an item puts it in the
-          inventory. */}
-      {searching && (
-        <SlotsWindow
-          label={searching.label}
-          columns={CONTAINER_COLUMNS}
-          onClose={() => dispatch({ type: "stopSearching" })}
-        >
-          {CONTAINER_SLOTS.map((slot, i) => {
-            const item = heldBy(state, searching)[i];
-            return item === undefined ? (
-              <li key={slot} aria-label={sceneText.emptySlot} />
-            ) : (
-              <li key={slot}>
-                <button
-                  type="button"
-                  className={styles.take}
-                  aria-label={sceneText.take(itemName(items, item))}
-                  onClick={() => dispatch({ type: "take", item })}
-                >
-                  <img src={itemImages[item]?.src} alt="" draggable={false} />
-                </button>
-              </li>
-            );
-          })}
-        </SlotsWindow>
-      )}
-
       {conversation && (
         // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: Escape closes it too
         <div
@@ -483,7 +416,7 @@ export const Scene = ({
         </div>
       )}
 
-      {/* What was just done, as taking an item: over the rest. */}
+      {/* What was just done: over the rest. */}
       <Toast message={toast} />
     </div>
   );
@@ -544,26 +477,6 @@ const Window = ({
     </div>
   );
 };
-
-// A window of slots, rounded squares, `columns` to a row: the inventory, or what
-// an object searched holds (`children`, its <li>).
-const SlotsWindow = ({
-  columns,
-  children,
-  ...window
-}: {
-  label: string;
-  titled?: boolean;
-  columns: number;
-  onClose(): void;
-  children: ReactNode;
-}) => (
-  <Window {...window}>
-    <ul className={styles.slots} style={{ "--columns": columns } as CSSProperties}>
-      {children}
-    </ul>
-  </Window>
-);
 
 // A capsule's icon: four corners spreading out to expand it, or closing in to
 // reduce it, in the bottom right corner, where the ring menu is.

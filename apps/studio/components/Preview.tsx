@@ -27,7 +27,6 @@ const resize = (w: Window, width: number, height: number) =>
 export const draftGame = (studio: StudioGame, overrides?: Partial<GameData>): GameData => ({
   game: studio.game,
   scenes: Object.fromEntries(Object.entries(studio.scenes).map(([id, s]) => [id, s.data])),
-  items: studio.items,
   ...overrides,
 });
 
@@ -56,7 +55,6 @@ const useSend = (
         id: studio.id,
         game,
         images: Object.fromEntries(Object.entries(studio.scenes).map(([id, s]) => [id, s.images])),
-        itemImages: studio.itemImages,
         ...(scene !== undefined ? { scene } : {}),
         restart,
       };
