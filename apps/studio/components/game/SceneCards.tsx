@@ -5,8 +5,9 @@
 // painted yet, to paint (on a game with its map, once the player can reach
 // them: see WorldMap). Each card has its picture, its title, its exits, each
 // one led by its select to a scene of the game or left closed, and the scenes
-// that lead to it. A click on a card's picture selects it: it grows by half,
-// outlined, with a button to edit it.
+// that lead to it. A click on a card's picture or title opens the scene's
+// editor. The scene selected on the map has its card grown by half, outlined,
+// with a button to edit it.
 
 import { type Game, sceneExits } from "@esquisse/engine";
 import Link from "next/link";
@@ -37,7 +38,6 @@ export const SceneCards = ({
   reachable,
   playing,
   selected,
-  onSelect,
 }: {
   studio: StudioGame;
   game: Game;
@@ -50,9 +50,8 @@ export const SceneCards = ({
   // painted: the others wait (see WorldMap).
   reachable: Set<string>;
   playing?: string;
-  // The scene whose card is larger, with its Edit button.
+  // The scene selected on the map: its card is larger, with its Edit button.
   selected?: string;
-  onSelect(scene: string | undefined): void;
 }) => {
   const painted = Object.keys(studio.scenes);
   const planned = (studio.game.generation?.scenes ?? []).filter((s) => !painted.includes(s.id));
@@ -91,15 +90,15 @@ export const SceneCards = ({
             key={id}
             className={cx(
               // Two columns of the grid, three selected: half as large again.
-              "overflow-hidden rounded-lg border bg-zinc-900",
+              // Hovered, it grows a little, smoothly, above its neighbours.
+              "relative overflow-hidden rounded-lg border bg-zinc-900 transition-transform duration-200 ease-out hover:z-10 hover:scale-105 motion-reduce:transition-none",
               on ? "col-span-3 border-zinc-800 outline-[0.25rem] outline-zinc-100" : "col-span-2",
               !on && (playing === id ? "border-zinc-300" : "border-zinc-800"),
             )}
           >
-            <button
-              type="button"
-              onClick={() => onSelect(on ? undefined : id)}
-              title={on ? "Click to let it go" : "Click to select it"}
+            <Link
+              href={`/worlds/${studio.id}/scenes/${id}`}
+              title="Edit the scene"
               className="relative block aspect-video w-full bg-zinc-800"
             >
               {s.images.background && (
@@ -123,14 +122,15 @@ export const SceneCards = ({
                   not listed
                 </span>
               )}
-            </button>
+            </Link>
             <div className="flex items-center gap-1 px-3 pt-2">
-              <p
-                className="min-w-0 flex-1 truncate text-sm font-medium text-zinc-100"
-                title={s.data.scene.title}
+              <Link
+                href={`/worlds/${studio.id}/scenes/${id}`}
+                className="min-w-0 flex-1 truncate text-sm font-medium text-zinc-100 hover:underline"
+                title={`Edit ${s.data.scene.title}`}
               >
                 {s.data.scene.title}
-              </p>
+              </Link>
               <button
                 type="button"
                 title="Play this scene alone"

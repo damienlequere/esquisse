@@ -212,7 +212,6 @@ export const GameWorkspace = ({ id }: { id: string }) => {
               reachable={new Set(nextScenes(studio).map((s) => s.id))}
               playing={playing}
               selected={selected}
-              onSelect={setSelected}
             />
           </section>
         </div>
