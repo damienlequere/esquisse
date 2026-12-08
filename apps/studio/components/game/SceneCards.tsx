@@ -191,7 +191,7 @@ export const SceneCards = ({
       {planned.map((plan) => (
         <div
           key={plan.id}
-          className="col-span-2 overflow-hidden rounded-lg border border-dashed border-zinc-700 bg-zinc-900/60"
+          className="relative col-span-2 overflow-hidden rounded-lg border border-dashed border-zinc-700 bg-zinc-900/60 transition-transform duration-200 ease-out hover:z-10 hover:scale-105 motion-reduce:transition-none"
         >
           <div
             className="aspect-video overflow-hidden p-3 text-xs text-zinc-500"
