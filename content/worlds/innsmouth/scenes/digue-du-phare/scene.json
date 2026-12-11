@@ -37,5 +37,9 @@
     }
   ],
   "characters": [],
-  "back": "vase-du-bassin"
+  "back": "vase-du-bassin",
+  "night": {
+    "light": "Lune basse à l'ouest, dans le dos du spectateur : lumière froide argent bleuté, rasante, qui éclaire le décor de face ; brume laiteuse ; aucune source chaude.",
+    "prompt": "Même image, même cadrage, chaque chose à sa place : seule l'heure change, c'est la pleine nuit. Le soleil pâle à droite du phare disparaît, et son sillage d'or terne sur l'Atlantique s'éteint. La blancheur de l'aube autour de lui s'efface aussi. Le ciel bas devient un bleu nuit voilé de brume, avec quelques rares étoiles à peine perceptibles. La lune n'est pas dans l'image : basse à l'ouest, dans le dos du spectateur, elle éclaire le décor de face d'une lumière froide et rasante argent bleuté. Les ombres partent désormais vers le fond : les arêtes des blocs, la bitte d'amarrage et les pilotis projettent de longues ombres qui fuient vers le phare. Le chemin de granit du premier plan prend un gris bleuté pâle. Ses joints creusés restent noirs, et ses croûtes de bernacles et de sel pâlissent en taches argentées. Ses petites flaques reflètent le ciel nocturne en bleu sombre, avec des éclats d'argent. Les flancs de la digue, sous leurs algues brunes devenues presque noires, luisent d'humidité. Les anneaux rouillés et la chaîne pendante ne gardent qu'un brun sourd. La rampe de granit gluante, en bas à droite, accroche des reflets mouillés froids, son départ en haut de la digue restant bien lisible. Le moignon du phare n'est plus à contre-jour : éclairé de face par la lune, il devient une tour trapue gris pâle bleuté qui se détache dans la brume. Il reste éteint et sans lanterne, couronné de pierres éboulées. La mer à gauche et le chenal à droite deviennent d'un bleu ardoise presque noir, mat, à peine moirés de reflets argentés. L'Atlantique au fond se fond dans le banc de brume, qui prend une blancheur laiteuse bleutée sous la lune. Le récif du Diable, très loin à droite sur l'horizon, n'est qu'une ligne noire trahie par une frange d'écume blanchâtre. Aucune lumière chaude nulle part. Couleurs dominantes : bleu nuit, gris argent, noir humide."
+  }
 }

@@ -56,5 +56,9 @@
     }
   ],
   "characters": [],
-  "back": "quai-de-water-street"
+  "back": "quai-de-water-street",
+  "night": {
+    "light": "Lune basse à l'ouest, dans le dos du spectateur : lumière froide argent bleuté qui éclaire le décor de face ; brume laiteuse ; aucune source chaude.",
+    "prompt": "Même image, même cadrage, chaque chose à sa place : seule l'heure change, c'est la pleine nuit. La lueur du soleil hors champ à droite s'éteint, avec la teinte dorée et le blanchiment du ciel vers l'est. Le ciel bas devient un bleu nuit voilé de brume, avec quelques rares étoiles à peine perceptibles. La lune n'est pas dans l'image : basse à l'ouest, dans le dos du spectateur, elle éclaire le décor de face d'une lumière froide argent bleuté. Les ombres partent désormais vers le fond : derrière les pilotis rompus, les carcasses de doris, l'ancre et les blocs. La face de la digue de granit, tournée vers le spectateur, reçoit cette lumière de plein fouet. Ses gros blocs prennent un gris bleuté pâle. Le manteau d'algues brunes devient presque noir, mouillé et luisant de petits éclats. Les bernacles et les traînées de rouille ne gardent que des nuances sourdes. La rampe de granit gluante luit faiblement, son départ dans la vase restant bien lisible. L'escalier aux marches verdies et sa rampe vermoulue, en bas à gauche, accrochent des reflets humides argentés. Les chaînes rouillées et les cordages tendus vers le quai sont soulignés de fins traits clairs. Les planches noircies du ponton, au premier plan, brillent d'un éclat mouillé froid. La vase devient un gris ardoise luisant. La nappe de la Manuxet et ses rigoles reflètent le ciel nocturne en bleu sombre, piqué de reflets argentés. Le moignon du phare, au fond à droite, reste éteint, sans lanterne : une silhouette gris pâle éclairée de face, à demi noyée dans la brume. Le chenal et l'Atlantique au fond deviennent d'un gris-bleu presque noir, mat, sans reflet doré. La brume basse qui rampe sur la vase reste à sa place, mais prend une blancheur laiteuse bleutée sous la lune. Aucune lumière chaude nulle part. Couleurs dominantes : bleu nuit, gris argent, noir humide."
+  }
 }
