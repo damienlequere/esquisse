@@ -97,10 +97,11 @@ export type LayoutPoint = { x: number; y: number };
 
 // A hill (a hollow with a negative height) or a plateau, round, or a slope:
 // the ground rises by `height` from one point to the other, flat before and
-// after; a cliff is a short one.
+// after; a cliff is a short one. Its kind is "hill", "plateau" or "slope", a
+// string as JSON gives it: a slope is told by its `from`.
 export type GroundShape =
-  | { kind: "hill" | "plateau"; at: LayoutPoint; radius: number; height: number }
-  | { kind: "slope"; from: LayoutPoint; to: LayoutPoint; height: number };
+  | { kind: string; at: LayoutPoint; radius: number; height: number }
+  | { kind: string; from: LayoutPoint; to: LayoutPoint; height: number };
 
 // A box standing on the ground: its centre, its width (along the east when not
 // turned), its depth, its height, and how much it is turned, clockwise.

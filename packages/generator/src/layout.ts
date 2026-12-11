@@ -43,7 +43,7 @@ export const distance = (a: LayoutPoint, b: LayoutPoint) => Math.hypot(b.x - a.x
 export const heightAt = (layout: Layout, x: number, y: number) => {
   let h = 0;
   for (const g of layout.ground) {
-    if (g.kind === "slope") {
+    if ("from" in g) {
       const dx = g.to.x - g.from.x;
       const dy = g.to.y - g.from.y;
       const length = dx * dx + dy * dy;
@@ -221,7 +221,7 @@ export const layoutProblems = (layout: Layout, { world, scenes }: LayoutPlan) =>
 
   for (const [i, g] of layout.ground.entries()) {
     const what = `ground[${i}] (${g.kind})`;
-    if (g.kind === "slope") {
+    if ("from" in g) {
       numbers(what, [g.from.x, g.from.y, g.to.x, g.to.y, g.height]);
       if (distance(g.from, g.to) < 0.5) errors.push(`${what} : from et to sont le même point`);
     } else {

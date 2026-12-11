@@ -168,7 +168,7 @@ export const LayoutLayer = ({
       {layout.ground.map((g, i) => {
         const sign = g.height < 0 ? "−" : "+";
         const rise = `${sign}${m(Math.abs(g.height))}`;
-        if (g.kind === "slope") {
+        if ("from" in g) {
           const a = P(g.from);
           const b = P(g.to);
           return (
@@ -324,9 +324,7 @@ export const LayoutLayer = ({
       {/* The ground's heights, last, over all that stands on it. */}
       {layout.ground.map((g, i) => {
         const at =
-          g.kind === "slope"
-            ? P({ x: (g.from.x + g.to.x) / 2, y: (g.from.y + g.to.y) / 2 })
-            : P(g.at);
+          "from" in g ? P({ x: (g.from.x + g.to.x) / 2, y: (g.from.y + g.to.y) / 2 }) : P(g.at);
         // Kept inside the square, for a hill whose top is off it.
         const inside = (v: number) => Math.min(S - font * 1.6, Math.max(font * 1.6, v));
         return (

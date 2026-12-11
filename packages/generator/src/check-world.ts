@@ -47,7 +47,11 @@ if (isMain) {
   // What the apps list (see registry.ts): the games, and each one's scenes.
   const listed = new Map(listGames().map((g) => [g.id, new Set(g.scenes.map((s) => s.id))]));
 
-  const ids = only === undefined ? folders(GAMES) : [only];
+  // A folder without its world.json (one left empty) is no game.
+  const ids =
+    only === undefined
+      ? folders(GAMES).filter((id) => existsSync(join(gameDir(id), "world.json")))
+      : [only];
   if (ids.length === 0) console.log("No game in content/worlds.");
   let failed = false;
   for (const id of ids) {
