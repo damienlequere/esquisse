@@ -13,10 +13,15 @@ import innsmouthSceneVaseDuBassinFond from "./innsmouth/scenes/vase-du-bassin/fo
 import innsmouthSceneVaseDuBassinNuit from "./innsmouth/scenes/vase-du-bassin/nuit.webp";
 import villageMap from "./village/carte-voyage.webp";
 import villageSceneCheminDeLaCreteFond from "./village/scenes/chemin-de-la-crete/fond.webp";
+import villageSceneCheminDeLaCreteNuit from "./village/scenes/chemin-de-la-crete/nuit.webp";
 import villageSceneCourDesGrangesFond from "./village/scenes/cour-des-granges/fond.webp";
+import villageSceneCourDesGrangesNuit from "./village/scenes/cour-des-granges/nuit.webp";
 import villageSceneCourDuMoulinFond from "./village/scenes/cour-du-moulin/fond.webp";
+import villageSceneCourDuMoulinNuit from "./village/scenes/cour-du-moulin/nuit.webp";
 import villageSceneEgliseSaintMartinFond from "./village/scenes/eglise-saint-martin/fond.webp";
+import villageSceneEgliseSaintMartinNuit from "./village/scenes/eglise-saint-martin/nuit.webp";
 import villageScenePlaceDuVillageFond from "./village/scenes/place-du-village/fond.webp";
+import villageScenePlaceDuVillageNuit from "./village/scenes/place-du-village/nuit.webp";
 
 // The games' images, for both apps: its map if it has one (its travel map,
 // carte-voyage.webp, otherwise carte.webp), opened
@@ -78,26 +83,31 @@ export const gameImages = {
     scenes: {
       "chemin-de-la-crete": {
         background: villageSceneCheminDeLaCreteFond,
+        night: villageSceneCheminDeLaCreteNuit,
         characters: {},
         effects: {},
       },
       "cour-des-granges": {
         background: villageSceneCourDesGrangesFond,
+        night: villageSceneCourDesGrangesNuit,
         characters: {},
         effects: {},
       },
       "cour-du-moulin": {
         background: villageSceneCourDuMoulinFond,
+        night: villageSceneCourDuMoulinNuit,
         characters: {},
         effects: {},
       },
       "eglise-saint-martin": {
         background: villageSceneEgliseSaintMartinFond,
+        night: villageSceneEgliseSaintMartinNuit,
         characters: {},
         effects: {},
       },
       "place-du-village": {
         background: villageScenePlaceDuVillageFond,
+        night: villageScenePlaceDuVillageNuit,
         characters: {},
         effects: {},
       },
