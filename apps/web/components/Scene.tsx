@@ -13,7 +13,6 @@ import {
   isNight,
   type MapSight,
   NIGHT_FADE,
-  nightEffects,
   type ObjectAction,
   objectActions,
   objectMenuPlace,
@@ -36,7 +35,6 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -102,11 +100,7 @@ export const Scene = ({
   const layout = sceneLayout(data);
   // Whether it shows its night (see isNight).
   const night = isNight(data, state);
-  const nightShown = night && images.night !== undefined && !capsule;
-  const effects = useMemo(
-    () => (nightShown ? nightEffects(scene.effects ?? []) : (scene.effects ?? [])),
-    [nightShown, scene.effects],
-  );
+  const effects = scene.effects ?? [];
   const { conversation, flags, toast, logbook } = state;
   const router = useRouter();
 
@@ -215,13 +209,14 @@ export const Scene = ({
             style={{ "--night-fade": `${NIGHT_FADE}ms` } as CSSProperties}
           />
         )}
-        {/* The animations, drawn from the night's image once it shows (see
-            nightEffects). */}
+        {/* The animations, drawn from the day's image and from the night's,
+            the one fading into the other as the night does (see Effects.tsx). */}
         {effects.length > 0 && (
           <Effects
-            key={nightShown ? "night" : "day"}
             effects={effects}
-            background={nightShown && images.night ? images.night : images.background}
+            background={images.background}
+            night={capsule ? undefined : images.night}
+            nightShown={night}
             files={images.effects}
           />
         )}

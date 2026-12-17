@@ -1,7 +1,7 @@
 "use client";
 
-import { type Effect, effectShader } from "@esquisse/engine";
-import type { CanvasKit, Image as SkImage } from "canvaskit-wasm";
+import { type Effect, effectShader, NIGHT_FADE, nightEffects } from "@esquisse/engine";
+import type { BlendMode, CanvasKit, Image as SkImage, Shader as SkShader } from "canvaskit-wasm";
 import type { StaticImageData } from "next/image";
 import { useEffect, useRef } from "react";
 import styles from "./Scene.module.css";
@@ -11,6 +11,12 @@ import styles from "./Scene.module.css";
 // moves, transparent elsewhere. CanvasKit is about 3 MB: it is loaded once,
 // after the page, and the background shows still until it is there, or if it
 // fails. Nothing moves for whom asks for less motion.
+//
+// Where the scene has its night, each animation is drawn from the day's image
+// and from the night's: when night falls, or the day breaks, the one fades into
+// the other as the night's image does over the day's (Scene.module.css), its
+// time going on, so that nothing jumps. Those only the day has (see
+// nightEffects) fade out with it.
 
 let canvasKit: Promise<CanvasKit> | undefined;
 const loadCanvasKit = () => {
@@ -31,17 +37,42 @@ const loadImage = (src: string) =>
 // The canvas's pixels: the screen's, but never more than the image's.
 const MAX_DPR = 2;
 
+// How far night has come, from 0 to 1, when its fade has gone a part p of
+// NIGHT_FADE: CSS's ease-in-out, cubic-bezier(0.42, 0, 0.58, 1), as the
+// night's image fades.
+const nightFade = (p: number) => {
+  let t = p;
+  for (let i = 0; i < 8; i++) {
+    const x = 3 * (1 - t) * (1 - t) * t * 0.42 + 3 * (1 - t) * t * t * 0.58 + t * t * t;
+    const slope = 3 * (1 - t) * (1 - t) * 0.42 + 6 * (1 - t) * t * 0.16 + 3 * t * t * 0.42;
+    if (slope < 1e-6) break;
+    t = Math.min(1, Math.max(0, t - (x - p) / slope));
+  }
+  return 3 * (1 - t) * t * t + t * t * t;
+};
+
 export const Effects = ({
   effects,
   background,
+  night,
+  nightShown,
   files,
 }: {
   effects: Effect[];
   background: StaticImageData;
+  // The scene's night, if it has one and shows it here.
+  night?: StaticImageData;
+  // Whether night has fallen.
+  nightShown: boolean;
   // Each effect's own images, by its id (see effectFiles).
   files: Record<string, StaticImageData[]>;
 }) => {
   const canvas = useRef<HTMLCanvasElement>(null);
+  // Whether night has fallen, read each frame: it does not draw them again.
+  const shown = useRef(nightShown && night !== undefined);
+  useEffect(() => {
+    shown.current = nightShown && night !== undefined;
+  }, [nightShown, night]);
 
   useEffect(() => {
     const element = canvas.current;
@@ -51,21 +82,27 @@ export const Effects = ({
     const cleanups: (() => void)[] = [];
 
     (async () => {
-      const [CK, image, ...own] = await Promise.all([
+      const [CK, image, nightImage, ...own] = await Promise.all([
         loadCanvasKit(),
         loadImage(background.src),
+        night ? loadImage(night.src) : Promise.resolve(null),
         ...effects.map((e) => Promise.all((files[e.id] ?? []).map((f) => loadImage(f.src)))),
       ]);
       if (stopped) return;
       const sk = (i: HTMLImageElement) => CK.MakeImageFromCanvasImageSource(i);
       const skImage = sk(image);
+      const skNight = nightImage ? sk(nightImage) : null;
+      const atNight = new Set(nightEffects(effects));
       const layers = effects.flatMap((e, k) => {
         const shader = effectShader(e);
         const runtime = shader === undefined ? null : CK.RuntimeEffect.Make(shader);
-        return runtime ? [{ runtime, images: (own[k] ?? []).map(sk) }] : [];
+        return runtime
+          ? [{ runtime, images: (own[k] ?? []).map(sk), atNight: atNight.has(e) }]
+          : [];
       });
       cleanups.push(() => {
         skImage.delete();
+        skNight?.delete();
         for (const l of layers) {
           l.runtime.delete();
           for (const i of l.images) i.delete();
@@ -84,8 +121,12 @@ export const Effects = ({
           CK.MipmapMode.None,
           CK.Matrix.scaled(W / i.width(), H / i.height()),
         );
-      // Each layer's: the background, then the effect's own images.
-      const children = layers.map((l) => [skImage, ...l.images].map(fit));
+      // Each layer's, by day and by night: the background, then the effect's
+      // own images; by night only for those the night has.
+      const children = layers.map((l) => ({
+        day: [skImage, ...l.images].map(fit),
+        night: skNight && l.atNight ? [skNight, ...l.images].map(fit) : null,
+      }));
 
       // One WebGL context for the scene's whole life: only its surface is made
       // again when the canvas's size changes. Without WebGL (turned off, or no
@@ -105,6 +146,21 @@ export const Effects = ({
       const paint = new CK.Paint();
       const start = performance.now();
       let frame = 0;
+      // How far the night's fade has gone, from 0 (day) to 1 (night): where it
+      // is when they start, then it goes on towards night or day each frame.
+      let fade = shown.current ? 1 : 0;
+      let last = start;
+      // A layer drawn from the day's or the night's image, its opacity given.
+      const drawLayer = (k: number, from: SkShader[], opacity: number, blend: BlendMode) => {
+        const l = layers[k];
+        if (l === undefined) return;
+        const shader = l.runtime.makeShaderWithChildren([W, H, (last - start) / 1000], from);
+        paint.setShader(shader);
+        paint.setAlphaf(opacity);
+        paint.setBlendMode(blend);
+        surface?.getCanvas().drawRect(CK.LTRBRect(0, 0, W, H), paint);
+        shader.delete();
+      };
       // Each frame, the canvas takes its size on screen (the screen's pixels,
       // but never more than the image's) then is drawn at once: resizing the
       // window never shows it empty. While a capsule moves (see Capsule.tsx), it
@@ -121,18 +177,26 @@ export const Effects = ({
           : Math.max(1, Math.min(Math.round(element.clientHeight * dpr), H));
         if (w !== element.width || h !== element.height || surface === null) resize(w, h);
         if (surface === null) return;
-        const time = (performance.now() - start) / 1000;
+        const now = performance.now();
+        const step = (now - last) / NIGHT_FADE;
+        last = now;
+        fade = shown.current ? Math.min(1, fade + step) : Math.max(0, fade - step);
+        const n = nightFade(fade);
         const canvas = surface.getCanvas();
         canvas.clear(CK.TRANSPARENT);
         canvas.save();
         canvas.scale(w / W, h / H);
-        layers.forEach((l, k) => {
-          const c = children[k];
-          if (c === undefined) return;
-          const shader = l.runtime.makeShaderWithChildren([W, H, time], c);
-          paint.setShader(shader);
-          canvas.drawRect(CK.LTRBRect(0, 0, W, H), paint);
-          shader.delete();
+        children.forEach(({ day, night }, k) => {
+          const byNight = night ? n : 0;
+          // Fading, both, the day's under and the night's added to it, apart
+          // from the other layers: (1 - n) of the one and n of the other.
+          if (byNight > 0 && byNight < 1 && night) {
+            canvas.saveLayer();
+            drawLayer(k, day, 1 - n, CK.BlendMode.SrcOver);
+            drawLayer(k, night, byNight, CK.BlendMode.Plus);
+            canvas.restore();
+          } else if (byNight >= 1 && night) drawLayer(k, night, 1, CK.BlendMode.SrcOver);
+          else if (n < 1) drawLayer(k, day, 1 - n, CK.BlendMode.SrcOver);
         });
         canvas.restore();
         surface.flush();
@@ -142,7 +206,7 @@ export const Effects = ({
       cleanups.push(() => {
         cancelAnimationFrame(frame);
         paint.delete();
-        for (const c of children.flat()) c.delete();
+        for (const c of children) for (const i of [...c.day, ...(c.night ?? [])]) i.delete();
         surface?.delete();
         gpu?.delete();
       });
@@ -152,7 +216,7 @@ export const Effects = ({
       stopped = true;
       for (const cleanup of cleanups.reverse()) cleanup();
     };
-  }, [effects, background, files]);
+  }, [effects, background, night, files]);
 
   return <canvas ref={canvas} className={styles.effects} />;
 };
