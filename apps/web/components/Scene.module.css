@@ -50,8 +50,9 @@
   opacity: 1;
 }
 
-/* The background's animations, over it (see Effects.tsx): they fade in once
-   CanvasKit has drawn them, so the lights do not jump. */
+/* The background's animations, over it (see Effects.tsx): they show with the
+   scene once they are ready; past LOAD_LIMIT, the scene shows without them and
+   they fade in when they come, so the lights do not jump. */
 .effects {
   position: absolute;
   inset: 0;
@@ -64,6 +65,10 @@
 
 .effects[data-ready] {
   opacity: 1;
+}
+
+.root[data-loading] .effects {
+  transition: none;
 }
 
 .layer {
@@ -542,6 +547,31 @@
   to {
     opacity: 1;
   }
+}
+
+/* Over the scene while it loads (see Scene.tsx), under the request to turn the
+   screen: its background blurred, as around the frame (#stage::before in
+   globals.css); the scene is drawn under it, then it fades out. */
+.veil {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0c0a09;
+  transition: opacity 0.5s ease-out;
+}
+
+/* It overflows the frame so the blur does not fade at the edges. */
+.veil::before {
+  content: "";
+  position: absolute;
+  inset: -2rem;
+  background: var(--backdrop, none) center / cover;
+  filter: blur(12px) brightness(0.55) saturate(0.4);
+}
+
+.root:not([data-loading]) .veil {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* The screen is not turned like the scene: a landscape scene on a portrait

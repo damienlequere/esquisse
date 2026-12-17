@@ -24,9 +24,11 @@ import {
 // The background's animations (see effects.ts in packages/engine), drawn by
 // React Native Skia over the background, the same shaders as the web site's
 // (apps/web/components/Effects.tsx): only what moves, transparent elsewhere.
-// They fade in as they start, so the lights do not jump. Nothing moves for whom
-// asks for less motion. Not on the web build of this app: Skia would need
-// CanvasKit loaded there first.
+// The scene waits for them (onReady), under its veil (see Scene.tsx): their
+// images loaded and their shaders drawn for a few frames, they start at their
+// time 0, so that nothing starts with a jolt. Nothing moves for whom asks for
+// less motion. Not on the web build of this app: Skia would need CanvasKit
+// loaded there first.
 //
 // Where the scene has its night, each animation is drawn from the day's image
 // and from the night's: when night falls, or the day breaks, the one fades into
@@ -34,8 +36,9 @@ import {
 // Scene.tsx), their time going on, so that nothing jumps. Those only the day
 // has (see nightEffects) fade out with it. Both are drawn only while it fades.
 
-// The fade in, in milliseconds.
-const FADE = 1500;
+// The frames they are drawn for, compiling their shaders, before the scene
+// shows.
+const WARM_FRAMES = 3;
 
 type Size = { width: number; height: number };
 
@@ -46,6 +49,7 @@ export const Effects = ({
   nightShown,
   files,
   size,
+  onReady,
 }: {
   effects: Effect[];
   background: ImageSourcePropType;
@@ -56,13 +60,54 @@ export const Effects = ({
   // Each effect's own images, by its id (see effectFiles).
   files: Record<string, ImageSourcePropType[]>;
   size: Size;
+  // Called once they are ready to move, or will not: from then, the scene shows.
+  onReady(): void;
 }) => {
   const reduced = useReducedMotion();
   const image = useImage(background as DataSourceParam);
   const nightImage = useImage((night ?? null) as DataSourceParam);
   const clock = useClock();
-  const fade = useDerivedValue(() => Math.min(1, clock.value / FADE));
   const shown = nightShown && night !== undefined;
+  // Their time, in milliseconds: from when they are ready, 0 until then.
+  const start = useSharedValue(-1);
+  const time = useDerivedValue(() => (start.value < 0 ? 0 : clock.value - start.value));
+  // The layers whose images have come; ready once all those drawn have (not
+  // the day's alone by night), and the background's and the night's, then
+  // drawn WARM_FRAMES frames.
+  const [loaded, setLoaded] = useState<ReadonlySet<string>>(new Set());
+  const onLoaded = useMemo(
+    () => (id: string) => setLoaded((had) => (had.has(id) ? had : new Set([...had, id]))),
+    [],
+  );
+  const ready = useRef(onReady);
+  ready.current = onReady;
+  const started = useRef(false);
+  const allLoaded =
+    image !== null &&
+    (night === undefined || nightImage !== null) &&
+    effects.every((e) => loaded.has(e.id) || (shown && !nightEffects([e]).length));
+  useEffect(() => {
+    if (started.current) return;
+    if (reduced) {
+      started.current = true;
+      ready.current();
+      return;
+    }
+    if (!allLoaded) return;
+    let frame = 0;
+    let left = WARM_FRAMES;
+    const warm = () => {
+      if (--left > 0) {
+        frame = requestAnimationFrame(warm);
+        return;
+      }
+      started.current = true;
+      start.value = clock.value;
+      ready.current();
+    };
+    frame = requestAnimationFrame(warm);
+    return () => cancelAnimationFrame(frame);
+  }, [reduced, allLoaded, start, clock]);
   // How far night has come, from 0 to 1, as the night's image (NightImage).
   const byNight = useSharedValue(shown ? 1 : 0);
   const byDay = useDerivedValue(() => 1 - byNight.value);
@@ -82,7 +127,7 @@ export const Effects = ({
   if (reduced || image === null) return null;
   return (
     <Canvas style={{ position: "absolute", ...size }} pointerEvents="none">
-      <Group opacity={fade}>
+      <Group>
         {effects.map((e) => {
           const hasNight = nightImage !== null && atNight.has(e);
           const day = !shown || fading;
@@ -98,7 +143,8 @@ export const Effects = ({
                     image={image}
                     files={files[e.id] ?? []}
                     size={size}
-                    clock={clock}
+                    time={time}
+                    onLoaded={onLoaded}
                   />
                 </Group>
               )}
@@ -109,7 +155,8 @@ export const Effects = ({
                     image={nightImage}
                     files={files[e.id] ?? []}
                     size={size}
-                    clock={clock}
+                    time={time}
+                    onLoaded={onLoaded}
                   />
                 </Group>
               )}
@@ -128,7 +175,8 @@ const Layer = ({
   image,
   files,
   size,
-  clock,
+  time,
+  onLoaded,
 }: {
   effect: Effect;
   image: SkImage;
@@ -136,7 +184,8 @@ const Layer = ({
   size: Size;
   // The scene's, the same for the day's and the night's, so that they move
   // together.
-  clock: SharedValue<number>;
+  time: SharedValue<number>;
+  onLoaded(id: string): void;
 }) => {
   const source = useMemo(() => {
     const sksl = effectShader(effect);
@@ -146,8 +195,13 @@ const Layer = ({
   const second = useImage(files[1] as DataSourceParam);
   const own = [first, second].slice(0, files.length);
   const { width, height } = size;
-  const uniforms = useDerivedValue(() => ({ size: [width, height], time: clock.value / 1000 }));
-  if (source === null || own.some((i) => i === null)) return null;
+  const uniforms = useDerivedValue(() => ({ size: [width, height], time: time.value / 1000 }));
+  const missing = source !== null && own.some((i) => i === null);
+  // A layer that cannot be drawn waits for nothing.
+  useEffect(() => {
+    if (!missing) onLoaded(effect.id);
+  }, [missing, onLoaded, effect.id]);
+  if (source === null || missing) return null;
   const rect = { x: 0, y: 0, width, height };
   return (
     <Fill>

@@ -9,8 +9,10 @@ import styles from "./Scene.module.css";
 // The background's animations (see effects.ts in packages/engine), drawn by
 // CanvasKit, Skia in WebAssembly, in a canvas over the background: only what
 // moves, transparent elsewhere. CanvasKit is about 3 MB: it is loaded once,
-// after the page, and the background shows still until it is there, or if it
-// fails. Nothing moves for whom asks for less motion.
+// after the page. The scene waits for them (onReady): their images decoded,
+// their shaders compiled and drawn once out of sight, so that they start
+// without a jolt; if they fail, or never come (see Scene.tsx), the background
+// shows still. Nothing moves for whom asks for less motion.
 //
 // Where the scene has its night, each animation is drawn from the day's image
 // and from the night's: when night falls, or the day breaks, the one fades into
@@ -29,10 +31,20 @@ const loadCanvasKit = () => {
 const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();
-    image.onload = () => resolve(image);
     image.onerror = reject;
     image.src = src;
+    // Decoded now, apart from the page, not when it is first drawn.
+    image.onload = () =>
+      image.decode().then(
+        () => resolve(image),
+        () => resolve(image),
+      );
   });
+
+// The longest a frame counts for the animations, in milliseconds: one that
+// took longer (the page busy, or away) slows them for a moment instead of
+// making them jump.
+const MAX_STEP = 50;
 
 // The canvas's pixels: the screen's, but never more than the image's.
 const MAX_DPR = 2;
@@ -57,6 +69,7 @@ export const Effects = ({
   night,
   nightShown,
   files,
+  onReady,
 }: {
   effects: Effect[];
   background: StaticImageData;
@@ -66,8 +79,12 @@ export const Effects = ({
   nightShown: boolean;
   // Each effect's own images, by its id (see effectFiles).
   files: Record<string, StaticImageData[]>;
+  // Called once they are ready to move, or will not: from then, the scene shows.
+  onReady(): void;
 }) => {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const ready = useRef(onReady);
+  ready.current = onReady;
   // Whether night has fallen, read each frame: it does not draw them again.
   const shown = useRef(nightShown && night !== undefined);
   useEffect(() => {
@@ -76,8 +93,14 @@ export const Effects = ({
 
   useEffect(() => {
     const element = canvas.current;
-    if (element === null || effects.length === 0) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      element === null ||
+      effects.length === 0 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      ready.current();
+      return;
+    }
     let stopped = false;
     const cleanups: (() => void)[] = [];
 
@@ -144,17 +167,19 @@ export const Effects = ({
       };
 
       const paint = new CK.Paint();
-      const start = performance.now();
+      // The animations' time, in milliseconds: it goes on with the clock, but
+      // never more than MAX_STEP a frame.
+      let time = 0;
       let frame = 0;
       // How far the night's fade has gone, from 0 (day) to 1 (night): where it
       // is when they start, then it goes on towards night or day each frame.
       let fade = shown.current ? 1 : 0;
-      let last = start;
+      let last = performance.now();
       // A layer drawn from the day's or the night's image, its opacity given.
       const drawLayer = (k: number, from: SkShader[], opacity: number, blend: BlendMode) => {
         const l = layers[k];
         if (l === undefined) return;
-        const shader = l.runtime.makeShaderWithChildren([W, H, (last - start) / 1000], from);
+        const shader = l.runtime.makeShaderWithChildren([W, H, time / 1000], from);
         paint.setShader(shader);
         paint.setAlphaf(opacity);
         paint.setBlendMode(blend);
@@ -165,8 +190,10 @@ export const Effects = ({
       // but never more than the image's) then is drawn at once: resizing the
       // window never shows it empty. While a capsule moves (see Capsule.tsx), it
       // keeps its size, stretched: a new surface each frame would make it stutter.
-      const draw = () => {
-        frame = requestAnimationFrame(draw);
+      // Warming, every layer is drawn both ways, by day and by night, so that
+      // each shader is compiled and each image sent to the graphics card.
+      const draw = (warming = false) => {
+        if (!warming) frame = requestAnimationFrame(() => draw());
         const dpr = Math.min(window.devicePixelRatio, MAX_DPR);
         const kept = surface !== null && element.closest("[data-moving]") !== null;
         const w = kept
@@ -178,8 +205,10 @@ export const Effects = ({
         if (w !== element.width || h !== element.height || surface === null) resize(w, h);
         if (surface === null) return;
         const now = performance.now();
-        const step = (now - last) / NIGHT_FADE;
+        const elapsed = Math.min(now - last, MAX_STEP);
         last = now;
+        time += elapsed;
+        const step = elapsed / NIGHT_FADE;
         fade = shown.current ? Math.min(1, fade + step) : Math.max(0, fade - step);
         const n = nightFade(fade);
         const canvas = surface.getCanvas();
@@ -190,7 +219,10 @@ export const Effects = ({
           const byNight = night ? n : 0;
           // Fading, both, the day's under and the night's added to it, apart
           // from the other layers: (1 - n) of the one and n of the other.
-          if (byNight > 0 && byNight < 1 && night) {
+          if (warming) {
+            drawLayer(k, day, 1, CK.BlendMode.SrcOver);
+            if (night) drawLayer(k, night, 1, CK.BlendMode.Plus);
+          } else if (byNight > 0 && byNight < 1 && night) {
             canvas.saveLayer();
             drawLayer(k, day, 1 - n, CK.BlendMode.SrcOver);
             drawLayer(k, night, byNight, CK.BlendMode.Plus);
@@ -201,8 +233,6 @@ export const Effects = ({
         canvas.restore();
         surface.flush();
       };
-      draw();
-      element.dataset.ready = "";
       cleanups.push(() => {
         cancelAnimationFrame(frame);
         paint.delete();
@@ -210,7 +240,24 @@ export const Effects = ({
         surface?.delete();
         gpu?.delete();
       });
-    })().catch((error: unknown) => console.warn("Effects:", error));
+      // Drawn once out of sight, then given two frames for the graphics card to
+      // be done with it, before they start, at their time 0, and show.
+      draw(true);
+      await new Promise((resolve) => {
+        frame = requestAnimationFrame(() => {
+          frame = requestAnimationFrame(resolve);
+        });
+      });
+      if (stopped) return;
+      time = 0;
+      last = performance.now();
+      draw();
+      element.dataset.ready = "";
+      ready.current();
+    })().catch((error: unknown) => {
+      console.warn("Effects:", error);
+      if (!stopped) ready.current();
+    });
 
     return () => {
       stopped = true;

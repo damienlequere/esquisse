@@ -54,6 +54,7 @@ import Svg, { Circle, Path } from "react-native-svg";
 import { Effects } from "./Effects.tsx";
 import { RingMenu } from "./RingMenu.tsx";
 import { Toast } from "./Toast.tsx";
+import { Veil } from "./Veil.tsx";
 
 // Same scene as the web one (apps/web/components/Scene.tsx): the background
 // covers the screen, each object is one action, each character opens a dialogue.
@@ -109,6 +110,12 @@ const Tip = ({ label }: { label: string }) => (
   </View>
 );
 
+// The longest the scene waits for its background and its animations, in
+// milliseconds: past it, it shows, still until they come (the web's
+// Scene.tsx has the same). Then its veil fades out over LOAD_FADE.
+const LOAD_LIMIT = 8000;
+const LOAD_FADE = 500;
+
 export const Scene = ({
   data,
   images,
@@ -146,6 +153,18 @@ export const Scene = ({
   // Whether it shows its night (see isNight).
   const night = isNight(data, state);
   const effects = scene.effects ?? [];
+
+  // The scene shows, under a veil until then (its background blurred, see
+  // Veil), and its intro starts, once its background is loaded and its
+  // animations are ready to move (see Effects): nothing starts with a jolt.
+  const [backgroundReady, setBackgroundReady] = useState(false);
+  const [effectsReady, setEffectsReady] = useState(effects.length === 0 || Platform.OS === "web");
+  const [late, setLate] = useState(false);
+  const loaded = late || (backgroundReady && effectsReady);
+  useEffect(() => {
+    const timer = setTimeout(() => setLate(true), LOAD_LIMIT);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Leaving the scene, from the general menu, for the home screen.
   const router = useRouter();
@@ -197,9 +216,10 @@ export const Scene = ({
   // skipped. Only on the scene's first visit.
   const [introReady, setIntroReady] = useState(false);
   useEffect(() => {
+    if (!loaded) return;
     const timer = setTimeout(() => setIntroReady(true), INTRO_HOLD);
     return () => clearTimeout(timer);
-  }, []);
+  }, [loaded]);
 
   // The panel's padding, inside the screen's safe area.
   const panelPadding = {
@@ -228,7 +248,12 @@ export const Scene = ({
             top: (screen.height - image.height) / 2,
           }}
         >
-          <Image source={images.background} style={{ width: "100%", height: "100%" }} />
+          <Image
+            source={images.background}
+            style={{ width: "100%", height: "100%" }}
+            fadeDuration={0}
+            onLoadEnd={() => setBackgroundReady(true)}
+          />
           {images.night && <NightImage source={images.night} shown={night} />}
           {/* The animations, drawn from the day's image and from the night's,
               the one fading into the other as the night does (see Effects.tsx). */}
@@ -240,6 +265,7 @@ export const Scene = ({
               nightShown={night}
               files={images.effects}
               size={image}
+              onReady={() => setEffectsReady(true)}
             />
           )}
 
@@ -466,7 +492,7 @@ export const Scene = ({
       {/* What was just done: over the rest. */}
       <Toast message={toast} />
 
-      {state.intro && (
+      {state.intro && loaded && (
         <Animated.View
           exiting={FadeOut.duration(INTRO.fade)}
           className="absolute inset-0 items-center justify-center bg-black"
@@ -498,6 +524,16 @@ export const Scene = ({
               bottom: Math.max(20, insets.bottom),
             }}
           />
+        </Animated.View>
+      )}
+
+      {/* Its veil, its background blurred, over everything while it loads. */}
+      {!loaded && (
+        <Animated.View
+          exiting={FadeOut.duration(LOAD_FADE)}
+          className="absolute inset-0 bg-stone-950"
+        >
+          {screen && <Veil source={images.background} size={screen} />}
         </Animated.View>
       )}
     </View>

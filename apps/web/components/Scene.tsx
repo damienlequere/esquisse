@@ -53,6 +53,10 @@ import { Toast } from "./Toast.tsx";
 // A touch screen held the other way than the scene, which then asks to turn it
 // (see .turn in the CSS). A computer's frame is already turned like the scene.
 const COARSE = "(pointer: coarse)";
+
+// The longest the scene waits for its background and its animations, in
+// milliseconds: past it, it shows, its animations fading in when they come.
+const LOAD_LIMIT = 8000;
 const PORTRAIT = "(orientation: portrait)";
 const onScreenChange = (onChange: () => void) => {
   const lists = [COARSE, PORTRAIT].map((q) => window.matchMedia(q));
@@ -118,6 +122,25 @@ export const Scene = ({
   // first visit. It waits for the screen to be turned like the scene, and
   // starts over if it is turned away before the end: it is never missed.
   const notTurned = useNotTurned(layout.landscape);
+
+  // The scene shows, and its intro starts, once its background is decoded and
+  // its animations are ready to move (see Effects): until then, it is drawn
+  // under a veil, its background blurred, so that nothing starts with a jolt.
+  const background = useRef<HTMLImageElement>(null);
+  const [backgroundReady, setBackgroundReady] = useState(false);
+  const [effectsReady, setEffectsReady] = useState(effects.length === 0);
+  const [late, setLate] = useState(false);
+  const loaded = late || (backgroundReady && effectsReady);
+  useEffect(() => {
+    let stopped = false;
+    const done = () => stopped || setBackgroundReady(true);
+    background.current?.decode().then(done, done);
+    const timer = setTimeout(() => setLate(true), LOAD_LIMIT);
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
+  }, []);
 
   // ── An object's menu: its actions, where it was clicked ──────────────────────
 
@@ -194,10 +217,11 @@ export const Scene = ({
     <div
       ref={rootRef}
       className={styles.root}
+      data-loading={!loaded || undefined}
       data-orientation={layout.landscape ? "landscape" : "portrait"}
     >
       <div className={styles.scene} style={{ "--image-ratio": layout.ratio } as CSSProperties}>
-        <img className={styles.background} src={images.background.src} alt="" />
+        <img ref={background} className={styles.background} src={images.background.src} alt="" />
         {/* Its night, over the day, fading in when night falls and out when
             the day breaks. */}
         {images.night && !capsule && (
@@ -218,6 +242,7 @@ export const Scene = ({
             night={capsule ? undefined : images.night}
             nightShown={night}
             files={images.effects}
+            onReady={() => setEffectsReady(true)}
           />
         )}
         <div className={styles.layer}>
@@ -317,9 +342,12 @@ export const Scene = ({
         />
       )}
 
-      {state.intro && !notTurned && (
+      {state.intro && loaded && !notTurned && (
         <Intro scene={scene} onEnd={() => dispatch({ type: "endIntro" })} />
       )}
+
+      {/* Its background blurred, over everything while it loads, then fading out. */}
+      <div className={styles.veil} />
 
       {/* Over everything when the screen is not turned like the scene (see the CSS). */}
       {!capsule && (
