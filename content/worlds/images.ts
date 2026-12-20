@@ -1,16 +1,5 @@
 // Written by packages/generator/src/generate-scene.ts: do not edit by hand.
 
-import innsmouthMap from "./innsmouth/carte-voyage.webp";
-import innsmouthSceneDigueDuPhareFond from "./innsmouth/scenes/digue-du-phare/fond.webp";
-import innsmouthSceneDigueDuPhareNuit from "./innsmouth/scenes/digue-du-phare/nuit.webp";
-import innsmouthSceneEntrepotEventreFond from "./innsmouth/scenes/entrepot-eventre/fond.webp";
-import innsmouthSceneEntrepotEventreNuit from "./innsmouth/scenes/entrepot-eventre/nuit.webp";
-import innsmouthScenePlaceAuxPoissonsFond from "./innsmouth/scenes/place-aux-poissons/fond.webp";
-import innsmouthScenePlaceAuxPoissonsNuit from "./innsmouth/scenes/place-aux-poissons/nuit.webp";
-import innsmouthSceneQuaiDeWaterStreetFond from "./innsmouth/scenes/quai-de-water-street/fond.webp";
-import innsmouthSceneQuaiDeWaterStreetNuit from "./innsmouth/scenes/quai-de-water-street/nuit.webp";
-import innsmouthSceneVaseDuBassinFond from "./innsmouth/scenes/vase-du-bassin/fond.webp";
-import innsmouthSceneVaseDuBassinNuit from "./innsmouth/scenes/vase-du-bassin/nuit.webp";
 import villageMap from "./village/carte-voyage.webp";
 import villageSceneCheminDeLaCreteFond from "./village/scenes/chemin-de-la-crete/fond.webp";
 import villageSceneCheminDeLaCreteNuit from "./village/scenes/chemin-de-la-crete/nuit.webp";
@@ -43,41 +32,6 @@ export type GameImages<Image> = {
 };
 
 export const gameImages = {
-  innsmouth: {
-    map: innsmouthMap,
-    scenes: {
-      "digue-du-phare": {
-        background: innsmouthSceneDigueDuPhareFond,
-        night: innsmouthSceneDigueDuPhareNuit,
-        characters: {},
-        effects: {},
-      },
-      "entrepot-eventre": {
-        background: innsmouthSceneEntrepotEventreFond,
-        night: innsmouthSceneEntrepotEventreNuit,
-        characters: {},
-        effects: {},
-      },
-      "place-aux-poissons": {
-        background: innsmouthScenePlaceAuxPoissonsFond,
-        night: innsmouthScenePlaceAuxPoissonsNuit,
-        characters: {},
-        effects: {},
-      },
-      "quai-de-water-street": {
-        background: innsmouthSceneQuaiDeWaterStreetFond,
-        night: innsmouthSceneQuaiDeWaterStreetNuit,
-        characters: {},
-        effects: {},
-      },
-      "vase-du-bassin": {
-        background: innsmouthSceneVaseDuBassinFond,
-        night: innsmouthSceneVaseDuBassinNuit,
-        characters: {},
-        effects: {},
-      },
-    },
-  },
   village: {
     map: villageMap,
     scenes: {
@@ -97,7 +51,9 @@ export const gameImages = {
         background: villageSceneCourDuMoulinFond,
         night: villageSceneCourDuMoulinNuit,
         characters: {},
-        effects: {},
+        effects: {
+          roue: [],
+        },
       },
       "eglise-saint-martin": {
         background: villageSceneEgliseSaintMartinFond,
