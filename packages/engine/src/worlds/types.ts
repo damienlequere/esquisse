@@ -143,7 +143,7 @@ export type GameMap = {
   // The same map as a traveller's paper map, the one the game shows
   // (carte-voyage.webp, see packages/generator/src/travel-map.ts): what Gemini
   // got, with the painted map and the layout from above, and the changes asked.
-  travel?: { prompt: string; changes?: string[] };
+  travel?: { prompt: string; style?: string; changes?: string[] };
 };
 
 export type MapPlace = { name: string; where: string; x: number; y: number };

@@ -93,7 +93,7 @@ export const Scene = ({
   // The game's map, where it has one (its travel map, carte-voyage.webp, or
   // else carte.webp), opened by the ring menu.
   map?: StaticImageData;
-  // Where the player is on the map, and what they see from there.
+  // Where the player is on the map.
   sight?: MapSight;
   state: GameState;
   dispatch(action: GameAction): void;
@@ -398,8 +398,10 @@ export const Scene = ({
                 role="img"
                 aria-label={sceneText.mapHere}
               >
-                {sight.field && <path className={styles.field} d={sight.field} />}
-                <circle className={styles.here} cx={sight.x} cy={sight.y} r={1.4} />
+                {/* Two rings rising from it in turn, so that it is found at once. */}
+                <circle className={styles.ripple} cx={sight.x} cy={sight.y} r={1.6} />
+                <circle className={styles.ripple} cx={sight.x} cy={sight.y} r={1.6} />
+                <circle className={styles.here} cx={sight.x} cy={sight.y} r={1.6} />
               </svg>
             )}
           </div>

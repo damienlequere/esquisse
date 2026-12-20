@@ -41,12 +41,17 @@ import {
   View,
 } from "react-native";
 import Animated, {
+  Easing,
   FadeIn,
   FadeInDown,
   FadeOut,
+  type SharedValue,
+  useAnimatedProps,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
+  withDelay,
+  withRepeat,
   withTiming,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -130,7 +135,7 @@ export const Scene = ({
   // The game's map, where it has one (its travel map, carte-voyage.webp, or
   // else carte.webp), opened by the ring menu.
   map?: ImageSourcePropType;
-  // Where the player is on the map, and what they see from there.
+  // Where the player is on the map.
   sight?: MapSight;
   state: GameState;
   dispatch(action: GameAction): void;
@@ -723,6 +728,82 @@ const Window = ({
   );
 };
 
+// The player's point on the map, and the rings rising from it: each grows to
+// RIPPLE times its size and fades out over RIPPLE_TIME, the second half a beat
+// behind; one still ring where motion is reduced (as the web's).
+const HERE = 1.6;
+const RIPPLE = 3.5;
+const RIPPLE_TIME = 2000;
+const RingCircle = Animated.createAnimatedComponent(Circle);
+const Ripple = ({ x, y, t }: { x: number; y: number; t: SharedValue<number> }) => {
+  const rim = useAnimatedProps(() => ({
+    r: HERE * (1 + (RIPPLE - 1) * t.value),
+    strokeOpacity: 0.45 * (1 - t.value * t.value),
+  }));
+  const props = useAnimatedProps(() => ({
+    r: HERE * (1 + (RIPPLE - 1) * t.value),
+    strokeOpacity: 1 - t.value * t.value,
+  }));
+  // White, over a dark rim that keeps it seen on the map's light grounds.
+  return (
+    <>
+      <RingCircle
+        cx={x}
+        cy={y}
+        fill="none"
+        stroke="#000000"
+        strokeWidth={5}
+        vectorEffect="non-scaling-stroke"
+        animatedProps={rim}
+      />
+      <RingCircle
+        cx={x}
+        cy={y}
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth={3}
+        vectorEffect="non-scaling-stroke"
+        animatedProps={props}
+      />
+    </>
+  );
+};
+const Ripples = ({ x, y }: { x: number; y: number }) => {
+  const still = useReducedMotion();
+  const first = useSharedValue(0);
+  const second = useSharedValue(0);
+  useEffect(() => {
+    if (still) return;
+    const ripple = () =>
+      withRepeat(
+        withTiming(1, { duration: RIPPLE_TIME, easing: Easing.out(Easing.quad) }),
+        -1,
+        false,
+      );
+    first.value = ripple();
+    second.value = withDelay(RIPPLE_TIME / 2, ripple());
+  }, [still, first, second]);
+  if (still)
+    return (
+      <Circle
+        cx={x}
+        cy={y}
+        r={HERE * 1.8}
+        fill="none"
+        stroke="#ffffff"
+        strokeOpacity={0.9}
+        strokeWidth={3}
+        vectorEffect="non-scaling-stroke"
+      />
+    );
+  return (
+    <>
+      <Ripple x={x} y={y} t={first} />
+      <Ripple x={x} y={y} t={second} />
+    </>
+  );
+};
+
 // The game's map, in its window: as large as the screen lets it be, less the
 // backdrop's and the window's margins (p-4, p-5), its proportions kept.
 const MAP_MARGIN = 2 * (16 + 20);
@@ -749,8 +830,8 @@ const MapImage = ({
         accessibilityLabel={sceneText.map}
         style={{ width: w, height: w / ratio, borderRadius: 14 }}
       />
-      {/* Where the player is, over it: a white point, and the field of view of
-          the scene toward where they look (as the web's). */}
+      {/* Where the player is, over it: a white point, two rings rising from it
+          in turn (as the web's). */}
       {sight && (
         <Svg
           viewBox="0 0 100 100"
@@ -759,24 +840,14 @@ const MapImage = ({
           pointerEvents="none"
           style={{ position: "absolute", top: 0, left: 0, width: w, height: w / ratio }}
         >
-          {sight.field && (
-            <Path
-              d={sight.field}
-              fill="#ffffff"
-              fillOpacity={0.3}
-              stroke="#ffffff"
-              strokeOpacity={0.9}
-              strokeWidth={1.5}
-              vectorEffect="non-scaling-stroke"
-            />
-          )}
+          <Ripples x={sight.x} y={sight.y} />
           <Circle
             cx={sight.x}
             cy={sight.y}
-            r={1.4}
+            r={HERE}
             fill="#ffffff"
             stroke="#000000"
-            strokeOpacity={0.6}
+            strokeOpacity={0.75}
             strokeWidth={2}
             vectorEffect="non-scaling-stroke"
           />

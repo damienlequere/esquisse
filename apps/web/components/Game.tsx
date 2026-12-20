@@ -58,7 +58,7 @@ export const Game = ({
         dispatch={dispatch}
         onBack={onBack}
         map={IMAGES[id]?.map}
-        sight={mapSight(game.game, state.at, data.scene)}
+        sight={mapSight(game.game, state.at)}
       />
     </SceneFrame>
   );

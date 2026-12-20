@@ -335,18 +335,44 @@
   pointer-events: none;
 }
 
-.field {
-  fill: rgb(255 255 255 / 0.3);
-  stroke: rgb(255 255 255 / 0.9);
-  stroke-width: 1.5px;
+.here {
+  fill: #fff;
+  stroke: rgb(0 0 0 / 0.75);
+  stroke-width: 2px;
   vector-effect: non-scaling-stroke;
 }
 
-.here {
-  fill: #fff;
-  stroke: rgb(0 0 0 / 0.6);
-  stroke-width: 2px;
+/* A ring rising from the point, growing and fading out, the second one half a
+   beat behind the first. */
+.ripple {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3px;
   vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 2s ease-out infinite;
+  filter: drop-shadow(0 0 1.5px rgb(0 0 0 / 0.9));
+}
+
+.ripple + .ripple {
+  animation-delay: 1s;
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.75;
+  }
+
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
 }
 
 /* The logbook's entries, in its window, as the intro is written: italic,
@@ -624,6 +650,17 @@
   .enter,
   .enter svg {
     transition: none;
+  }
+
+  /* The point keeps one still ring around it. */
+  .ripple {
+    animation: none;
+    transform: scale(1.8);
+    opacity: 0.8;
+  }
+
+  .ripple + .ripple {
+    display: none;
   }
 
   /* The intro is shown at once, and still held to be read. */

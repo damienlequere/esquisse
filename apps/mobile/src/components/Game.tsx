@@ -41,7 +41,7 @@ export const Game = ({ id, game }: { id: string; game: GameData }) => {
         dispatch={dispatch}
         onBack={onBack}
         map={IMAGES[id]?.map}
-        sight={mapSight(game.game, state.at, data.scene)}
+        sight={mapSight(game.game, state.at)}
       />
     </>
   );

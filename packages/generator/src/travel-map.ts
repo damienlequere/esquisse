@@ -6,7 +6,7 @@
 // north up, at the same framing: a practical paper map, folded, a little worn,
 // drawn as a cartographer would, of the world's own time, without any text:
 // its places are known by their symbols. The framing being the painted map's,
-// the player's point and what they see (mapSight) fall where they should.
+// the player's point (mapSight) falls where it should.
 //
 // The author validates it, has it drawn again, asks for a change, or passes.
 // What is validated is saved at once: carte-voyage.webp in the game's folder
@@ -29,9 +29,12 @@ export const TRAVEL_MAP = "carte-voyage";
 const read = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
 
 // What Gemini is asked, the world's setting giving the map its time.
-export const travelPrompt = (setting: string | undefined, changes: string[]) =>
+// A style, if given (pnpm generate-travel-map <game> --style "…"), takes the
+// place of the paper map's.
+export const travelPrompt = (setting: string | undefined, changes: string[], style?: string) =>
   [
-    "Une carte papier de voyageur, vue de dessus, le nord en haut : la carte pratique qu'on garde dans sa poche pour trouver son chemin, imprimée ou tracée à l'encre sur du papier, pliée et dépliée, aux plis bien marqués, aux bords un peu usés, avec peut-être une tache ou un trait de crayon. Elle est dessinée en cartographe, nette et lisible : les routes et les chemins bien tracés, l'eau en bleu, le relief en hachures ou en courbes de niveau, les bâtiments et les repères en petits symboles vus de dessus, les champs, les bois et les terrains en aplats et en motifs simples. Ce n'est pas une peinture : c'est un dessin de carte, sur papier.",
+    style ??
+      "Une carte papier de voyageur, vue de dessus, le nord en haut : la carte pratique qu'on garde dans sa poche pour trouver son chemin, imprimée ou tracée à l'encre sur du papier, pliée et dépliée, aux plis bien marqués, aux bords un peu usés, avec peut-être une tache ou un trait de crayon. Elle est dessinée en cartographe, nette et lisible : les routes et les chemins bien tracés, l'eau en bleu, le relief en hachures ou en courbes de niveau, les bâtiments et les repères en petits symboles vus de dessus, les champs, les bois et les terrains en aplats et en motifs simples. Ce n'est pas une peinture : c'est un dessin de carte, sur papier.",
     ...(setting !== undefined
       ? [
           `Son époque, ses usages et son allure sont ceux du monde du jeu, une carte qu'un voyageur de ce monde aurait vraiment : ${setting}`,
@@ -72,10 +75,12 @@ export const makeTravelMap = async ({
   session,
   geminiKey,
   game,
+  style,
 }: {
   session: Session;
   geminiKey: string;
   game: string;
+  style?: string;
 }) => {
   const blocker = travelMapBlocker(game);
   if (blocker !== undefined) throw new Error(blocker);
@@ -92,7 +97,7 @@ export const makeTravelMap = async ({
   const changes: string[] = [];
 
   for (;;) {
-    const prompt = travelPrompt(generation.world?.setting, changes);
+    const prompt = travelPrompt(generation.world?.setting, changes, style);
     console.log("Drawing the travel map from the painted map…");
     const image = await generateImage(geminiKey, {
       model: IMAGE_MODEL,
@@ -124,7 +129,11 @@ export const makeTravelMap = async ({
       .resize(2048, 2048, { fit: "inside", withoutEnlargement: true })
       .webp({ quality: 88 })
       .toFile(join(gameDir(game), `${TRAVEL_MAP}.webp`));
-    const travel = { prompt, ...(changes.length > 0 ? { changes } : {}) };
+    const travel = {
+      prompt,
+      ...(style !== undefined ? { style } : {}),
+      ...(changes.length > 0 ? { changes } : {}),
+    };
     writeFileSync(
       file,
       json({ ...gameJson, generation: { ...generation, map: { ...map, travel } } }),

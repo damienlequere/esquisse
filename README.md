@@ -43,7 +43,7 @@ pnpm typecheck
 pnpm lint            # pnpm format to fix
 pnpm generate-world <game> "brief" [--model <id>] [--art <id>|"direction"] [--scenes <n>]  # a new game, step by step: its world and first scene, then its map with n scenes in all (2 to 12; four to six without it) (see A new game)
 pnpm generate-map <game> [--model <id>]  # a game's map, drawn from its first scene, with its other scenes as places on it (see A game's map)
-pnpm generate-travel-map <game>  # a game's travel map, the one the game shows: its map as a traveller's paper map, without text (see A game's travel map)
+pnpm generate-travel-map <game> [--style "…"]  # a game's travel map, the one the game shows: its map as a traveller's paper map, without text (see A game's travel map)
 pnpm generate-scene <game> <id> portrait|landscape "brief" [--art <id>|"direction"]  # a new scene of a game, its background only (see Generating a scene)
 pnpm link-world <game>  # links a game made by pnpm generate-world, from its plan: its exits found in its scenes, its links (see Linking a game)
 pnpm generate-night <game> [<scene>…]  # each scene's night, painted from its background (see A game's night)
@@ -603,8 +603,12 @@ drawn from an earlier map is removed first.
 ### A game's travel map
 
 ```bash
-pnpm generate-travel-map <game>
+pnpm generate-travel-map <game> [--style "…"]
 ```
+
+`--style` draws it in another style than the paper map's: the direction given
+takes the place of the paper map's in what Gemini is asked, and is kept in
+`world.json` (`generation.map.travel.style`).
 
 Asked right after the map is validated (`pnpm generate-world`, `pnpm
 generate-map`), or run later, for a game with its map painted over its layout,
